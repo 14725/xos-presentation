@@ -26,7 +26,7 @@
       /* 颜色 */
       --background: white;
       --nav-link-color: #3377ff;
-      --nav-link-hover-bg: rgba(120,180,255,0.3);
+      --nav-link-hover-bg: rgba(120, 180, 255, 0.3);
 
       /* 导航 */
       --nav-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
@@ -65,9 +65,11 @@
       overflow-y: auto;
       /*scroll-behavior: smooth;*/
     }
+
     html.no-snap {
       scroll-snap-type: none;
     }
+
     body {
       margin: 0;
       height: 100%;
@@ -145,7 +147,8 @@
     .track {
       position: relative;
       display: flex;
-      flex: none;               /* 不收缩，宽度由链接内容决定 */
+      flex: none;
+      /* 不收缩，宽度由链接内容决定 */
     }
 
     .highlighter {
@@ -174,7 +177,7 @@
       position: relative;
       box-sizing: border-box;
       width: var(--section-width);
-      min-width: var(--section-min-width);
+      /* min-width: var(--section-min-width); */
       max-width: calc(100% - 2em);
       margin: 0 auto;
       padding-bottom: var(--section-padding-bottom);
@@ -219,6 +222,38 @@
       padding: 3px;
       white-space: nowrap;
       text-align: center;
+    }
+    
+    ul.txtimg.txtimg {
+      padding-inline-start: 0;
+    }
+    ul.txtimg.txtimg li {
+      list-style: none;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 1em;
+      border-bottom: 1px solid grey;
+    }
+    ul.txtimg.txtimg li .left {
+      margin-left: 32px;
+      display: list-item;
+      list-style-type: disc;
+      flex: 1;
+    }
+    ul.txtimg.txtimg li .right {
+      margin: 1em auto;
+      margin-top: 0;;
+      flex : 0;
+    }
+    img {
+      border: 1px solid currentColor;
+      box-shadow: 3px 3px 3px gray;
+    }
+    @media screen and (max-width: 639px) {
+      /* 小屏幕 */
+      ul.txtimg.txtimg li {
+        flex-direction: column;
+      }
     }
   </style>
   <meta name="description" content="XOS 是......" />
@@ -272,363 +307,75 @@
         <li>一个工作在 115200 波特的 TTL 电平 UART 串口。</li>
       </ul>
       <details>
-      <summary>连接表</summary>
-      <div class="table-wrap">
-        <table class="peri">
-          <thead>
-            <tr>
-              <th>引脚</th>
-              <th>用途</th>
-              <th>模式</th>
-              <th>接到硬件侧引脚</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>PA9</td>
-              <td>USART1_TX</td>
-              <td>复用</td>
-              <td>USB-TTL 模块 RXD</td>
-            </tr>
-            <tr>
-              <td>PA10</td>
-              <td>USART1_RX</td>
-              <td>复用</td>
-              <td>USB-TTL 模块 TXD</td>
-            </tr>
-            <tr>
-              <td>PB1</td>
-              <td>LED（演示）</td>
-              <td>输出</td>
-              <td>板载 LED 控制端（经限流电阻）</td>
-            </tr>
-            <tr>
-              <td>PB12</td>
-              <td>TOUCH_IRQ</td>
-              <td>输入</td>
-              <td>触摸控制器 IRQ/INT（T_PEN）</td>
-            </tr>
-            <tr>
-              <td>PB13</td>
-              <td>SPI2_SCK</td>
-              <td>复用</td>
-              <td>触摸控制器 SCK/CLK</td>
-            </tr>
-            <tr>
-              <td>PB14</td>
-              <td>SPI2_MISO</td>
-              <td>复用</td>
-              <td>触摸控制器 DOUT/MISO</td>
-            </tr>
-            <tr>
-              <td>PB15</td>
-              <td>SPI2_MOSI</td>
-              <td>复用</td>
-              <td>触摸控制器 DIN/MOSI</td>
-            </tr>
-            <tr>
-              <td>PC0</td>
-              <td>FMC_SDNWE</td>
-              <td>复用</td>
-              <td>SDRAM WE#</td>
-            </tr>
-            <tr>
-              <td>PC2</td>
-              <td>FMC_SDNE0</td>
-              <td>复用</td>
-              <td>SDRAM CS#（片选）</td>
-            </tr>
-            <tr>
-              <td>PC3</td>
-              <td>FMC_SDCKE0</td>
-              <td>复用</td>
-              <td>SDRAM CKE（时钟使能）</td>
-            </tr>
-            <tr>
-              <td>PD0</td>
-              <td>FMC_D2</td>
-              <td>复用</td>
-              <td>SDRAM DQ2</td>
-            </tr>
-            <tr>
-              <td>PD1</td>
-              <td>FMC_D3</td>
-              <td>复用</td>
-              <td>SDRAM DQ3</td>
-            </tr>
-            <tr>
-              <td>PD8</td>
-              <td>FMC_D13</td>
-              <td>复用</td>
-              <td>SDRAM DQ13</td>
-            </tr>
-            <tr>
-              <td>PD9</td>
-              <td>FMC_D14</td>
-              <td>复用</td>
-              <td>SDRAM DQ14</td>
-            </tr>
-            <tr>
-              <td>PD10</td>
-              <td>FMC_D15</td>
-              <td>复用</td>
-              <td>SDRAM DQ15</td>
-            </tr>
-            <tr>
-              <td>PD14</td>
-              <td>FMC_D0</td>
-              <td>复用</td>
-              <td>SDRAM DQ0</td>
-            </tr>
-            <tr>
-              <td>PD15</td>
-              <td>FMC_D1</td>
-              <td>复用</td>
-              <td>SDRAM DQ1</td>
-            </tr>
-            <tr>
-              <td>PE0</td>
-              <td>FMC_NBL0</td>
-              <td>复用</td>
-              <td>SDRAM LDQM#（DQML）</td>
-            </tr>
-            <tr>
-              <td>PE1</td>
-              <td>FMC_NBL1</td>
-              <td>复用</td>
-              <td>SDRAM UDQM#（DQMU）</td>
-            </tr>
-            <tr>
-              <td>PE2</td>
-              <td>SPI4_SCK</td>
-              <td>复用</td>
-              <td>LCD SCK/SCL</td>
-            </tr>
-            <tr>
-              <td>PE3</td>
-              <td>LCD_CS</td>
-              <td>输出</td>
-              <td>LCD CS#（片选）</td>
-            </tr>
-            <tr>
-              <td>PE4</td>
-              <td>LCD_RST</td>
-              <td>输出</td>
-              <td>LCD RESET#（复位）</td>
-            </tr>
-            <tr>
-              <td>PE5</td>
-              <td>SPI4_MISO</td>
-              <td>复用</td>
-              <td>LCD SDO/MISO（未使用；AFR 未写入）</td>
-            </tr>
-            <tr>
-              <td>PE6</td>
-              <td>SPI4_MOSI</td>
-              <td>复用</td>
-              <td>LCD SDA/MOSI</td>
-            </tr>
-            <tr>
-              <td>PE7</td>
-              <td>FMC_D4</td>
-              <td>复用</td>
-              <td>SDRAM DQ4</td>
-            </tr>
-            <tr>
-              <td>PE8</td>
-              <td>FMC_D5</td>
-              <td>复用</td>
-              <td>SDRAM DQ5</td>
-            </tr>
-            <tr>
-              <td>PE9</td>
-              <td>FMC_D6</td>
-              <td>复用</td>
-              <td>SDRAM DQ6</td>
-            </tr>
-            <tr>
-              <td>PE10</td>
-              <td>FMC_D7</td>
-              <td>复用</td>
-              <td>SDRAM DQ7</td>
-            </tr>
-            <tr>
-              <td>PE11</td>
-              <td>FMC_D8</td>
-              <td>复用</td>
-              <td>SDRAM DQ8</td>
-            </tr>
-            <tr>
-              <td>PE12</td>
-              <td>FMC_D9</td>
-              <td>复用</td>
-              <td>SDRAM DQ9</td>
-            </tr>
-            <tr>
-              <td>PE13</td>
-              <td>FMC_D10</td>
-              <td>复用</td>
-              <td>SDRAM DQ10</td>
-            </tr>
-            <tr>
-              <td>PE14</td>
-              <td>FMC_D11</td>
-              <td>复用</td>
-              <td>SDRAM DQ11</td>
-            </tr>
-            <tr>
-              <td>PE15</td>
-              <td>FMC_D12</td>
-              <td>复用</td>
-              <td>SDRAM DQ12</td>
-            </tr>
-            <tr>
-              <td>PF0</td>
-              <td>FMC_A0</td>
-              <td>复用</td>
-              <td>SDRAM A0</td>
-            </tr>
-            <tr>
-              <td>PF1</td>
-              <td>FMC_A1</td>
-              <td>复用</td>
-              <td>SDRAM A1</td>
-            </tr>
-            <tr>
-              <td>PF2</td>
-              <td>FMC_A2</td>
-              <td>复用</td>
-              <td>SDRAM A2</td>
-            </tr>
-            <tr>
-              <td>PF3</td>
-              <td>FMC_A3</td>
-              <td>复用</td>
-              <td>SDRAM A3</td>
-            </tr>
-            <tr>
-              <td>PF4</td>
-              <td>FMC_A4</td>
-              <td>复用</td>
-              <td>SDRAM A4</td>
-            </tr>
-            <tr>
-              <td>PF5</td>
-              <td>FMC_A5</td>
-              <td>复用</td>
-              <td>SDRAM A5</td>
-            </tr>
-            <tr>
-              <td>PF6</td>
-              <td>FLASH_CS</td>
-              <td>输出</td>
-              <td>W25Q256 CS#（片选）</td>
-            </tr>
-            <tr>
-              <td>PF7</td>
-              <td>SPI5_SCK</td>
-              <td>复用</td>
-              <td>W25Q256 CLK</td>
-            </tr>
-            <tr>
-              <td>PF8</td>
-              <td>SPI5_MISO</td>
-              <td>复用</td>
-              <td>W25Q256 DO/IO1</td>
-            </tr>
-            <tr>
-              <td>PF9</td>
-              <td>SPI5_MOSI</td>
-              <td>复用</td>
-              <td>W25Q256 DI/IO0</td>
-            </tr>
-            <tr>
-              <td>PF11</td>
-              <td>FMC_SDNRAS</td>
-              <td>复用</td>
-              <td>SDRAM RAS#</td>
-            </tr>
-            <tr>
-              <td>PF12</td>
-              <td>FMC_A6</td>
-              <td>复用</td>
-              <td>SDRAM A6</td>
-            </tr>
-            <tr>
-              <td>PF13</td>
-              <td>FMC_A7</td>
-              <td>复用</td>
-              <td>SDRAM A7</td>
-            </tr>
-            <tr>
-              <td>PF14</td>
-              <td>FMC_A8</td>
-              <td>复用</td>
-              <td>SDRAM A8</td>
-            </tr>
-            <tr>
-              <td>PF15</td>
-              <td>FMC_A9</td>
-              <td>复用</td>
-              <td>SDRAM A9</td>
-            </tr>
-            <tr>
-              <td>PG0</td>
-              <td>FMC_A10</td>
-              <td>复用</td>
-              <td>SDRAM A10</td>
-            </tr>
-            <tr>
-              <td>PG1</td>
-              <td>FMC_A11</td>
-              <td>复用</td>
-              <td>SDRAM A11</td>
-            </tr>
-            <tr>
-              <td>PG2</td>
-              <td>FMC_A12</td>
-              <td>复用</td>
-              <td>SDRAM A12</td>
-            </tr>
-            <tr>
-              <td>PG4</td>
-              <td>FMC_BA0</td>
-              <td>复用</td>
-              <td>SDRAM BA0</td>
-            </tr>
-            <tr>
-              <td>PG5</td>
-              <td>FMC_BA1</td>
-              <td>复用</td>
-              <td>SDRAM BA1</td>
-            </tr>
-            <tr>
-              <td>PG8</td>
-              <td>FMC_SDCLK</td>
-              <td>复用</td>
-              <td>SDRAM CLK</td>
-            </tr>
-            <tr>
-              <td>PG15</td>
-              <td>FMC_SDNCAS</td>
-              <td>复用</td>
-              <td>SDRAM CAS#</td>
-            </tr>
-            <tr>
-              <td>PH12</td>
-              <td>TOUCH_CS</td>
-              <td>输出</td>
-              <td>触摸控制器 CS#（片选）</td>
-            </tr>
-            <tr>
-              <td>PI8</td>
-              <td>LCD_DC</td>
-              <td>输出</td>
-              <td>LCD DC/RS（命令/数据选择）</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <summary>连接表</summary>
+        <div class="table-wrap">
+          <table class="peri">
+            <thead>
+              <tr>
+                <th>引脚</th><th>用途</th><th>模式</th><th>接到硬件侧引脚</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>PA9</td><td>USART1_TX</td><td>复用</td><td>USB-TTL 模块 RXD</td></tr>
+              <tr><td>PA10</td><td>USART1_RX</td><td>复用</td><td>USB-TTL 模块 TXD</td></tr>
+              <tr><td>PB1</td><td>LED（演示）</td><td>输出</td><td>板载 LED 控制端（经限流电阻）</td></tr>
+              <tr><td>PB12</td><td>TOUCH_IRQ</td><td>输入</td><td>触摸控制器 IRQ/INT（T_PEN）</td></tr>
+              <tr><td>PB13</td><td>SPI2_SCK</td><td>复用</td><td>触摸控制器 SCK/CLK</td></tr>
+              <tr><td>PB14</td><td>SPI2_MISO</td><td>复用</td><td>触摸控制器 DOUT/MISO</td></tr>
+              <tr><td>PB15</td><td>SPI2_MOSI</td><td>复用</td><td>触摸控制器 DIN/MOSI</td></tr>
+              <tr><td>PC0</td><td>FMC_SDNWE</td><td>复用</td><td>SDRAM WE#</td></tr>
+              <tr><td>PC2</td><td>FMC_SDNE0</td><td>复用</td><td>SDRAM CS#（片选）</td></tr>
+              <tr><td>PC3</td><td>FMC_SDCKE0</td><td>复用</td><td>SDRAM CKE（时钟使能）</td></tr>
+              <tr><td>PD0</td><td>FMC_D2</td><td>复用</td><td>SDRAM DQ2</td></tr>
+              <tr><td>PD1</td><td>FMC_D3</td><td>复用</td><td>SDRAM DQ3</td></tr>
+              <tr><td>PD8</td><td>FMC_D13</td><td>复用</td><td>SDRAM DQ13</td></tr>
+              <tr><td>PD9</td><td>FMC_D14</td><td>复用</td><td>SDRAM DQ14</td></tr>
+              <tr><td>PD10</td><td>FMC_D15</td><td>复用</td><td>SDRAM DQ15</td></tr>
+              <tr><td>PD14</td><td>FMC_D0</td><td>复用</td><td>SDRAM DQ0</td></tr>
+              <tr><td>PD15</td><td>FMC_D1</td><td>复用</td><td>SDRAM DQ1</td></tr>
+              <tr><td>PE0</td><td>FMC_NBL0</td><td>复用</td><td>SDRAM LDQM#（DQML）</td></tr>
+              <tr><td>PE1</td><td>FMC_NBL1</td><td>复用</td><td>SDRAM UDQM#（DQMU）</td></tr>
+              <tr><td>PE2</td><td>SPI4_SCK</td><td>复用</td><td>LCD SCK/SCL</td></tr>
+              <tr><td>PE3</td><td>LCD_CS</td><td>输出</td><td>LCD CS#（片选）</td></tr>
+              <tr><td>PE4</td><td>LCD_RST</td><td>输出</td><td>LCD RESET#（复位）</td></tr>
+              <tr><td>PE5</td><td>SPI4_MISO</td><td>复用</td><td>LCD SDO/MISO（未使用；AFR 未写入）</td></tr>
+              <tr><td>PE6</td><td>SPI4_MOSI</td><td>复用</td><td>LCD SDA/MOSI</td></tr>
+              <tr><td>PE7</td><td>FMC_D4</td><td>复用</td><td>SDRAM DQ4</td></tr>
+              <tr><td>PE8</td><td>FMC_D5</td><td>复用</td><td>SDRAM DQ5</td></tr>
+              <tr><td>PE9</td><td>FMC_D6</td><td>复用</td><td>SDRAM DQ6</td></tr>
+              <tr><td>PE10</td><td>FMC_D7</td><td>复用</td><td>SDRAM DQ7</td></tr>
+              <tr><td>PE11</td><td>FMC_D8</td><td>复用</td><td>SDRAM DQ8</td></tr>
+              <tr><td>PE12</td><td>FMC_D9</td><td>复用</td><td>SDRAM DQ9</td></tr>
+              <tr><td>PE13</td><td>FMC_D10</td><td>复用</td><td>SDRAM DQ10</td></tr>
+              <tr><td>PE14</td><td>FMC_D11</td><td>复用</td><td>SDRAM DQ11</td></tr>
+              <tr><td>PE15</td><td>FMC_D12</td><td>复用</td><td>SDRAM DQ12</td></tr>
+              <tr><td>PF0</td><td>FMC_A0</td><td>复用</td><td>SDRAM A0</td></tr>
+              <tr><td>PF1</td><td>FMC_A1</td><td>复用</td><td>SDRAM A1</td></tr>
+              <tr><td>PF2</td><td>FMC_A2</td><td>复用</td><td>SDRAM A2</td></tr>
+              <tr><td>PF3</td><td>FMC_A3</td><td>复用</td><td>SDRAM A3</td></tr>
+              <tr><td>PF4</td><td>FMC_A4</td><td>复用</td><td>SDRAM A4</td></tr>
+              <tr><td>PF5</td><td>FMC_A5</td><td>复用</td><td>SDRAM A5</td></tr>
+              <tr><td>PF6</td><td>FLASH_CS</td><td>输出</td><td>W25Q256 CS#（片选）</td></tr>
+              <tr><td>PF7</td><td>SPI5_SCK</td><td>复用</td><td>W25Q256 CLK</td></tr>
+              <tr><td>PF8</td><td>SPI5_MISO</td><td>复用</td><td>W25Q256 DO/IO1</td></tr>
+              <tr><td>PF9</td><td>SPI5_MOSI</td><td>复用</td><td>W25Q256 DI/IO0</td></tr>
+              <tr><td>PF11</td><td>FMC_SDNRAS</td><td>复用</td><td>SDRAM RAS#</td></tr>
+              <tr><td>PF12</td><td>FMC_A6</td><td>复用</td><td>SDRAM A6</td></tr>
+              <tr><td>PF13</td><td>FMC_A7</td><td>复用</td><td>SDRAM A7</td></tr>
+              <tr><td>PF14</td><td>FMC_A8</td><td>复用</td><td>SDRAM A8</td></tr>
+              <tr><td>PF15</td><td>FMC_A9</td><td>复用</td><td>SDRAM A9</td></tr>
+              <tr><td>PG0</td><td>FMC_A10</td><td>复用</td><td>SDRAM A10</td></tr>
+              <tr><td>PG1</td><td>FMC_A11</td><td>复用</td><td>SDRAM A11</td></tr>
+              <tr><td>PG2</td><td>FMC_A12</td><td>复用</td><td>SDRAM A12</td></tr>
+              <tr><td>PG4</td><td>FMC_BA0</td><td>复用</td><td>SDRAM BA0</td></tr>
+              <tr><td>PG5</td><td>FMC_BA1</td><td>复用</td><td>SDRAM BA1</td></tr>
+              <tr><td>PG8</td><td>FMC_SDCLK</td><td>复用</td><td>SDRAM CLK</td></tr>
+              <tr><td>PG15</td><td>FMC_SDNCAS</td><td>复用</td><td>SDRAM CAS#</td></tr>
+              <tr><td>PH12</td><td>TOUCH_CS</td><td>输出</td><td>触摸控制器 CS#（片选）</td></tr>
+              <tr><td>PI8</td><td>LCD_DC</td><td>输出</td><td>LCD DC/RS（命令/数据选择）</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
       <p>此外，还提供一份修改版 QEMU 编译，可在电脑上运行虚拟平台。</p>
@@ -637,12 +384,41 @@
     <section class="heti" id="user">
       <h2>从使用者看来</h2>
       <p>XOS 目前为用户提供以下用户程序：</p>
-      <ul>
-        <li><strong>文件管理器</strong>。用户可以访问设备存储（SPI NOR Flash）的文件，并且访问文件系统内存储的所有应用程序。这些程序会在执行时加载到内存中，因此，XOS 更像一个桌面系统 ——
-          你不需要为了新的功能而重新链接固件。（IMAGE）</li>
-        <li><strong>文本查看器</strong>。简易的文本查看器，可以看非常长的文章，中文显示。触摸屏幕可以滚动。（IMAGE）</li>
-        <li><strong>系统资源</strong>。了解你的设备还剩多少资源可供使用。展示系统内部资源消耗和系统内存消耗，以及当前运行的进程数量。（IMAGE）</li>
-        <li><strong>任务管理</strong>。了解您的设备正在运行什么程序，可以把后台进程结束掉，防止它们继续占用资源。</li>
+      <ul class="txtimg">
+        <li>
+          <div class="left">
+            <strong>文件管理器</strong>。<br>用户可以访问设备存储（SPI NOR Flash）的文件，并且访问文件系统内存储的所有应用程序。这些程序会在执行时加载到内存中，因此，XOS 更像一个桌面系统 ——
+            你不需要为了新的功能而重新链接固件。
+          </div>
+          <figure class="right">
+            <img width="320" height="240" src="images/fileman.png" alt="XOS 中的文件管理器。显示若干文件，具有删除按钮。"/>
+          </figure>
+          
+        </li>
+        <li>
+          <div class="left">
+            <strong>文本查看器</strong>。<br>简易的文本查看器，可以看非常长的文章，中文显示。触摸屏幕可以滚动。（IMAGE）
+          </div>
+          <figure class="right">
+            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本管理器。显示《流浪地球》的刹车时代片段，大约13行内容。"/>
+          </figure>
+        </li>
+        <li>
+          <div class="left">
+            <strong>系统资源</strong>。<br>了解你的设备还剩多少资源可供使用。展示系统内部资源消耗和系统内存消耗，以及当前运行的进程数量。（IMAGE）
+          </div>
+          <figure class="right">
+            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本管理器。显示《流浪地球》的刹车时代片段，大约13行内容。"/>
+          </figure>
+        </li>
+        <li>
+          <div class="left">
+            <strong>任务管理</strong><br>。了解您的设备正在运行什么程序，可以把后台进程结束掉，防止它们继续占用资源。
+          </div>
+          <figure class="right">
+            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本管理器。显示《流浪地球》的刹车时代片段，大约13行内容。"/>
+          </figure>
+        </li>
       </ul>
       <p>还有示例程序。</p>
       <ul>
@@ -652,7 +428,8 @@
       <p>XOS 本身不提供很多功能，但用户可以以很低的成本自行下载，制作，安装新的功能。这正是一台电脑，以及具有可加载额外程序的智能手机的核心吸引力。</p>
       <p>XOS 目前的配置可以支持 63 个同时运行的任务，足够一般用途的移动计算。这也就意味着后台的存在 —— 你可以安排计算任务，把程序置于后台计算，然后在前台看小说，看完小说之后检查任务的执行情况。</p>
       <p>XOS 启动后加载
-        <code>/exe/shell.elf</code>，通过替换这一程序为任意程序，你可以定制开机界面。想要传统桌面？好办，换成桌面程序即可。想要改成电子词典？也行，把它替换成你的电子词典，开机就能查词。</p>
+        <code>/exe/shell.elf</code>，通过替换这一程序为任意程序，你可以定制开机界面。想要传统桌面？好办，换成桌面程序即可。想要改成电子词典？也行，把它替换成你的电子词典，开机就能查词。
+      </p>
       <p>你不必担心糟糕的程序搞坏你的机器。XOS 对每个任务实施隔离，程序不能随意互相访问（Windows 9x 不稳定性的根源），因为意外而损坏的程序只会搞死自己。以普通程序的身份，类似 CIH 破坏电脑主板的恶意硬件操作不会在
         XOS 上成功。</p>
       <p>使用 SDK，为 XOS 编写 App 没有太大困难 —— 和一般的电脑程序差别不大，可以用惯用的 <code>malloc</code> 和 <code>free</code> 管理内存，打印信息到串口就用
@@ -735,7 +512,8 @@
       <p>干活可以用 <a href="https://www.freertos.org/">FreeRTOS</a>，高级点有 <a href="https://zephyrproject.org/">Zyphyr</a> 和
         <a href="https://www.rt-thread.org/">RT-Thread</a> ，省事有 Mbed OS，整活有 <a
           href="https://blog.csdn.net/farsight1/article/details/79377337">Linux</a>，凑合凑合也跑的起来了。而电赛和一些智能车赛中遇到的简单多任务需求，可能手写状态机或者
-        <a href="http://dunkels.com/adam/pt/">ProtoThreads</a> 就够，而这个几乎对硬件没有要求。</p>
+        <a href="http://dunkels.com/adam/pt/">ProtoThreads</a> 就够，而这个几乎对硬件没有要求。
+      </p>
       <p>相比之下，XOS 做不到那么好。恐怕 XOS 目前唯一的实用优势是，新手如果一不小心写了 malloc 然后没检查返回值是否正确，会在串口看到</p>
       <pre><code class="hljs">MemManage fault.
   Current PID: 8
@@ -762,152 +540,153 @@ Killing current task (8).
   </div>
 
   <script>
-  // ---- 关闭/开启 scroll-snap（原有逻辑） ----
-  const hero = document.querySelector('.fadeout');
-  const content = document.querySelector('.content');
-let timer_id = null;
-  const io = new IntersectionObserver(([entry]) => {
-    if (timer_id || !entry.isIntersecting || entry.intersectionRatio < 0.01) {
-      document.documentElement.classList.add('no-snap');
-    } else {
-      document.documentElement.classList.remove('no-snap');
-    }
-  }, { threshold: [0, 0.1, 1] });
-
-  io.observe(hero);
-
-  // ---- 高亮条：同时覆盖多个可见 section 的对应链接，并自动滚动 nav ----
-  (function () {
-    const nav = document.querySelector('nav');
-    const track = nav.querySelector('.track');
-    const highlighter = track.querySelector('.highlighter');
-    const sections = Array.from(document.querySelectorAll('.content section'));
-    const links = Array.from(track.querySelectorAll('a'));
-
-    let ticking = false;
-    
-    
-    function update() {
-      ticking = false;
-      const vh = window.innerHeight;
-      const trackRect = track.getBoundingClientRect();
-
-      let minL = Infinity;
-      let maxR = -Infinity;
-      let hasVisible = false;
-      
-      for (let i = 0; i < sections.length; i++) {
-        const rect = sections[i].getBoundingClientRect();
-        const start = Math.max(0, Math.min(1, -rect.top / rect.height));
-        const end = Math.max(0, Math.min(1, (vh - rect.top) / rect.height));
-        if (end <= start) continue;
-
-        const link = links[i];
-        if (!link) continue;
-
-        const linkRect = link.getBoundingClientRect();
-        const linkLeft = linkRect.left - trackRect.left;
-        const linkWidth = linkRect.width;
-
-        const l = linkLeft + start * linkWidth;
-        const r = linkLeft + end * linkWidth;
-
-        if (l < minL) minL = l;
-        if (r > maxR) maxR = r;
-        hasVisible = true;
+    // ---- 关闭/开启 scroll-snap（原有逻辑） ----
+    const hero = document.querySelector('.fadeout');
+    const content = document.querySelector('.content');
+    let timer_id = null;
+    const io = new IntersectionObserver(([entry]) => {
+      if (timer_id || !entry.isIntersecting || entry.intersectionRatio < 0.01) {
+        document.documentElement.classList.add('no-snap');
+      } else {
+        document.documentElement.classList.remove('no-snap');
       }
+    }, { threshold: [0, 0.1, 1] });
 
-      if (!hasVisible) {
-        highlighter.style.opacity = '0';
-        return;
-      }
+    io.observe(hero);
 
-      const left = minL;
-      const width = Math.max(2, maxR - minL);
+    // ---- 高亮条：同时覆盖多个可见 section 的对应链接，并自动滚动 nav ----
+    (function () {
+      const nav = document.querySelector('nav');
+      const track = nav.querySelector('.track');
+      const highlighter = track.querySelector('.highlighter');
+      const sections = Array.from(document.querySelectorAll('.content section'));
+      const links = Array.from(track.querySelectorAll('a'));
 
-      highlighter.style.left = left + 'px';
-      highlighter.style.width = width + 'px';
-      highlighter.style.opacity = '1';
+      let ticking = false;
 
-      // 自动横向滚动 nav，使高亮区域可见
-      if (nav.scrollWidth > nav.clientWidth) {
-        const padding = 0;
-        const scrollLeft = nav.scrollLeft;
-        const clientWidth = nav.clientWidth;
-        let target = scrollLeft;
 
-        if (left < scrollLeft + padding) {
-          target = Math.max(0, left - padding);
-        } else if (left + width > scrollLeft + clientWidth - padding) {
-          target = Math.min(
-            nav.scrollWidth - clientWidth,
-            left + width - clientWidth + padding
-          );
+      function update() {
+        ticking = false;
+        const vh = window.innerHeight;
+        const trackRect = track.getBoundingClientRect();
+
+        let minL = Infinity;
+        let maxR = -Infinity;
+        let hasVisible = false;
+
+        for (let i = 0; i < sections.length; i++) {
+          const rect = sections[i].getBoundingClientRect();
+          const start = Math.max(0, Math.min(1, -rect.top / rect.height));
+          const end = Math.max(0, Math.min(1, (vh - rect.top) / rect.height));
+          if (end <= start) continue;
+
+          const link = links[i];
+          if (!link) continue;
+
+          const linkRect = link.getBoundingClientRect();
+          const linkLeft = linkRect.left - trackRect.left;
+          const linkWidth = linkRect.width;
+
+          const l = linkLeft + start * linkWidth;
+          const r = linkLeft + end * linkWidth;
+
+          if (l < minL) minL = l;
+          if (r > maxR) maxR = r;
+          hasVisible = true;
         }
 
-        if (Math.abs(target - scrollLeft) > 1) {
-          nav.scrollLeft = target;
+        if (!hasVisible) {
+          highlighter.style.opacity = '0';
+          return;
+        }
+
+        const left = minL;
+        const width = Math.max(2, maxR - minL);
+
+        highlighter.style.left = left + 'px';
+        highlighter.style.width = width + 'px';
+        highlighter.style.opacity = '1';
+
+        // 自动横向滚动 nav，使高亮区域可见
+        if (nav.scrollWidth > nav.clientWidth) {
+          const padding = 0;
+          const scrollLeft = nav.scrollLeft;
+          const clientWidth = nav.clientWidth;
+          let target = scrollLeft;
+
+          if (left < scrollLeft + padding) {
+            target = Math.max(0, left - padding);
+          } else if (left + width > scrollLeft + clientWidth - padding) {
+            target = Math.min(
+              nav.scrollWidth - clientWidth,
+              left + width - clientWidth + padding
+            );
+          }
+
+          if (Math.abs(target - scrollLeft) > 1) {
+            nav.scrollLeft = target;
+          }
         }
       }
-    }
-    
-    let last_scrollTop = 0;
-    let last_time = 0;
-    let target_ele = null;
-    let last_speed = 0;
-    function doWinScroll() {
+
+      let last_scrollTop = 0;
+      let last_time = 0;
+      let target_ele = null;
+      let last_speed = 0;
+      function doWinScroll() {
         try {
-            let cur_time = performance.now()
-            let delta_time = cur_time - last_time;
-            let speed = (document.documentElement.scrollTop - last_scrollTop) / delta_time * 1000;
-            if(Math.abs(speed - last_speed) < 5) speed = last_speed
-            if(delta_time > 1000) delta_time = 0;
-        let resu = nav.getBoundingClientRect().bottom -  target_ele.getBoundingClientRect().top 
-        
-        let acc = resu  * 100 * delta_time / 1000
-        
-        speed -= acc + speed * 0.1
-            speed = Math.tanh(speed / 4000) * 4000
-            console.log(speed)
-            last_scrollTop = document.documentElement.scrollTop
-        document.documentElement.scrollTop += speed * delta_time / 1000
-        last_time = cur_time
-        last_speed = speed
-        if(Math.abs(resu) > 2 || Math.abs(speed) > 20) {
+          let cur_time = performance.now()
+          let delta_time = cur_time - last_time;
+          let speed = (document.documentElement.scrollTop - last_scrollTop) / delta_time * 1000;
+          if (Math.abs(speed - last_speed) < 100) speed = last_speed
+          if (delta_time > 1000) delta_time = 0;
+          let resu = nav.getBoundingClientRect().bottom - target_ele.getBoundingClientRect().top
+
+          let acc = resu * 500 * delta_time / 1000
+
+          speed -= acc + speed * 0.1
+          speed = Math.tanh(speed / 4000) * 4000
+          console.log(speed)
+          // last_scrollTop = document.documentElement.scrollTop
+          last_scrollTop += + speed * delta_time / 1000
+          document.documentElement.scrollTop = last_scrollTop
+          last_time = cur_time
+          last_speed = speed
+          if (Math.abs(resu) > 2 || Math.abs(speed) > 5) {
             timer_id = requestAnimationFrame(doWinScroll);
-        } else {timer_id = null}
-        
-        } catch(e) {timer_id = null;throw e}
-    }
-    
-    function clickScroll(event) {
+          } else { timer_id = null }
+
+        } catch (e) { timer_id = null; throw e }
+      }
+
+      function clickScroll(event) {
         let target_id = event.target.hash;
-        if(!target_id) return;
-        target_id = target_id.replace("#","")
+        if (!target_id) return;
+        target_id = target_id.replace("#", "")
         let ele = document.getElementById(target_id)
-        if(!ele) return;
+        if (!ele) return;
         event.preventDefault();
         target_ele = ele;
         document.documentElement.classList.add('no-snap');
-        if(timer_id === null) {
-            last_time = 0;
-            last_scrollTop = document.documentElement.scrollTop;
-            timer_id = requestAnimationFrame(doWinScroll);
+        if (timer_id === null) {
+          last_time = 0;
+          last_scrollTop = document.documentElement.scrollTop;
+          timer_id = requestAnimationFrame(doWinScroll);
         }
-    }
-    document.body.addEventListener("click",clickScroll)
-    function onScroll() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
       }
-    }
+      document.body.addEventListener("click", clickScroll)
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
 
-    update();
-  })();
+      update();
+    })();
   </script>
 
   <script src="/js/non-render-blocking-script.js"></script>
