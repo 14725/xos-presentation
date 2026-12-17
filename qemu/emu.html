@@ -1,0 +1,423 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QEMU netduinoplus2</title>
+    <script src="./coi-serviceworker.js"></script>
+    <link rel="stylesheet" href="./xterm.css">
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            background: #0f1115;
+            color: #d7dae0;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+        #screen {
+            flex: 0 0 auto;
+            display: flex;
+            justify-content: center;
+            padding: 4px;
+            background: #000;
+        }
+        #canvas {
+            max-width: 100%;
+            height: auto;
+            cursor: crosshair!important;
+        }
+        #terminal {
+            flex: 1 1 auto;
+            min-height: 240px;
+            padding: 6px;
+            overflow: hidden;
+        }
+        #terminal .xterm {
+            height: 100%;
+        }
+        #loading {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 17, 21, 0.92);
+            z-index: 10;
+            transition: opacity 0.4s ease;
+        }
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loading-box {
+            width: min(420px, 80vw);
+        }
+        .loading-label {
+            margin-bottom: 10px;
+            font-family: "Cascadia Mono", "DejaVu Sans Mono", monospace;
+            font-size: 14px;
+        }
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            background: #262b36;
+            overflow: hidden;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 4px;
+            background: #7aa2f7;
+            transition: width 0.15s linear;
+        }
+        .progress.indeterminate .progress-fill {
+            width: 40%;
+            animation: slide 1.2s ease-in-out infinite;
+        }
+        @keyframes slide {
+            from { transform: translateX(-100%); }
+            to   { transform: translateX(250%); }
+        }
+        .loading-detail {
+            margin-top: 8px;
+            font-family: "Cascadia Mono", "DejaVu Sans Mono", monospace;
+            font-size: 12px;
+            color: #8b93a3;
+            overflow-wrap: anywhere;
+        }
+        .loading-error .loading-label {
+            color: #f7768e;
+        }
+        .loading-error .progress-fill {
+            background: #f7768e;
+        }
+    </style>
+    <script src="./xterm.js"></script>
+    <script src="./addon-fit.js"></script>
+</head>
+<body>
+
+<div id="loading">
+    <div class="loading-box">
+        <div class="loading-label" id="loading-label">正在加载镜像…</div>
+        <div class="progress" id="loading-progress">
+            <div class="progress-fill" id="loading-fill"></div>
+        </div>
+        <div class="loading-detail" id="loading-detail"></div>
+    </div>
+</div>
+
+<div id="screen">
+    <canvas id="canvas"></canvas>
+</div>
+<div id="terminal"></div>
+<script type="module">
+import createQEMU from './qemu-system-arm.js';
+
+// xterm.js is loaded as a UMD bundle above, so Terminal/FitAddon are globals.
+const term = new Terminal({
+    convertEol: false,
+    cursorBlink: true,
+    fontFamily: '"Cascadia Mono", "DejaVu Sans Mono", monospace',
+    fontSize: 14,
+    scrollback: 5000,
+    theme: {
+        background: '#0f1115',
+        foreground: '#d7dae0',
+        cursor: '#7aa2f7',
+    },
+});
+
+let fitAddon = null;
+try {
+    fitAddon = new FitAddon.FitAddon();
+    term.loadAddon(fitAddon);
+} catch (e) {
+    console.warn('xterm fit addon unavailable:', e);
+}
+
+const terminalElement = document.getElementById('terminal');
+
+try {
+    term.open(terminalElement);
+} catch (e) {
+    console.error('Failed to open xterm.js:', e);
+}
+
+function fitTerminal() {
+    if (fitAddon) {
+        try {
+            fitAddon.fit();
+        } catch (e) {
+            console.warn('xterm fit failed:', e);
+        }
+    }
+}
+fitTerminal();
+window.__qemuTerm = term;
+
+let resizeTimer = 0;
+new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitTerminal, 100);
+}).observe(terminalElement);
+
+// xterm -> Emscripten TTY input
+const inputQueue = [];
+
+term.onData(data => {
+    const bytes = new TextEncoder().encode(data);
+    for (const b of bytes) {
+        inputQueue.push(b);
+    }
+});
+
+term.focus();
+document.addEventListener('click', () => term.focus());
+
+// ---- 镜像加载进度条 ----
+const loadingEl = document.getElementById('loading');
+const loadingLabel = document.getElementById('loading-label');
+const loadingProgress = document.getElementById('loading-progress');
+const loadingFill = document.getElementById('loading-fill');
+const loadingDetail = document.getElementById('loading-detail');
+
+let loadedBytes = 0;
+let totalBytes = 0;
+let totalKnown = true;
+let loadingHidden = false;
+
+function formatBytes(n) {
+    const units = ['B', 'KiB', 'MiB', 'GiB'];
+    let i = 0;
+    while (n >= 1024 && i < units.length - 1) {
+        n /= 1024;
+        i++;
+    }
+    return `${n.toFixed(i > 0 ? 1 : 0)} ${units[i]}`;
+}
+
+function updateProgress() {
+    if (!totalKnown || totalBytes === 0) {
+        loadingProgress.classList.add('indeterminate');
+        loadingFill.style.width = '';
+        loadingDetail.textContent = `已加载 ${formatBytes(loadedBytes)}`;
+        return;
+    }
+    loadingProgress.classList.remove('indeterminate');
+    const pct = Math.min(100, (loadedBytes / totalBytes) * 100);
+    loadingFill.style.width = `${pct.toFixed(1)}%`;
+    loadingDetail.textContent =
+        `${formatBytes(loadedBytes)} / ${formatBytes(totalBytes)}` +
+        `（${pct.toFixed(0)}%）`;
+}
+
+function finishLoading() {
+    if (loadingHidden) {
+        return;
+    }
+    loadingHidden = true;
+    loadingEl.classList.add('hidden');
+    setTimeout(() => {
+        loadingEl.style.display = 'none';
+    }, 500);
+}
+
+function failLoading(err) {
+    loadingHidden = true;
+    loadingEl.classList.remove('hidden');
+    loadingEl.style.display = 'flex';
+    loadingEl.classList.add('loading-error');
+    loadingLabel.textContent = '镜像加载失败';
+    loadingProgress.classList.remove('indeterminate');
+    loadingFill.style.width = '100%';
+    loadingDetail.textContent = String(err && err.message ? err.message : err);
+}
+
+async function readBodyWithProgress(response) {
+    if (!response.body) {
+        const data = new Uint8Array(await response.arrayBuffer());
+        loadedBytes += data.length;
+        updateProgress();
+        return data;
+    }
+
+    const reader = response.body.getReader();
+    const chunks = [];
+    let size = 0;
+
+    for (;;) {
+        const { done, value } = await reader.read();
+        if (done) {
+            break;
+        }
+        chunks.push(value);
+        size += value.length;
+        loadedBytes += value.length;
+        updateProgress();
+    }
+
+    const data = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+        data.set(chunk, offset);
+        offset += chunk.length;
+    }
+    return data;
+}
+
+async function fetchImages() {
+    const urls = ['./xos.elf', './flash_data.bin'];
+
+    try {
+        const responses = await Promise.all(urls.map(url => fetch(url)));
+
+        responses.forEach((response, i) => {
+            if (!response.ok) {
+                throw new Error(`Failed to load ${urls[i]}: ${response.status}`);
+            }
+        });
+
+        responses.forEach(response => {
+            const length = Number(response.headers.get('Content-Length')) || 0;
+            if (length > 0) {
+                totalBytes += length;
+            } else {
+                totalKnown = false;
+            }
+        });
+        updateProgress();
+
+        const [elf, flash] = await Promise.all(
+            responses.map(readBodyWithProgress));
+
+        loadingLabel.textContent = '正在启动 QEMU…';
+        loadingProgress.classList.add('indeterminate');
+        loadingFill.style.width = '';
+        loadingDetail.textContent =
+            'SPI Flash 镜像已载入内存，正在初始化虚拟机';
+
+        return { elf, flash };
+    } catch (err) {
+        failLoading(err);
+        throw err;
+    }
+}
+
+let { elf, flash } = await fetchImages();
+
+const config = {
+    canvas: document.getElementById('canvas'),
+
+    arguments: [
+        '-accel', 'tcg,thread=single',
+        '-M', 'netduinoplus2',
+        '-display', 'sdl',
+        '-serial', 'stdio',
+        '-parallel', 'none',
+        '-monitor', 'none',
+        '-kernel', '/xos.elf',
+        '-drive', 'file=/flash_data.bin,if=mtd,format=raw,index=0',
+    ],
+
+    preRun: [
+        function () {
+            config.FS.writeFile('/xos.elf', elf);
+
+            // W25Q256 SPI flash backing store, exposed to the board through
+            // -drive if=mtd,index=0.  QEMU writes erases/programs back into
+            // this MEMFS file, so the image stays persistent for the session.
+            config.FS.writeFile('/flash_data.bin', flash);
+
+            // The data now lives in MEMFS; release the JS-side copies.
+            elf = null;
+            flash = null;
+
+            const tty = config.TTY;
+            const ops = tty.default_tty_ops;
+
+            // TTY input: xterm -> stdin
+            ops.get_char = function (t) {
+                return inputQueue.length
+                    ? inputQueue.shift()
+                    : undefined;
+            };
+
+            // TTY output: stdout/stderr -> xterm
+            function flushTTY(t) {
+                if (!t.output || t.output.length === 0) {
+                    return;
+                }
+
+                const bytes = new Uint8Array(t.output);
+                t.output = [];
+
+                term.write(bytes);
+
+                // 客户机开始输出后即可撤掉加载进度条。
+                finishLoading();
+            }
+            let timer_id = 0;
+            let running_timer_id = 0;
+            ops.put_char = function (t, val) {
+                if (!t.output) {
+                    t.output = [];
+                }
+
+                if (val === null) {
+                    flushTTY(t);
+                    return;
+                }
+
+                t.output.push(val);
+
+                // Flush at newline or when the buffer grows.
+                // if (val === 10 || t.output.length >= 256) {
+                clearTimeout(timer_id);
+                timer_id = setTimeout(function() {
+                    flushTTY(t);
+                }, 16);
+                if(!running_timer_id) {
+                    running_timer_id = setInterval(function() {
+                        flushTTY(t);
+                    },160);
+                }
+                // flushTTY(t);
+                // }
+            };
+
+            ops.flush = function (t) {
+                flushTTY(t);
+            };
+
+            // TTY readiness notification
+            tty.stream_ops.poll = function (stream, timeout) {
+                const ready = inputQueue.length > 0;
+
+                return (ready ? 1 : 0) | 4;
+            };
+
+            term.write('XOS ELF and SPI flash image loaded into MEMFS\r\n');
+        }
+    ]
+};
+
+// 若客户机迟迟没有串口输出，也不要让进度条一直遮挡界面。
+setTimeout(finishLoading, 15000);
+
+let qemu;
+try {
+    qemu = await createQEMU(config);
+} catch (err) {
+    failLoading(err);
+    throw err;
+}
+fitTerminal();
+term.focus();
+</script>
+</body>
+</html>

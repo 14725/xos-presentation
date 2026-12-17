@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QEMU 在线仿真警告</title>
+<style>
+  :root{
+    --bg:   #000000;
+    --card: #050505;
+    --line: #262626;
+    --fg:   #d8d8d8;
+    --dim:  #7a7a7a;
+    --warn: #ffb000;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{ height: 100%; }
+
+  body{
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+                 "Liberation Mono", "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card{
+    width: 100%;
+    max-width: 640px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    padding: 28px 28px 22px;
+  }
+
+  h1{
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--warn);
+  }
+
+  .sub{
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  ul{
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li{
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 10px;
+    color: #c9c9c9;
+    word-break: break-word;
+  }
+
+  li::before{
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--warn);
+    opacity: .75;
+  }
+
+  li:last-child{ margin-bottom: 0; }
+
+  .foot{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+
+  .btn{
+    display: inline-block;
+    padding: 9px 20px;
+    border: 1px solid var(--warn);
+    color: var(--warn);
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: .06em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+
+  .btn:hover,
+  .btn:focus-visible{
+    background: var(--warn);
+    color: #000;
+    outline: none;
+  }
+
+  .hint{
+    color: var(--dim);
+    font-size: 12px;
+    letter-spacing: .04em;
+  }
+
+  @media (max-width: 480px){
+    body{ padding: 14px; font-size: 14px; }
+    .card{ padding: 20px 18px 16px; }
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+    <h1>QEMU 在线仿真警告</h1>
+    <p class="sub">Online Emulation Warning</p>
+
+    <ul>
+      <li>非常慢，一次触摸可能要按压几秒钟才能生效，包括文件列表等。</li>
+      <li>很吃内存，以至于可能让浏览器崩溃。</li>
+      <li>需要下载 ～40MiB 资源。</li>
+      <li>需要较新的浏览器。不支持 Safari。</li>
+      <li>模拟器偷去无用，无法仿真其他板卡。</li>
+    </ul>
+
+    <div class="foot">
+      <!-- 把 href 换成实际仿真页面的地址 -->
+      <a class="btn" href="emu.html">我已知悉，继续</a>
+      <span class="hint">继续即表示接受以上风险。</span>
+    </div>
+  </main>
+
+</body>
+</html>

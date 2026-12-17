@@ -1,306 +1,23 @@
 <!doctype html>
-<html lang="zh" class="no-js">
+<html lang="zh">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="text-scale" content="scale" />
-
   <title>XOS - eXaggerating OS</title>
 
-  <link rel="stylesheet" href="heti.min.css">
-  <style>
-    :root {
-      /* 颜色 */
-      --background: white;
-      --nav-link-color: #3377ff;
-      --nav-link-hover-bg: rgba(120, 180, 255, 0.3);
-
-      /* 导航 */
-      --nav-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
-      --nav-link-padding: 0.5em;
-      --scroll-padding-top: 2em;
-
-      /* 布局尺寸 */
-      --header-height-offset: 7em;
-      --fadeout-height: 5em;
-      --fadeout-margin-bottom: 2em;
-
-      /* section */
-      --section-width: 768px;
-      --section-min-width: 61.8%;
-      --section-min-height-offset: 2em;
-      --section-padding-bottom: 4em;
-
-      /* 分隔线 */
-      --divider-width: 80%;
-      --divider-height: 1px;
-      --divider-top: -2em;
-      --divider-dash-size: 1em;
-      --divider-gradient: linear-gradient(to right,
-          currentColor 50%,
-          transparent 50%);
-
-      /* 渐隐 */
-      --fadeout-gradient: linear-gradient(to bottom,
-          var(--background),
-          rgba(0, 0, 0, 0));
-    }
-
-    html {
-      height: 100%;
-      scroll-snap-type: y mandatory;
-      overflow-y: auto;
-      /*scroll-behavior: smooth;*/
-    }
-
-    html.no-snap {
-      scroll-snap-type: none;
-    }
-
-    body {
-      margin: 0;
-      height: 100%;
-      flex-direction: column;
-    }
-
-    body>* {
-      flex: none;
-    }
-
-    .content {
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .content::after {
-      content: " ";
-      flex: 1;
-    }
-
-    ul,
-    nav {
-      background: transparent;
-    }
-
-    header {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: calc(100% - var(--header-height-offset));
-      margin: 0 auto;
-      overflow: hidden;
-      background: var(--background);
-      scroll-snap-align: start;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    header > div {
-      flex: 0;
-    }
-    nav {
-      position: fixed;
-      top: 0;
-      right: 0;
-      left: 0;
-      z-index: 1;
-      display: flex;
-      justify-content: space-around;
-      overflow-x: auto;
-      background: var(--background);
-      box-shadow: var(--nav-shadow);
-      scrollbar-width: none;
-    }
-
-    nav:hover,
-    nav:focus-within {
-      scrollbar-width: thin;
-    }
-
-    h2 {
-      text-align: center;
-    }
-
-    nav a {
-      flex: 0 0 max-content;
-      padding: var(--nav-link-padding);
-      color: var(--nav-link-color);
-      line-height: 1;
-      text-decoration: none;
-      position: relative;
-      z-index: 1;
-    }
-
-    nav a:hover {
-      background-color: var(--nav-link-hover-bg);
-    }
-
-    /* ---- 高亮条 / 阅读进度条 ---- */
-    .track {
-      position: relative;
-      display: flex;
-      flex: none;
-      /* 不收缩，宽度由链接内容决定 */
-    }
-
-    .highlighter {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      background-color: #ffeeaa;
-      z-index: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .2s ease;
-      will-change: left, width;
-    }
-
-    .fadeout {
-      position: relative;
-      z-index: 2;
-      height: var(--fadeout-height);
-      margin-bottom: var(--fadeout-margin-bottom);
-      background-image: var(--fadeout-gradient);
-    }
-
-    section {
-      position: relative;
-      box-sizing: border-box;
-      width: var(--section-width);
-      /* min-width: var(--section-min-width); */
-      max-width: calc(100% - 2em);
-      margin: 0 auto;
-      padding-bottom: var(--section-padding-bottom);
-      scroll-snap-align: start;
-      scroll-margin-top: 3em;
-      scroll-snap-stop: always;
-    }
-
-    section+section::before {
-      content: "";
-      position: relative;
-      top: var(--divider-top);
-      display: block;
-      box-sizing: border-box;
-      width: var(--divider-width);
-      height: var(--divider-height);
-      margin: auto;
-      background: var(--divider-gradient);
-      background-size: var(--divider-dash-size);
-    }
-
-    table.peri {
-      min-width: 100%;
-      border-collapse: collapse;
-      margin: auto;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    .peri thead th {
-      border-top: 3px solid currentColor;
-      border-bottom: 1px solid currentColor;
-    }
-
-    .peri tbody tr:last-child td {
-      border-bottom: 3px solid currentColor;
-    }
-
-    .peri td {
-      padding: 3px;
-      white-space: nowrap;
-      text-align: center;
-    }
-    
-    .txtimg.txtimg {
-      padding-inline-start: 0;
-    }
-    .txtimg.txtimg li {
-      list-style: none;
-      overflow: hidden;
-      display: flex;
-      margin-bottom: 1em;
-      border-bottom: 1px solid grey;
-      text-align: justify;
-    }
-    .txtimg.txtimg .left {
-      margin-left: 32px;
-      display: list-item;
-      list-style-type: disc;
-      flex: 1;
-    }
-    .txtimg.txtimg .right {
-      margin: 1em auto;
-      margin-top: 0;;
-      padding: 0 1em;
-      /* flex : 0; */
-    }
-    section img {
-      border: 1px solid currentColor;
-    }
-    .txtimg img{
-      box-shadow: 3px 3px 3px gray;
-    }
-    .float-on-scale {
-      float: right;
-    }
-    .hero-nav {
-      text-align: center;
-      padding: 0 2em;
-      margin: 0;
-    }
-    hr {
-      width: 80%;
-    
-    }
-    .hero-nav li {
-      display: inline-block;
-    }
-    .hero-nav li a {
-      color:#3377ff;
-      text-decoration: none;
-    }
-    .hero-nav li+li::before {
-      content: "· ";
-    }
-    @media screen and (max-width: 639px) {
-      /* 小屏幕 */
-      ul.txtimg.txtimg li {
-        flex-direction: column;
-      }
-      ul.txtimg.txtimg li .right {
-        padding: 0;
-        overflow-x: auto;
-      }
-      .float-on-scale {
-        float:none;
-      }
-      figure {
-        margin-left: auto;
-        margin-right: auto;
-      }
-    }
-  </style>
-
-  <link rel="stylesheet" href="/css/styles.css" />
-
-  <link rel="icon" href="/favicon.ico" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-
-  <link rel="canonical" href="https://14725.github.com/xos_persentation" />
-
-  <meta name="description" content="XOS 是......" />
-  <meta property="og:image" content="https://web.site/sm.jpg" />
-  <meta property="og:url" content="https://web.site/page" />
+  <meta name="description" content="XOS 是一个运行在 STM32F429 上的多任务操作系统：MPU 内存隔离、消息队列、服务总线、引用计数对象系统，以及可从文件系统加载的 ELF 应用。" />
   <meta name="theme-color" content="#ffffff" />
-  <meta name="fediverse:creator" content="@user@mastodon.social" />
+  <meta property="og:title" content="XOS - eXaggerating OS" />
+  <meta property="og:description" content="在 STM32F429 单片机上实现的多任务操作系统，支持 MPU 隔离、消息队列、服务总线与可加载 ELF 应用。" />
+  <meta property="og:type" content="website" />
+  <!-- 占位：发布后替换为社交预览图的绝对 URL（建议 1200×630 的 PNG/JPG） -->
+  <meta property="og:image" content="https://example.com/images/og-image.png" />
+
+  <link rel="stylesheet" href="css/heti.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
 </head>
 
 <body>
@@ -308,19 +25,21 @@
   
   <header class="snap-point">
     <div>
-      <div style="text-align: center">
+      <div class="title-block">
         <h1>XOS</h1>
         <p>eXaggerating Operating System</p>
         <p>这是一台电脑！电脑加功能是不需要烧固件的！</p>
       </div>
-      <a style="display: block; appearance: none; border: none; background: none;" href="#config">
-        <marquee behavior="alternate" scrollamount="5" width="100%">
-    			<img src="images/fileman.png" alt="文件管理器" style="margin: 0 3px; width: 200px; height: auto;"/>
-    			<img src="images/v_text.png" alt="文本查看器" style="margin: 0 3px; width: 200px; height: auto;"/>
-    			<img src="images/resource.png" alt="系统资源" style="margin: 0 3px; width: 200px; height: auto;"/>
-    			<img src="images/procman.png" alt="任务管理" style="margin: 0 3px; width: 200px; height: auto;"/>
-    			<img src="images/page_list.png" alt="页面切换" style="margin: 0 3px; width: 200px; height: auto;"/>
-  		  </marquee>
+      <a class="hero-link" href="#config">
+        <div class="hero-strip">
+          <div class="hero-strip-track">
+            <img src="images/fileman.png" alt="文件管理器" />
+            <img src="images/v_text.png" alt="文本查看器" />
+            <img src="images/resource.png" alt="系统资源" />
+            <img src="images/procman.png" alt="任务管理" />
+            <img src="images/page_list.png" alt="页面切换" />
+          </div>
+        </div>
       </a>
       <hr>
       <ul class="hero-nav">
@@ -538,9 +257,9 @@
 
     <section class="heti" id="app">
       <h2>从应用程序看来</h2>
-      <figure>
-        <a style="display: block;" href="images/arch_app.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
-          <img style="width: 100%; height: auto;" width="980" height="660" src="images/arch_app.svg" alt="应用程序视角的系统结构图：SDK 中 malloc/free、printf、os_mq_*、任务与时间直接经 svc 进入内核分发表；libwin、file_*、exec_file 经内核消息队列与服务总线把请求转交用户服务；用户服务再通过驱动通道访问硬件。" />
+      <figure class="arch-figure">
+        <a class="figure-link" href="images/arch_app.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
+          <img width="980" height="660" src="images/arch_app.svg" alt="应用程序视角的系统结构图：SDK 中 malloc/free、printf、os_mq_*、任务与时间直接经 svc 进入内核分发表；libwin、file_*、exec_file 经内核消息队列与服务总线把请求转交用户服务；用户服务再通过驱动通道访问硬件。" />
         </a>
         <figcaption>应用程序视角：直接系统调用与用户服务 RPC 两条路径</figcaption>
       </figure>
@@ -575,9 +294,9 @@
 
     <section class="heti" id="priv">
       <h2>从特权程序看来</h2>
-      <figure>
-        <a style="display: block;" href="images/arch_priv.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
-          <img style="width: 100%; height: auto;" width="980" height="520" src="images/arch_priv.svg" alt="特权程序视角的结构图：普通应用路径全部置灰；特权程序经 SC_DRIVER_FUNC 可分别选用三条彼此独立的机制——特权等级运行代码、任意 MMIO、中断注册，各自对应 CPU、外设 MMIO 区域与中断对象。" />
+      <figure class="arch-figure">
+        <a class="figure-link" href="images/arch_priv.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
+          <img width="980" height="520" src="images/arch_priv.svg" alt="特权程序视角的结构图：普通应用路径全部置灰；特权程序经 SC_DRIVER_FUNC 可分别选用三条彼此独立的机制——特权等级运行代码、任意 MMIO、中断注册，各自对应 CPU、外设 MMIO 区域与中断对象。" />
         </a>
         <figcaption>特权程序视角：三条彼此独立的机制（置灰部分为普通应用路径）</figcaption>
       </figure>
@@ -599,9 +318,9 @@
 
     <section class="heti" id="kernel">
       <h2>从内核机制看来</h2>
-      <figure>
-        <a style="display: block;" href="images/arch_kernel.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
-          <img style="width: 100%; height: auto;" width="980" height="650" src="images/arch_kernel.svg" alt="内核机制结构图：任务系统、引用计数对象系统、生命周期回调、伙伴分配器、MPU 重载、消息队列与系统调用分发表。" />
+      <figure class="arch-figure">
+        <a class="figure-link" href="images/arch_kernel.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
+          <img width="980" height="650" src="images/arch_kernel.svg" alt="内核机制结构图：任务系统、引用计数对象系统、生命周期回调、伙伴分配器、MPU 重载、消息队列与系统调用分发表。" />
         </a>
         <figcaption>内核机制：任务、对象系统、内存分配与系统调用分派</figcaption>
       </figure>
@@ -617,7 +336,7 @@
     <section class="heti" id="author">
       <h2>从作者看来</h2>
       <figure class="float-on-scale">
-          <img style="width: 240px;height:300px;"  width="489" height="611" title="文章内容稿&#10使用 https://matrix.tencent.com/ai-detect/ &#10于2026年12月17日检测无疑似 AI 生成内容。" alt="文章内容稿&#10使用 https://matrix.tencent.com/ai-detect/ &#10于2026年12月17日检测&#10无疑似 AI 生成内容。" src="images/no_ai.png" />
+          <img width="489" height="611" title="文章内容稿&#10使用 https://matrix.tencent.com/ai-detect/ &#10于2026年12月17日检测无疑似 AI 生成内容。" alt="文章内容稿&#10使用 https://matrix.tencent.com/ai-detect/ &#10于2026年12月17日检测&#10无疑似 AI 生成内容。" src="images/no_ai.png" />
           <figcaption>文章纯人类撰写，但代码和插图不是</figcaption>
         </figure>
             <p>玩具的钻木取火项目，无商业应用价值。</p>
@@ -655,163 +374,8 @@ Killing current task (8).
     </section>
   </div>
 
-  <script>
-    // ---- 关闭/开启 scroll-snap（原有逻辑） ----
-    const hero = document.querySelector('.fadeout');
-    const content = document.querySelector('.content');
-    let timer_id = null;
-    const io = new IntersectionObserver(([entry]) => {
-      if (timer_id || !entry.isIntersecting || entry.intersectionRatio < 0.01) {
-        document.documentElement.classList.add('no-snap');
-      } else {
-        document.documentElement.classList.remove('no-snap');
-      }
-    }, { threshold: [0, 0.1, 1] });
+  <script src="js/main.js"></script>
 
-    io.observe(hero);
-
-    // ---- 高亮条：同时覆盖多个可见 section 的对应链接，并自动滚动 nav ----
-    (function () {
-      const nav = document.querySelector('nav');
-      const track = nav.querySelector('.track');
-      const highlighter = track.querySelector('.highlighter');
-      const sections = Array.from(document.querySelectorAll('.content section'));
-      const links = Array.from(track.querySelectorAll('a'));
-
-      let ticking = false;
-
-
-      function update() {
-        ticking = false;
-        const vh = window.innerHeight;
-        const trackRect = track.getBoundingClientRect();
-
-        let minL = Infinity;
-        let maxR = -Infinity;
-        let hasVisible = false;
-
-        for (let i = 0; i < sections.length; i++) {
-          const rect = sections[i].getBoundingClientRect();
-          const start = Math.max(0, Math.min(1, -rect.top / rect.height));
-          const end = Math.max(0, Math.min(1, (vh - rect.top) / rect.height));
-          if (end <= start) continue;
-
-          const link = links[i];
-          if (!link) continue;
-
-          const linkRect = link.getBoundingClientRect();
-          const linkLeft = linkRect.left - trackRect.left;
-          const linkWidth = linkRect.width;
-
-          const l = linkLeft + start * linkWidth;
-          const r = linkLeft + end * linkWidth;
-
-          if (l < minL) minL = l;
-          if (r > maxR) maxR = r;
-          hasVisible = true;
-        }
-
-        if (!hasVisible) {
-          highlighter.style.opacity = '0';
-          return;
-        }
-
-        const left = minL;
-        const width = Math.max(2, maxR - minL);
-
-        highlighter.style.left = left + 'px';
-        highlighter.style.width = width + 'px';
-        highlighter.style.opacity = '1';
-
-        // 自动横向滚动 nav，使高亮区域可见
-        if (nav.scrollWidth > nav.clientWidth) {
-          const padding = 0;
-          const scrollLeft = nav.scrollLeft;
-          const clientWidth = nav.clientWidth;
-          let target = scrollLeft;
-
-          if (left < scrollLeft + padding) {
-            target = Math.max(0, left - padding);
-          } else if (left + width > scrollLeft + clientWidth - padding) {
-            target = Math.min(
-              nav.scrollWidth - clientWidth,
-              left + width - clientWidth + padding
-            );
-          }
-
-          if (Math.abs(target - scrollLeft) > 1) {
-            nav.scrollLeft = target;
-          }
-        }
-      }
-
-      let last_scrollTop = 0;
-      let last_time = 0;
-      let target_ele = null;
-      let last_speed = 0;
-      function doWinScroll() {
-        try {
-          let cur_time = performance.now()
-          let delta_time = cur_time - last_time;
-          let speed = (document.documentElement.scrollTop - last_scrollTop) / delta_time * 1000;
-          if (Math.abs(speed - last_speed) < 100) speed = last_speed
-          if (delta_time > 1000) delta_time = 0;
-          let resu = nav.getBoundingClientRect().bottom - target_ele.getBoundingClientRect().top
-
-          let acc = resu * 500 * delta_time / 1000
-
-          speed -= acc + speed * 0.1
-          speed = Math.tanh(speed / 4000) * 4000
-          console.log(speed)
-          // last_scrollTop = document.documentElement.scrollTop
-          last_scrollTop += + speed * delta_time / 1000
-          document.documentElement.scrollTop = last_scrollTop
-          last_time = cur_time
-          last_speed = speed
-          if (Math.abs(resu) > 2 || Math.abs(speed) > 5) {
-            timer_id = requestAnimationFrame(doWinScroll);
-          } else { timer_id = null }
-
-        } catch (e) { timer_id = null; throw e }
-      }
-
-      function clickScroll(event) {
-        let anchor = event.target.closest("a");
-        if(!anchor) return;
-        let target_id = anchor.hash;
-        if (!target_id) return;
-        // 处理 Snap 攒下来的神秘动能
-        document.documentElement.scrollTop = document.documentElement.scrollTop;
-        document.documentElement.classList.add('no-snap');
-        target_id = target_id.replace("#", "")
-        let ele = document.getElementById(target_id)
-        if (!ele) return;
-        event.preventDefault();
-        target_ele = ele;
-        
-        if (timer_id === null) {;
-          last_speed = 0;
-          last_time = 0;
-          last_scrollTop = document.documentElement.scrollTop;
-          timer_id = requestAnimationFrame(doWinScroll);
-        }
-      }
-      document.body.addEventListener("click", clickScroll)
-      function onScroll() {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(update);
-        }
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-
-      update();
-    })();
-  </script>
-
-  <script src="/js/non-render-blocking-script.js"></script>
 </body>
 
 </html>

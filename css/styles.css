@@ -1,0 +1,347 @@
+/* XOS 宣传页样式（自 index.html 内联样式迁出） */
+
+:root {
+  /* 颜色 */
+  --background: white;
+  --nav-link-color: #3377ff;
+  --nav-link-hover-bg: rgba(120, 180, 255, 0.3);
+
+  /* 导航 */
+  --nav-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+  --nav-link-padding: 0.5em;
+  --scroll-padding-top: 2em;
+
+  /* 布局尺寸 */
+  --header-height-offset: 7em;
+  --fadeout-height: 5em;
+  --fadeout-margin-bottom: 2em;
+
+  /* section */
+  --section-width: 768px;
+  --section-min-width: 61.8%;
+  --section-min-height-offset: 2em;
+  --section-padding-bottom: 4em;
+
+  /* 分隔线 */
+  --divider-width: 80%;
+  --divider-height: 1px;
+  --divider-top: -2em;
+  --divider-dash-size: 1em;
+  --divider-gradient: linear-gradient(to right,
+      currentColor 50%,
+      transparent 50%);
+
+  /* 渐隐 */
+  --fadeout-gradient: linear-gradient(to bottom,
+      var(--background),
+      rgba(0, 0, 0, 0));
+}
+
+html {
+  height: 100%;
+  scroll-snap-type: y mandatory;
+  overflow-y: auto;
+  /*scroll-behavior: smooth;*/
+}
+
+html.no-snap {
+  scroll-snap-type: none;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+body>* {
+  flex: none;
+}
+
+.content {
+  flex-direction: column;
+  height: 100%;
+}
+
+.content::after {
+  content: " ";
+  flex: 1;
+}
+
+ul,
+nav {
+  background: transparent;
+}
+
+header {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: calc(100% - var(--header-height-offset));
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--background);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+header > div {
+  flex: 0;
+}
+nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-around;
+  overflow-x: auto;
+  background: var(--background);
+  box-shadow: var(--nav-shadow);
+  scrollbar-width: none;
+}
+
+nav:hover,
+nav:focus-within {
+  scrollbar-width: thin;
+}
+
+h2 {
+  text-align: center;
+}
+
+nav a {
+  flex: 0 0 max-content;
+  padding: var(--nav-link-padding);
+  color: var(--nav-link-color);
+  line-height: 1;
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+}
+
+nav a:hover {
+  background-color: var(--nav-link-hover-bg);
+}
+
+/* ---- 高亮条 / 阅读进度条 ---- */
+.track {
+  position: relative;
+  display: flex;
+  flex: none;
+  /* 不收缩，宽度由链接内容决定 */
+}
+
+.highlighter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background-color: #ffeeaa;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  will-change: left, width;
+}
+
+.fadeout {
+  position: relative;
+  z-index: 2;
+  height: var(--fadeout-height);
+  margin-bottom: var(--fadeout-margin-bottom);
+  background-image: var(--fadeout-gradient);
+}
+
+section {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--section-width);
+  /* min-width: var(--section-min-width); */
+  max-width: calc(100% - 2em);
+  margin: 0 auto;
+  padding-bottom: var(--section-padding-bottom);
+  scroll-snap-align: start;
+  scroll-margin-top: 3em;
+  scroll-snap-stop: always;
+}
+
+section+section::before {
+  content: "";
+  position: relative;
+  top: var(--divider-top);
+  display: block;
+  box-sizing: border-box;
+  width: var(--divider-width);
+  height: var(--divider-height);
+  margin: auto;
+  background: var(--divider-gradient);
+  background-size: var(--divider-dash-size);
+}
+
+table.peri {
+  min-width: 100%;
+  border-collapse: collapse;
+  margin: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.peri thead th {
+  border-top: 3px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+
+.peri tbody tr:last-child td {
+  border-bottom: 3px solid currentColor;
+}
+
+.peri td {
+  padding: 3px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.txtimg.txtimg {
+  padding-inline-start: 0;
+}
+.txtimg.txtimg li {
+  list-style: none;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 1em;
+  border-bottom: 1px solid grey;
+  text-align: justify;
+}
+.txtimg.txtimg .left {
+  margin-left: 32px;
+  display: list-item;
+  list-style-type: disc;
+  flex: 1;
+}
+.txtimg.txtimg .right {
+  margin: 1em auto;
+  margin-top: 0;;
+  padding: 0 1em;
+  /* flex : 0; */
+}
+section img {
+  border: 1px solid currentColor;
+}
+.txtimg img{
+  box-shadow: 3px 3px 3px gray;
+}
+.float-on-scale {
+  float: right;
+}
+.hero-nav {
+  text-align: center;
+  padding: 0 2em;
+  margin: 0;
+}
+hr {
+  width: 80%;
+
+}
+.hero-nav li {
+  display: inline-block;
+}
+.hero-nav li a {
+  color:#3377ff;
+  text-decoration: none;
+}
+.hero-nav li+li::before {
+  content: "· ";
+}
+@media screen and (max-width: 639px) {
+  /* 小屏幕 */
+  ul.txtimg.txtimg li {
+    flex-direction: column;
+  }
+  ul.txtimg.txtimg li .right {
+    padding: 0;
+    overflow-x: auto;
+  }
+  .float-on-scale {
+    float:none;
+  }
+  figure {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ---- 页面片段（原内联 style 属性迁入） ---- */
+.title-block {
+  text-align: center;
+}
+
+.hero-link {
+  display: block;
+  appearance: none;
+  border: none;
+  background: none;
+}
+
+/* ---- 首屏图片横向滚动（替代 <marquee>） ----
+   轨道宽度由图片决定；容器宽度通过 cqw 取得。
+   位移 min(0px, 100cqw - 100%)：图片总宽小于容器时位移为 0，不滚动；
+   只有溢出时才往返移动，且恰好移动到露出最后一张图的位置。 */
+.hero-strip {
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.hero-strip-track {
+  display: flex;
+  width: max-content;
+  animation: hero-strip-marquee 6s linear infinite alternate;
+  will-change: transform;
+}
+
+.hero-strip img {
+  flex: none;
+  margin: 0 3px;
+  width: 200px;
+  height: auto;
+}
+
+@keyframes hero-strip-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(min(0px, calc(100cqw - 100%)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-strip {
+    overflow-x: auto;
+  }
+
+  .hero-strip-track {
+    animation: none;
+  }
+}
+
+.figure-link {
+  display: block;
+}
+
+.arch-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.float-on-scale img {
+  width: 240px;
+  height: 300px;
+}
