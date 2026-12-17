@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="'Noto Sans CJK SC','Source Han Sans CN','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#3377ff"/>
+    </marker>
+  </defs>
+  <rect width="980" height="520" fill="#ffffff"/>
+
+  <rect x="20" y="14" width="14" height="14" fill="#eef4ff" stroke="#3377ff"/>
+  <text x="42" y="26" font-size="12" fill="#1c3f8f">点亮：特权程序的三条独立通道</text>
+  <rect x="300" y="14" width="14" height="14" fill="#f6f6f6" stroke="#bbb"/>
+  <text x="322" y="26" font-size="12" fill="#999">置灰：普通应用路径</text>
+
+  <text x="20" y="58" font-size="12.5" font-weight="bold" fill="#999">其他部分（置灰）</text>
+  <g fill="#f6f6f6" stroke="#c8c8c8">
+    <rect x="20" y="68" width="240" height="54" rx="5"/>
+    <rect x="20" y="134" width="240" height="54" rx="5"/>
+    <rect x="20" y="200" width="240" height="54" rx="5"/>
+    <rect x="20" y="266" width="240" height="54" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#a8a8a8">
+    <text x="140" y="92">普通应用（MPU 隔离）</text>
+    <text x="140" y="108" font-size="10">代码 · 堆 · 栈</text>
+    <text x="140" y="158">SDK：libwin / file_* / exec_file</text>
+    <text x="140" y="174" font-size="10">经 RPC 使用用户服务</text>
+    <text x="140" y="224">svc #x 其他系统调用</text>
+    <text x="140" y="240" font-size="10">任务 · 内存 · 队列 · 总线</text>
+    <text x="140" y="290">内核与用户服务</text>
+    <text x="140" y="306" font-size="10">调度器 · 对象系统 · 服务进程</text>
+  </g>
+  <text x="20" y="344" font-size="10.5" fill="#777">普通程序无论怎样调用，都不能直接</text>
+  <text x="20" y="360" font-size="10.5" fill="#777">执行特权代码、访问外设 MMIO 或注册中断。</text>
+
+  <g fill="#eef4ff" stroke="#3377ff">
+    <rect x="290" y="44" width="670" height="64" rx="6"/>
+    <rect x="290" y="132" width="670" height="34" rx="4"/>
+    <rect x="300" y="206" width="200" height="76" rx="6"/>
+    <rect x="520" y="206" width="200" height="76" rx="6"/>
+    <rect x="740" y="206" width="200" height="76" rx="6"/>
+  </g>
+  <g fill="#f4f9ff" stroke="#3377ff" stroke-dasharray="4 3">
+    <rect x="300" y="310" width="200" height="72" rx="6"/>
+    <rect x="520" y="310" width="200" height="72" rx="6"/>
+    <rect x="740" y="310" width="200" height="72" rx="6"/>
+  </g>
+  <g text-anchor="middle" font-size="14" font-weight="bold" fill="#1c3f8f">
+    <text x="625" y="74">特权程序（TASK_FLAG_DRIVER）</text>
+  </g>
+  <g text-anchor="middle" font-size="11" fill="#3f5f9f">
+    <text x="625" y="94">与普通程序编制相同；不能由普通途径启动，权限被剥夺后不可恢复</text>
+    <text x="625" y="153" font-size="12.5">SC_DRIVER_FUNC ── 由 task-&gt;sys_call_params[1] 选择其中一种机制</text>
+  </g>
+  <g text-anchor="middle" font-size="11" fill="#3f5f9f">
+    <text x="400" y="232" font-size="13" font-weight="bold" fill="#1c3f8f">以特权等级运行代码</text>
+    <text x="400" y="252">D_FUNC_PRIVILEGED</text>
+    <text x="400" y="270">暂停调度，直接执行入口函数</text>
+    <text x="620" y="232" font-size="13" font-weight="bold" fill="#1c3f8f">任意 MMIO</text>
+    <text x="620" y="252">D_FUNC_MMIO</text>
+    <text x="620" y="270">映射设备内存（MEM_ATTR_DEVICE）</text>
+    <text x="840" y="232" font-size="13" font-weight="bold" fill="#1c3f8f">中断注册</text>
+    <text x="840" y="252">D_FUNC_INT</text>
+    <text x="840" y="270">interrupt_table[92] · NVIC 使能</text>
+  </g>
+  <g text-anchor="middle" font-size="11" fill="#3f5f9f">
+    <text x="400" y="336" font-size="12.5" font-weight="bold" fill="#1c3f8f">CPU</text>
+    <text x="400" y="356">内核暂停，代码获得完整 CPU</text>
+    <text x="400" y="372">适合时序攸关的短操作</text>
+    <text x="620" y="336" font-size="12.5" font-weight="bold" fill="#1c3f8f">外设 MMIO 区域</text>
+    <text x="620" y="356">LCD · NOR · SDRAM · 触摸</text>
+    <text x="620" y="372">随任务调度访问，与普通代码无异</text>
+    <text x="840" y="336" font-size="12.5" font-weight="bold" fill="#1c3f8f">中断对象</text>
+    <text x="840" y="356">绑定服务函数，可关联消息队列</text>
+    <text x="840" y="372">返回值可唤醒等待中的进程</text>
+  </g>
+  <text x="20" y="406" font-size="12.5" font-weight="bold" fill="#333">硬件（STM32F429）</text>
+  <g fill="#f2f2f2" stroke="#444">
+    <rect x="20" y="416" width="145" height="56" rx="5"/>
+    <rect x="175" y="416" width="145" height="56" rx="5"/>
+    <rect x="330" y="416" width="145" height="56" rx="5"/>
+    <rect x="485" y="416" width="145" height="56" rx="5"/>
+    <rect x="640" y="416" width="145" height="56" rx="5"/>
+    <rect x="795" y="416" width="145" height="56" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-size="12" font-weight="bold" fill="#222">
+    <text x="92" y="440">ST7789</text>
+    <text x="247" y="440">XPT2046</text>
+    <text x="402" y="440">W25Q256</text>
+    <text x="557" y="440">W9825G6KH</text>
+    <text x="712" y="440">USART1</text>
+    <text x="867" y="440">NVIC</text>
+  </g>
+  <g text-anchor="middle" font-size="10" fill="#555">
+    <text x="92" y="458">LCD · SPI4</text>
+    <text x="247" y="458">触摸 · SPI2</text>
+    <text x="402" y="458">NOR · SPI5</text>
+    <text x="557" y="458">SDRAM · FMC</text>
+    <text x="712" y="458">115200 串口</text>
+    <text x="867" y="458">中断向量</text>
+  </g>
+
+  <g stroke="#3377ff" stroke-width="1.8" fill="none" marker-end="url(#arr)">
+    <line x1="625" y1="108" x2="625" y2="129"/>
+    <polyline points="625,166 625,182 400,182 400,203"/>
+    <polyline points="625,182 620,182 620,203"/>
+    <polyline points="625,182 840,182 840,203"/>
+    <line x1="400" y1="282" x2="400" y2="307"/>
+    <line x1="620" y1="282" x2="620" y2="307"/>
+    <line x1="840" y1="282" x2="840" y2="307"/>
+    <line x1="620" y1="382" x2="620" y2="413"/>
+    <line x1="840" y1="382" x2="840" y2="413"/>
+  </g>
+  <g font-size="9.5" fill="#3f5f9f">
+    <text x="630" y="123">svc #x</text>
+  </g>
+  <text x="20" y="500" font-size="11" fill="#777">三条通道是彼此独立的机制：同一特权程序可以按需分别启用，互不依赖，也不存在先后顺序。</text>
+</svg>

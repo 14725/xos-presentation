@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="660" viewBox="0 0 980 660" font-family="'Noto Sans CJK SC','Source Han Sans CN','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#555"/>
+    </marker>
+    <marker id="arrp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#7b3fbf"/>
+    </marker>
+  </defs>
+  <rect width="980" height="660" fill="#ffffff"/>
+
+  <text x="20" y="26" font-size="14" font-weight="bold" fill="#333">应用程序（各自的 MPU 内存区域）</text>
+  <g fill="#eef4ff" stroke="#3377ff">
+    <rect x="20" y="36" width="172" height="72" rx="6"/>
+    <rect x="207" y="36" width="172" height="72" rx="6"/>
+    <rect x="394" y="36" width="172" height="72" rx="6"/>
+    <rect x="581" y="36" width="172" height="72" rx="6"/>
+    <rect x="768" y="36" width="172" height="72" rx="6"/>
+  </g>
+  <g text-anchor="middle" font-size="15" font-weight="bold" fill="#1c3f8f">
+    <text x="106" y="68">fileman.elf</text>
+    <text x="293" y="68">v_text.elf</text>
+    <text x="480" y="68">v_image.elf</text>
+    <text x="667" y="68">procman.elf</text>
+    <text x="854" y="68">cube.elf</text>
+  </g>
+  <g text-anchor="middle" font-size="11.5" fill="#446">
+    <text x="106" y="92">代码 · 堆 · 栈</text>
+    <text x="293" y="92">代码 · 堆 · 栈</text>
+    <text x="480" y="92">代码 · 堆 · 栈</text>
+    <text x="667" y="92">代码 · 堆 · 栈</text>
+    <text x="854" y="92">示例程序</text>
+  </g>
+
+  <text x="20" y="136" font-size="13" font-weight="bold" fill="#1c3f8f">SDK：直接系统调用</text>
+  <g fill="#eef4ff" stroke="#3377ff">
+    <rect x="20" y="146" width="110" height="58" rx="5"/>
+    <rect x="139" y="146" width="110" height="58" rx="5"/>
+    <rect x="258" y="146" width="110" height="58" rx="5"/>
+    <rect x="377" y="146" width="110" height="58" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1c3f8f">
+    <text x="75" y="168">malloc / free</text>
+    <text x="194" y="168">printf</text>
+    <text x="313" y="168">os_mq_*</text>
+    <text x="432" y="168">任务 / 时间</text>
+  </g>
+  <g text-anchor="middle" font-size="10" fill="#3f5f9f">
+    <text x="75" y="186">SC_MEM_*</text>
+    <text x="194" y="186">SC_DEBUG_*</text>
+    <text x="313" y="186">SC_QUEUE_*</text>
+    <text x="432" y="186">SC_TASK_* / TIME</text>
+  </g>
+
+  <text x="520" y="136" font-size="13" font-weight="bold" fill="#4a1f80">SDK：用户服务客户端（RPC）</text>
+  <g fill="#f8f2fd" stroke="#7b3fbf">
+    <rect x="520" y="146" width="136" height="58" rx="5"/>
+    <rect x="666" y="146" width="136" height="58" rx="5"/>
+    <rect x="812" y="146" width="136" height="58" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-size="12.5" font-weight="bold" fill="#4a1f80">
+    <text x="588" y="168">libwin</text>
+    <text x="734" y="168">file_*</text>
+    <text x="880" y="168">exec_file</text>
+  </g>
+  <g text-anchor="middle" font-size="10" fill="#6a4a8f">
+    <text x="588" y="186">window_* RPC</text>
+    <text x="734" y="186">文件读写 RPC</text>
+    <text x="880" y="186">加载与参数 RPC</text>
+  </g>
+
+  <rect x="20" y="238" width="940" height="32" rx="4" fill="#fff6dd" stroke="#b8860b"/>
+  <text x="490" y="259" text-anchor="middle" font-size="12" font-weight="bold" fill="#7a5a00">svc #x ── 用户态 / 内核边界：直接调用进入分发表；RPC 消息经内核队列转交服务进程</text>
+
+  <rect x="20" y="292" width="670" height="180" rx="8" fill="#f3faf3" stroke="#2e7d32"/>
+  <text x="34" y="316" font-size="13.5" font-weight="bold" fill="#1b5e20">内核（内核态）</text>
+  <g fill="#eef8ee" stroke="#2e7d32">
+    <rect x="34" y="326" width="200" height="48" rx="5"/>
+    <rect x="244" y="326" width="200" height="48" rx="5"/>
+    <rect x="454" y="326" width="200" height="48" rx="5"/>
+    <rect x="34" y="384" width="200" height="48" rx="5"/>
+    <rect x="244" y="384" width="200" height="48" rx="5"/>
+    <rect x="454" y="384" width="200" height="48" rx="5"/>
+  </g>
+  <g font-size="12.5" font-weight="bold" fill="#1b5e20">
+    <text x="46" y="346">分发表 syscall_table</text>
+    <text x="256" y="346">消息队列</text>
+    <text x="466" y="346">服务总线</text>
+    <text x="46" y="404">调度器</text>
+    <text x="256" y="404">对象系统</text>
+    <text x="466" y="404">伙伴分配器</text>
+  </g>
+  <g font-size="10.5" fill="#3d6b41">
+    <text x="46" y="362">SC_* → 处理函数</text>
+    <text x="256" y="362">环形缓冲 · 等待唤醒</text>
+    <text x="466" y="362">type + name 注册</text>
+    <text x="46" y="420">带优先级轮换（4 级）</text>
+    <text x="256" y="420">引用计数 · 生命周期回调</text>
+    <text x="466" y="420">按 2 的幂次切分</text>
+  </g>
+  <text x="34" y="456" font-size="10.5" fill="#3d6b41">内存、消息队列、服务总线、中断与串口都由对象系统统一管理。</text>
+  <rect x="710" y="292" width="250" height="208" rx="8" fill="#f8f2fd" stroke="#7b3fbf"/>
+  <text x="724" y="316" font-size="12.5" font-weight="bold" fill="#4a1f80">用户服务（特权程序）</text>
+  <g fill="#f6eefc" stroke="#7b3fbf">
+    <rect x="720" y="326" width="230" height="44" rx="5"/>
+    <rect x="720" y="378" width="230" height="44" rx="5"/>
+    <rect x="720" y="430" width="230" height="44" rx="5"/>
+  </g>
+  <g font-size="12.5" font-weight="bold" fill="#4a1f80">
+    <text x="732" y="345">screen.elf</text>
+    <text x="732" y="397">spifs</text>
+    <text x="732" y="449">elf_server</text>
+  </g>
+  <g font-size="10" fill="#6a4a8f">
+    <text x="732" y="361">页面管理 · 触摸事件</text>
+    <text x="732" y="413">LittleFS · SPI NOR</text>
+    <text x="732" y="465">ELF 加载 · 新任务</text>
+  </g>
+  <text x="724" y="490" font-size="10" fill="#6a4a8f">另有 uart shell（调试命令行）</text>
+
+  <rect x="20" y="530" width="940" height="110" rx="8" fill="#f7f7f7" stroke="#444"/>
+  <text x="34" y="552" font-size="13" font-weight="bold" fill="#333">硬件（STM32F429）</text>
+  <g fill="#f2f2f2" stroke="#444">
+    <rect x="30" y="562" width="145" height="56" rx="5"/>
+    <rect x="185" y="562" width="145" height="56" rx="5"/>
+    <rect x="340" y="562" width="145" height="56" rx="5"/>
+    <rect x="495" y="562" width="145" height="56" rx="5"/>
+    <rect x="650" y="562" width="145" height="56" rx="5"/>
+    <rect x="805" y="562" width="145" height="56" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">
+    <text x="102" y="586">ST7789</text>
+    <text x="257" y="586">XPT2046</text>
+    <text x="412" y="586">W25Q256</text>
+    <text x="567" y="586">W9825G6KH</text>
+    <text x="722" y="586">USART1</text>
+    <text x="877" y="586">NVIC / SysTick</text>
+  </g>
+  <g text-anchor="middle" font-size="10" fill="#555">
+    <text x="102" y="604">LCD · SPI4</text>
+    <text x="257" y="604">触摸 · SPI2</text>
+    <text x="412" y="604">NOR · SPI5</text>
+    <text x="567" y="604">SDRAM · FMC</text>
+    <text x="722" y="604">115200 串口</text>
+    <text x="877" y="604">中断与调度节拍</text>
+  </g>
+
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#arr)">
+    <line x1="250" y1="108" x2="250" y2="146"/>
+    <line x1="730" y1="108" x2="730" y2="146"/>
+    <line x1="75" y1="204" x2="75" y2="238"/>
+    <line x1="194" y1="204" x2="194" y2="238"/>
+    <line x1="313" y1="204" x2="313" y2="238"/>
+    <line x1="432" y1="204" x2="432" y2="238"/>
+    <line x1="180" y1="270" x2="180" y2="326"/>
+    <line x1="600" y1="270" x2="600" y2="326"/>
+    <line x1="430" y1="472" x2="430" y2="530"/>
+    <line x1="845" y1="500" x2="845" y2="530"/>
+  </g>
+  <g stroke="#7b3fbf" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#arrp)">
+    <line x1="588" y1="204" x2="588" y2="238"/>
+    <line x1="734" y1="204" x2="734" y2="238"/>
+    <line x1="880" y1="204" x2="880" y2="238"/>
+    <line x1="654" y1="350" x2="707" y2="350"/>
+    <line x1="707" y1="368" x2="654" y2="368"/>
+  </g>
+  <g font-size="9.5" fill="#777">
+    <text x="187" y="284">svc 分派</text>
+    <text x="607" y="284">队列 / 总线操作</text>
+    <text x="20" y="522">实线：直接路径　虚线：用户服务 RPC（消息经内核队列转发）</text>
+    <text x="838" y="516" text-anchor="end">驱动通道（MMIO / 中断）</text>
+    <text x="674" y="344">RPC</text>
+  </g>
+</svg>

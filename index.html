@@ -8,18 +8,6 @@
 
   <title>XOS - eXaggerating OS</title>
 
-  <link rel="stylesheet" href="/css/styles.css" />
-  <link rel="stylesheet" href="/css/print.css" media="print" />
-
-  <link rel="icon" href="/favicon.ico" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-
-  <link rel="canonical" href="https://web.site/page" />
-  <link rel="alternate" type="text/markdown" href="https://web.site/page.md" />
-  <link rel="me" href="https://mastodon.social/@username" />
-  <link rel="site.standard.publication" href="at://[DID]/site.standard.publication/[RKEY]" />
   <link rel="stylesheet" href="heti.min.css">
   <style>
     :root {
@@ -104,8 +92,13 @@
       overflow: hidden;
       background: var(--background);
       scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-
+    header > div {
+      flex: 0;
+    }
     nav {
       position: fixed;
       top: 0;
@@ -224,38 +217,85 @@
       text-align: center;
     }
     
-    ul.txtimg.txtimg {
+    .txtimg.txtimg {
       padding-inline-start: 0;
     }
-    ul.txtimg.txtimg li {
+    .txtimg.txtimg li {
       list-style: none;
       overflow: hidden;
       display: flex;
       margin-bottom: 1em;
       border-bottom: 1px solid grey;
+      text-align: justify;
     }
-    ul.txtimg.txtimg li .left {
+    .txtimg.txtimg .left {
       margin-left: 32px;
       display: list-item;
       list-style-type: disc;
       flex: 1;
     }
-    ul.txtimg.txtimg li .right {
+    .txtimg.txtimg .right {
       margin: 1em auto;
       margin-top: 0;;
-      flex : 0;
+      padding: 0 1em;
+      /* flex : 0; */
     }
-    img {
+    section img {
       border: 1px solid currentColor;
+    }
+    .txtimg img{
       box-shadow: 3px 3px 3px gray;
+    }
+    .float-on-scale {
+      float: right;
+    }
+    .hero-nav {
+      text-align: center;
+      padding: 0 2em;
+      margin: 0;
+    }
+    hr {
+      width: 80%;
+    
+    }
+    .hero-nav li {
+      display: inline-block;
+    }
+    .hero-nav li a {
+      color:#3377ff;
+      text-decoration: none;
+    }
+    .hero-nav li+li::before {
+      content: "· ";
     }
     @media screen and (max-width: 639px) {
       /* 小屏幕 */
       ul.txtimg.txtimg li {
         flex-direction: column;
       }
+      ul.txtimg.txtimg li .right {
+        padding: 0;
+        overflow-x: auto;
+      }
+      .float-on-scale {
+        float:none;
+      }
+      figure {
+        margin-left: auto;
+        margin-right: auto;
+      }
     }
   </style>
+
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="canonical" href="https://14725.github.com/xos_persentation" />
+
   <meta name="description" content="XOS 是......" />
   <meta property="og:image" content="https://web.site/sm.jpg" />
   <meta property="og:url" content="https://web.site/page" />
@@ -264,23 +304,37 @@
 </head>
 
 <body>
+  
+  
   <header class="snap-point">
-    <div style="text-align: center">
-      <h1>XOS</h1>
-      <p>eXaggerating Operating System</p>
-      <p>这是一台电脑！电脑加功能是不需要烧固件的！</p>
+    <div>
+      <div style="text-align: center">
+        <h1>XOS</h1>
+        <p>eXaggerating Operating System</p>
+        <p>这是一台电脑！电脑加功能是不需要烧固件的！</p>
+      </div>
+      <a style="display: block; appearance: none; border: none; background: none;" href="#config">
+        <marquee behavior="alternate" scrollamount="5" width="100%">
+    			<img src="images/fileman.png" alt="文件管理器" style="margin: 0 3px; width: 200px; height: auto;"/>
+    			<img src="images/v_text.png" alt="文本查看器" style="margin: 0 3px; width: 200px; height: auto;"/>
+    			<img src="images/resource.png" alt="系统资源" style="margin: 0 3px; width: 200px; height: auto;"/>
+    			<img src="images/procman.png" alt="任务管理" style="margin: 0 3px; width: 200px; height: auto;"/>
+    			<img src="images/page_list.png" alt="页面切换" style="margin: 0 3px; width: 200px; height: auto;"/>
+  		  </marquee>
+      </a>
+      <hr>
+      <ul class="hero-nav">
+        <li><a tabindex="-1" href="#config">运行所需配置</a></li>
+        <li><a tabindex="-1" href="#user">从使用者看来</a></li>
+        <li><a tabindex="-1" href="#app">从应用程序看来</a></li>
+        <li><a tabindex="-1" href="#priv">从特权程序看来</a></li>
+        <li><a tabindex="-1" href="#kernel">从内核机制看来</a></li>
+        <li><a tabindex="-1" href="#author">从作者看来</a></li>
+      </ul>
+      
     </div>
-    <div style='
-				text-align: center;
-				margin: 1em auto;
-				width: max-content
-			'>
-      <small>
-        点击上图启动 QEMU，<br>
-        将下载 ~50MiB 文件，<br>
-        在手机等低算力平台上可能表现不佳。<br>
-      </small>
-    </div>
+    
+
   </header>
   <div class="fadeout"></div>
   <nav tabindex="-1" aria-hidden="true">
@@ -304,7 +358,7 @@
         <li><strong>W25Q256</strong> NOR Flash 在 SPI5。</li>
         <li><strong>ST7789</strong> LCD 驱动器在 SPI4。</li>
         <li><strong>XPT2046</strong> 触摸驱动器在 SPI2。</li>
-        <li>一个工作在 115200 波特的 TTL 电平 UART 串口。</li>
+        <li>一个工作在 115200 波特的 UART 串口。</li>
       </ul>
       <details>
         <summary>连接表</summary>
@@ -379,6 +433,12 @@
       </details>
 
       <p>此外，还提供一份修改版 QEMU 编译，可在电脑上运行虚拟平台。</p>
+      <ul>
+        <li><a href="./qemu/windows.html">Windows x64 仿真体验包</a></li>
+        <li><a href="./qemu/linux.html">GNU/Linux x86-64 仿真体验包</a></li>
+        <li><a href="./qemu/emu_warning.html">在线仿真<strong>（非常慢！）</strong></a></li>
+      </ul>
+      
     </section>
 
     <section class="heti" id="user">
@@ -387,44 +447,76 @@
       <ul class="txtimg">
         <li>
           <div class="left">
-            <strong>文件管理器</strong>。<br>用户可以访问设备存储（SPI NOR Flash）的文件，并且访问文件系统内存储的所有应用程序。这些程序会在执行时加载到内存中，因此，XOS 更像一个桌面系统 ——
+            <strong>文件管理器</strong>。<br>
+            用户可以访问设备存储（SPI NOR Flash）的文件，并且访问文件系统内存储的所有应用程序。这些程序会在执行时加载到内存中，因此，XOS 更像一个桌面系统 ——
             你不需要为了新的功能而重新链接固件。
           </div>
           <figure class="right">
-            <img width="320" height="240" src="images/fileman.png" alt="XOS 中的文件管理器。显示若干文件，具有删除按钮。"/>
+            <img width="320" height="240" src="images/fileman.png" alt="XOS 中的文件管理器。&#10显示若干文件，具有删除按钮。"/>
           </figure>
           
         </li>
         <li>
           <div class="left">
-            <strong>文本查看器</strong>。<br>简易的文本查看器，可以看非常长的文章，中文显示。触摸屏幕可以滚动。（IMAGE）
+            <strong>文本查看器</strong>。<br>
+            简易的文本查看器，可以看非常长的文章。触摸屏幕可以滚动，是闲暇时候看小说的绝佳选择。
+            不过嘛……频繁滑动屏幕有损屏幕外观。
+            你放心，XOS 使用 UTF-8 编码。
           </div>
           <figure class="right">
-            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本管理器。显示《流浪地球》的刹车时代片段，大约13行内容。"/>
+            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本查看器。&#10显示《流浪地球》的刹车时代片段，大约13行内容。"/>
           </figure>
         </li>
         <li>
           <div class="left">
-            <strong>系统资源</strong>。<br>了解你的设备还剩多少资源可供使用。展示系统内部资源消耗和系统内存消耗，以及当前运行的进程数量。（IMAGE）
+            <strong>图片查看器</strong>。<br>
+            基于 <a href="https://github.com/nothings/stb/blob/master/stb_image.h">stb_image 图片读取库</a> 的简易的图片查看器，支持缩放。这个查看器会把图片内容保留下来，因此比较耗费内存。32 MB 内存大约可以运行这个程序的 2 ~ 4 个实例。
           </div>
           <figure class="right">
-            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本管理器。显示《流浪地球》的刹车时代片段，大约13行内容。"/>
+            <img width="320" height="240"  src="images/v_image.png" alt="XOS 中的图片查看器。&#10显示一张冬日雪景照片，100%缩放。"/>
           </figure>
         </li>
         <li>
           <div class="left">
-            <strong>任务管理</strong><br>。了解您的设备正在运行什么程序，可以把后台进程结束掉，防止它们继续占用资源。
+            <strong>系统资源</strong>。<br>了解你的设备还剩多少资源可供使用。展示系统内部资源消耗和系统内存消耗，以及当前运行的进程数量。不过，作为和其他应用程序没有太大差别的普通应用程序，它本身需要大约 256 KB 内存来运行。
           </div>
           <figure class="right">
-            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本管理器。显示《流浪地球》的刹车时代片段，大约13行内容。"/>
+            <img width="320" height="240" src="images/resource.png" alt="XOS 系统资源监控界面。&#10显示内存使用情况。&#10内部内存 5KiB / 31KiB&#10用户内存 19M / 32M"/>
+          </figure>
+        </li>
+        <li>
+          <div class="left">
+            <strong>任务管理</strong>。<br>
+            了解您的设备正在运行什么程序，可以把后台进程结束掉，防止它们继续占用资源。
+            作为一个普通的程序，任务管理器自己会被显示在里面，但任务管理器没有勇气结束自己的生命。
+          </div>
+          <figure class="right">
+            <img width="320" height="240" src="images/procman.png" alt="XOS 任务管理界面。&#10显示正在运行的程序列表，可以结束进程。&#10共显示9个进程。"/>
           </figure>
         </li>
       </ul>
       <p>还有示例程序。</p>
-      <ul>
-        <li><strong>魔方</strong>。由 AI 制造的计算机图形学玩具，展示现代单片机被人低估的强大算力，足以支撑一些小型移动计算任务。（IMAGE）</li>
+      <ul class="txtimg">
+        <li>
+          <div class="left">
+            <strong>三维方块</strong>。由 AI 制造的计算机图形学玩具，展示现代单片机被人低估的强大算力，足以支撑一些小型移动计算任务。不过如果想在真机上获得最佳效果，请尽早启动这个程序，这是因为 STM32F429 的 FMC <strong>相当</strong> 缓慢，如果内部 SRAM 用完，内存分配到 DRAM 上，就尴尬了。
+          </div>
+          <figure class="right">
+            <img width="320" height="240" src="images/cube.png" alt="XOS 三维方块演示。&#10展示计算机图形学渲染效果。"/>
+          </figure>
+        </li>
       </ul>
-      <p>运行程序时，屏幕显示标题栏。点击左上角的按钮可以调出页面切换列表；点击右上角的按钮可以关闭这个程序。如果一个窗口程序卡死，按住关闭按钮 6 秒后再松开，会弹出强制结束确认框，确认后结束程序。（IMAGE）</p>
+      <p>运行程序时，屏幕显示标题栏。点击左上角的按钮可以调出页面切换列表；点击右上角的按钮可以关闭这个程序。</p>
+      <figure>
+      <img width="320" height="240" src="images/page_list.png" alt="XOS 页面切换列表。&#10点击左上角按钮显示当前运行的程序列表。"/>
+      <figcaption>页面切换列表</figcaption>
+      </figure>
+      <p>关闭按钮向程序发出关闭请求，但如果一个窗口程序卡死，按住关闭按钮 6 秒后再松开，会弹出强制结束确认框，确认后结束程序。</p>
+      <figure>
+      <img width="320" height="240" src="images/force_close.png" alt="XOS 强制结束对话框。&#10“强制结束程序？点击消息部分继续，点击其他部分取消。”"/>
+      <figcaption>强制结束对话框</figcaption>
+      </figure>
+      
       <p>XOS 本身不提供很多功能，但用户可以以很低的成本自行下载，制作，安装新的功能。这正是一台电脑，以及具有可加载额外程序的智能手机的核心吸引力。</p>
       <p>XOS 目前的配置可以支持 63 个同时运行的任务，足够一般用途的移动计算。这也就意味着后台的存在 —— 你可以安排计算任务，把程序置于后台计算，然后在前台看小说，看完小说之后检查任务的执行情况。</p>
       <p>XOS 启动后加载
@@ -446,7 +538,12 @@
 
     <section class="heti" id="app">
       <h2>从应用程序看来</h2>
-      <p>（IMAGE：结构图）</p>
+      <figure>
+        <a style="display: block;" href="images/arch_app.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
+          <img style="width: 100%; height: auto;" width="980" height="660" src="images/arch_app.svg" alt="应用程序视角的系统结构图：SDK 中 malloc/free、printf、os_mq_*、任务与时间直接经 svc 进入内核分发表；libwin、file_*、exec_file 经内核消息队列与服务总线把请求转交用户服务；用户服务再通过驱动通道访问硬件。" />
+        </a>
+        <figcaption>应用程序视角：直接系统调用与用户服务 RPC 两条路径</figcaption>
+      </figure>
       <p>每个应用程序都具有自己的内存区域。一个程序可以重复加载，每个应用程序副本提供不同的区域。</p>
       <p>启动器会为每个应用传入参数字符串。这一字符串将传入 <code>void main(char *)</code> 函数中（无参数时为 <code>NULL</code>）。</p>
       <p>应用程序的进程可访问的内存受到限制，在 Cortex-M4 上，这依靠 MPU（Memory Protection Unit）实现。访问未申请的内存，包括一般的 STM32 外设，会导致应用程序立即结束。MPU 局限于 8
@@ -478,6 +575,12 @@
 
     <section class="heti" id="priv">
       <h2>从特权程序看来</h2>
+      <figure>
+        <a style="display: block;" href="images/arch_priv.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
+          <img style="width: 100%; height: auto;" width="980" height="520" src="images/arch_priv.svg" alt="特权程序视角的结构图：普通应用路径全部置灰；特权程序经 SC_DRIVER_FUNC 可分别选用三条彼此独立的机制——特权等级运行代码、任意 MMIO、中断注册，各自对应 CPU、外设 MMIO 区域与中断对象。" />
+        </a>
+        <figcaption>特权程序视角：三条彼此独立的机制（置灰部分为普通应用路径）</figcaption>
+      </figure>
       <p>在 XOS 下，特权程序意味着在钢丝上跳舞，但程序本身和一般应用程序的编制别无二样。</p>
       <p>系统为特权程序提供额外的调用接口。这些接口包括：</p>
       <ul>
@@ -496,6 +599,12 @@
 
     <section class="heti" id="kernel">
       <h2>从内核机制看来</h2>
+      <figure>
+        <a style="display: block;" href="images/arch_kernel.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
+          <img style="width: 100%; height: auto;" width="980" height="650" src="images/arch_kernel.svg" alt="内核机制结构图：任务系统、引用计数对象系统、生命周期回调、伙伴分配器、MPU 重载、消息队列与系统调用分发表。" />
+        </a>
+        <figcaption>内核机制：任务、对象系统、内存分配与系统调用分派</figcaption>
+      </figure>
       <p>XOS 的内核采用带优先级的轮换调度器。大块内存分配采用伙伴系统。伙伴系统按照 2 的幂次分配内存，和 MPU 的区域要求相符。</p>
       <p>XOS 内部具有一套基于引用计数的对象系统。对象系统具有生命周期回调，包括被关联到一个任务，被解除关联和即将从内存中移除。这套系统让许多资源的管理变得自然。</p>
       <p>以用户内存为例，分配给进程的内存块，在从任务解除关联时就去除 MPU 权限，从所有引用解除后就自动释放。实现共享内存所需的额外工作，只有把内存对象关联到新的任务。</p>
@@ -507,10 +616,17 @@
 
     <section class="heti" id="author">
       <h2>从作者看来</h2>
-      <p>玩具的钻木取火项目，无商业应用价值。</p>
-      <p>这种东西可以给同学说，“哇，这是一个操作系统！”但在单片机上，自己造轮子是没有意义的。</p>
+      <figure class="float-on-scale">
+          <img style="width: 240px;height:300px;"  width="489" height="611" title="文章内容稿&#10使用 https://matrix.tencent.com/ai-detect/ &#10于2026年12月17日检测无疑似 AI 生成内容。" alt="文章内容稿&#10使用 https://matrix.tencent.com/ai-detect/ &#10于2026年12月17日检测&#10无疑似 AI 生成内容。" src="images/no_ai.png" />
+          <figcaption>文章纯人类撰写，但代码和插图不是</figcaption>
+        </figure>
+            <p>玩具的钻木取火项目，无商业应用价值。</p>
+          <p>这种东西可以给同学说，“哇，这是一个操作系统！”但在单片机上，自己造轮子是没有意义的。</p>
+          
+        
+
       <p>干活可以用 <a href="https://www.freertos.org/">FreeRTOS</a>，高级点有 <a href="https://zephyrproject.org/">Zyphyr</a> 和
-        <a href="https://www.rt-thread.org/">RT-Thread</a> ，省事有 Mbed OS，整活有 <a
+        <a href="https://www.rt-thread.org/">RT-Thread</a> ，省事有 <a href="https://github.com/mbed-ce/mbed-os">Mbed OS</a>，整活有 <a
           href="https://blog.csdn.net/farsight1/article/details/79377337">Linux</a>，凑合凑合也跑的起来了。而电赛和一些智能车赛中遇到的简单多任务需求，可能手写状态机或者
         <a href="http://dunkels.com/adam/pt/">ProtoThreads</a> 就够，而这个几乎对硬件没有要求。
       </p>
@@ -660,15 +776,21 @@ Killing current task (8).
       }
 
       function clickScroll(event) {
-        let target_id = event.target.hash;
+        let anchor = event.target.closest("a");
+        if(!anchor) return;
+        let target_id = anchor.hash;
         if (!target_id) return;
+        // 处理 Snap 攒下来的神秘动能
+        document.documentElement.scrollTop = document.documentElement.scrollTop;
+        document.documentElement.classList.add('no-snap');
         target_id = target_id.replace("#", "")
         let ele = document.getElementById(target_id)
         if (!ele) return;
         event.preventDefault();
         target_ele = ele;
-        document.documentElement.classList.add('no-snap');
-        if (timer_id === null) {
+        
+        if (timer_id === null) {;
+          last_speed = 0;
           last_time = 0;
           last_scrollTop = document.documentElement.scrollTop;
           timer_id = requestAnimationFrame(doWinScroll);
