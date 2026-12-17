@@ -88,12 +88,31 @@
             font-size: 12px;
             color: #8b93a3;
             overflow-wrap: anywhere;
+            white-space: pre-wrap;
         }
         .loading-error .loading-label {
             color: #f7768e;
         }
         .loading-error .progress-fill {
             background: #f7768e;
+        }
+        .reload-btn {
+            display: none;
+            margin-top: 14px;
+            padding: 6px 16px;
+            font-family: "Cascadia Mono", "DejaVu Sans Mono", monospace;
+            font-size: 13px;
+            color: #0f1115;
+            background: #7aa2f7;
+            border: 0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .reload-btn:hover {
+            background: #9ab8fa;
+        }
+        .loading-error .reload-btn {
+            display: inline-block;
         }
     </style>
     <script src="./xterm.js"></script>
@@ -103,11 +122,12 @@
 
 <div id="loading">
     <div class="loading-box">
-        <div class="loading-label" id="loading-label">正在加载镜像…</div>
+        <div class="loading-label" id="loading-label">正在加载 QEMU 与镜像…</div>
         <div class="progress" id="loading-progress">
             <div class="progress-fill" id="loading-fill"></div>
         </div>
         <div class="loading-detail" id="loading-detail"></div>
+        <button class="reload-btn" id="loading-reload" type="button">重新加载</button>
     </div>
 </div>
 
@@ -179,17 +199,28 @@ term.onData(data => {
 term.focus();
 document.addEventListener('click', () => term.focus());
 
-// ---- 镜像加载进度条 ----
+// ---- 加载进度与错误提示 ----
 const loadingEl = document.getElementById('loading');
 const loadingLabel = document.getElementById('loading-label');
 const loadingProgress = document.getElementById('loading-progress');
 const loadingFill = document.getElementById('loading-fill');
 const loadingDetail = document.getElementById('loading-detail');
+const reloadButton = document.getElementById('loading-reload');
+
+reloadButton.addEventListener('click', () => window.location.reload());
 
 let loadedBytes = 0;
 let totalBytes = 0;
 let totalKnown = true;
 let loadingHidden = false;
+let loadFailed = false;
+let hideTimer = 0;
+let fallbackTimer = 0;
+const stderrTail = [];
+
+function errorMessage(err) {
+    return err && err.message ? err.message : String(err);
+}
 
 function formatBytes(n) {
     const units = ['B', 'KiB', 'MiB', 'GiB'];
@@ -202,7 +233,10 @@ function formatBytes(n) {
 }
 
 function updateProgress() {
-    if (!totalKnown || totalBytes === 0) {
+    if (loadFailed) {
+        return;
+    }
+    if (!totalKnown || totalBytes <= 0) {
         loadingProgress.classList.add('indeterminate');
         loadingFill.style.width = '';
         loadingDetail.textContent = `已加载 ${formatBytes(loadedBytes)}`;
@@ -211,37 +245,138 @@ function updateProgress() {
     loadingProgress.classList.remove('indeterminate');
     const pct = Math.min(100, (loadedBytes / totalBytes) * 100);
     loadingFill.style.width = `${pct.toFixed(1)}%`;
+    const shown = pct >= 100 ? 100 : Math.min(99, Math.floor(pct));
     loadingDetail.textContent =
         `${formatBytes(loadedBytes)} / ${formatBytes(totalBytes)}` +
-        `（${pct.toFixed(0)}%）`;
+        `（${shown}%）`;
 }
 
 function finishLoading() {
-    if (loadingHidden) {
+    if (loadingHidden || loadFailed) {
         return;
     }
     loadingHidden = true;
     loadingEl.classList.add('hidden');
-    setTimeout(() => {
-        loadingEl.style.display = 'none';
+    hideTimer = setTimeout(() => {
+        if (!loadFailed) {
+            loadingEl.style.display = 'none';
+        }
     }, 500);
 }
 
-function failLoading(err) {
-    loadingHidden = true;
+// 从 QEMU 输出到 stderr 的若干行里挑出有诊断价值的行。
+function composeDetail(mainLine) {
+    const lines = stderrTail.filter(l => l.trim() !== '');
+    const keyLines = lines.filter(l =>
+        /^(qemu:|this\.program:|qemu-system-arm:)|fatal|error|could not|unable|failed/i.test(l));
+    const picked = (keyLines.length ? keyLines : lines.slice(-3)).slice(-4);
+    const detail = [];
+    if (mainLine !== undefined && mainLine !== null && String(mainLine).trim() !== '') {
+        detail.push(String(mainLine).trim());
+    }
+    for (const line of picked) {
+        if (!detail.includes(line)) {
+            detail.push(line);
+        }
+    }
+    return detail.join('\n').slice(0, 600);
+}
+
+function failLoading(title, detail) {
+    if (loadFailed) {
+        return;
+    }
+    loadFailed = true;
+    clearTimeout(fallbackTimer);
+    clearTimeout(hideTimer);
     loadingEl.classList.remove('hidden');
     loadingEl.style.display = 'flex';
     loadingEl.classList.add('loading-error');
-    loadingLabel.textContent = '镜像加载失败';
+    loadingLabel.textContent = title;
     loadingProgress.classList.remove('indeterminate');
     loadingFill.style.width = '100%';
-    loadingDetail.textContent = String(err && err.message ? err.message : err);
+    loadingDetail.textContent = detail || '';
+    console.error(`[QEMU] ${title}${detail ? ': ' + detail : ''}`);
 }
 
-async function readBodyWithProgress(response) {
+function handleQemuExit(code) {
+    if (loadFailed) {
+        return;
+    }
+    const title = code === 0 ? 'QEMU 已退出' : `QEMU 异常退出（退出码 ${code}）`;
+    const detail = composeDetail('') ||
+        (code === 0 ? '虚拟机已退出，点击“重新加载”可重新启动。'
+                    : 'QEMU 未输出错误信息，详细情况请查看浏览器控制台。');
+    failLoading(title, detail);
+}
+
+function noteStderr(text) {
+    const line = String(text);
+
+    // Emscripten 在 QEMU 调用 exit() 时输出（keepRuntimeAlive 状态下不会触发 onExit）
+    const exitMatch = /^program exited \(with status: (\d+)\)/.exec(line);
+    if (exitMatch) {
+        handleQemuExit(Number(exitMatch[1]));
+        return;
+    }
+
+    const abortMatch = /^Aborted\((.*)\)$/s.exec(line);
+    if (abortMatch) {
+        if (!loadFailed) {
+            failLoading('QEMU 运行异常', composeDetail(abortMatch[1]));
+        }
+        return;
+    }
+
+    // Emscripten 运行时自身或与其线程机制相关的噪声信息
+    if (/^warning: unsupported syscall:/.test(line) ||
+        /^addFunction is not supported with threads/.test(line) ||
+        /^worker: onmessage\(\)/.test(line) ||
+        /^RuntimeError:/.test(line) ||
+        /^\s+at /.test(line) ||
+        /^Pthread /.test(line) ||
+        /^worker sent an error!/.test(line) ||
+        /^\(end of list\)$/.test(line) ||
+        /^SDL renderer:/.test(line) ||
+        /^Program terminated with exit/.test(line)) {
+        return;
+    }
+    if (line.trim() === '') {
+        return;
+    }
+    console.warn(`[qemu stderr] ${line}`);
+    stderrTail.push(line);
+    if (stderrTail.length > 40) {
+        stderrTail.shift();
+    }
+}
+
+function getTrustedContentLength(response) {
+    const encoding = (response.headers.get('content-encoding') || '').trim().toLowerCase();
+    if (encoding && encoding !== 'identity') {
+        // Content-Length 是压缩后的字节数，与解压后的数据流不一致。
+        return null;
+    }
+    const header = response.headers.get('content-length');
+    if (header === null) {
+        return null;
+    }
+    const length = Number(header);
+    return Number.isFinite(length) && length > 0 ? length : null;
+}
+
+async function readBodyWithProgress(response, asset) {
     if (!response.body) {
-        const data = new Uint8Array(await response.arrayBuffer());
+        let data;
+        try {
+            data = new Uint8Array(await response.arrayBuffer());
+        } catch (err) {
+            throw new Error(`读取 ${asset.name}失败：${errorMessage(err)}`);
+        }
         loadedBytes += data.length;
+        if (totalKnown && totalBytes > 0 && loadedBytes > totalBytes) {
+            totalKnown = false;
+        }
         updateProgress();
         return data;
     }
@@ -251,13 +386,23 @@ async function readBodyWithProgress(response) {
     let size = 0;
 
     for (;;) {
-        const { done, value } = await reader.read();
-        if (done) {
+        let result;
+        try {
+            result = await reader.read();
+        } catch (err) {
+            throw new Error(`读取 ${asset.name}失败：${errorMessage(err)}`);
+        }
+        if (result.done) {
             break;
         }
+        const value = result.value;
         chunks.push(value);
         size += value.length;
         loadedBytes += value.length;
+        if (totalKnown && totalBytes > 0 && loadedBytes > totalBytes) {
+            // Content-Length 与实际收到的字节数不一致时，不再显示百分比。
+            totalKnown = false;
+        }
         updateProgress();
     }
 
@@ -270,154 +415,202 @@ async function readBodyWithProgress(response) {
     return data;
 }
 
-async function fetchImages() {
-    const urls = ['./xos.elf', './flash_data.bin'];
+async function fetchAssets() {
+    const assets = [
+        { key: 'wasm', url: './qemu-system-arm.wasm', name: 'QEMU 运行时（qemu-system-arm.wasm）' },
+        { key: 'elf', url: './xos.elf', name: 'XOS 固件（xos.elf）' },
+        { key: 'flash', url: './flash_data.bin', name: 'SPI Flash 镜像（flash_data.bin）' },
+    ];
+
+    updateProgress();
+
+    let responses;
+    try {
+        responses = await Promise.all(assets.map(asset => fetch(asset.url)));
+    } catch (err) {
+        throw new Error(`加载资源失败：${errorMessage(err)}`);
+    }
+
+    responses.forEach((response, i) => {
+        if (!response.ok) {
+            throw new Error(`加载 ${assets[i].name}失败：HTTP ${response.status}`);
+        }
+    });
+
+    loadedBytes = 0;
+    totalBytes = 0;
+    totalKnown = true;
+    responses.forEach(response => {
+        const length = getTrustedContentLength(response);
+        if (length === null) {
+            totalKnown = false;
+        } else {
+            totalBytes += length;
+        }
+    });
+    updateProgress();
+
+    const bodies = await Promise.all(responses.map(
+        (response, i) => readBodyWithProgress(response, assets[i])));
+
+    const result = {};
+    assets.forEach((asset, i) => {
+        result[asset.key] = bodies[i];
+    });
+    return result;
+}
+
+let assets = null;
+try {
+    assets = await fetchAssets();
+} catch (err) {
+    failLoading('加载失败', errorMessage(err));
+}
+
+if (assets) {
+    loadingLabel.textContent = '正在启动 QEMU…';
+    loadingProgress.classList.add('indeterminate');
+    loadingFill.style.width = '';
+    loadingDetail.textContent = '正在初始化虚拟机…';
+
+    let { elf, flash, wasm } = assets;
+    assets = null;
+
+    const config = {
+        canvas: document.getElementById('canvas'),
+
+        arguments: [
+            '-accel', 'tcg,thread=single',
+            '-M', 'netduinoplus2',
+            '-display', 'sdl',
+            '-serial', 'stdio',
+            '-parallel', 'none',
+            '-monitor', 'none',
+            '-kernel', '/xos.elf',
+            '-drive', 'file=/flash_data.bin,if=mtd,format=raw,index=0',
+        ],
+
+        // 接管 wasm 实例化，让 qemu-system-arm.wasm 也走下载进度条。
+        instantiateWasm: (imports, successCallback) => {
+            const bytes = wasm;
+            wasm = null;
+            WebAssembly.instantiate(bytes, imports).then(
+                ({ instance, module }) => successCallback(instance, module),
+                (err) => {
+                    console.error('WebAssembly instantiate failed:', err);
+                    failLoading('QEMU 启动失败',
+                        `WebAssembly 运行时初始化失败：${errorMessage(err)}`);
+                }
+            );
+            return {};
+        },
+
+        // Emscripten 运行时与 QEMU 的 stderr 输出。
+        printErr: noteStderr,
+        onAbort: (what) => {
+            failLoading('QEMU 运行异常', composeDetail(what));
+        },
+        onExit: (code) => {
+            handleQemuExit(code);
+        },
+
+        preRun: [
+            function () {
+                config.FS.writeFile('/xos.elf', elf);
+
+                // W25Q256 SPI flash backing store, exposed to the board through
+                // -drive if=mtd,index=0.  QEMU writes erases/programs back into
+                // this MEMFS file, so the image stays persistent for the session.
+                config.FS.writeFile('/flash_data.bin', flash);
+
+                // The data now lives in MEMFS; release the JS-side copies.
+                elf = null;
+                flash = null;
+
+                loadingDetail.textContent = '固件与 Flash 镜像已载入内存，正在启动虚拟机…';
+
+                // 若客户机迟迟没有串口输出，也不要让进度条一直遮挡界面。
+                clearTimeout(fallbackTimer);
+                fallbackTimer = setTimeout(finishLoading, 15000);
+
+                const tty = config.TTY;
+                const ops = tty.default_tty_ops;
+
+                // TTY input: xterm -> stdin
+                ops.get_char = function (t) {
+                    return inputQueue.length
+                        ? inputQueue.shift()
+                        : undefined;
+                };
+
+                // TTY output: stdout/stderr -> xterm
+                function flushTTY(t) {
+                    if (!t.output || t.output.length === 0) {
+                        return;
+                    }
+
+                    const bytes = new Uint8Array(t.output);
+                    t.output = [];
+
+                    term.write(bytes);
+
+                    // 客户机开始输出后即可撤掉加载进度条。
+                    finishLoading();
+                }
+                let timer_id = 0;
+                let running_timer_id = 0;
+                ops.put_char = function (t, val) {
+                    if (!t.output) {
+                        t.output = [];
+                    }
+
+                    if (val === null) {
+                        flushTTY(t);
+                        return;
+                    }
+
+                    t.output.push(val);
+
+                    // Flush at newline or when the buffer grows.
+                    // if (val === 10 || t.output.length >= 256) {
+                    clearTimeout(timer_id);
+                    timer_id = setTimeout(function() {
+                        flushTTY(t);
+                    }, 16);
+                    if(!running_timer_id) {
+                        running_timer_id = setInterval(function() {
+                            flushTTY(t);
+                        },160);
+                    }
+                    // flushTTY(t);
+                    // }
+                };
+
+                ops.flush = function (t) {
+                    flushTTY(t);
+                };
+
+                // TTY readiness notification
+                tty.stream_ops.poll = function (stream, timeout) {
+                    const ready = inputQueue.length > 0;
+
+                    return (ready ? 1 : 0) | 4;
+                };
+
+                term.write('XOS ELF and SPI flash image loaded into MEMFS\r\n');
+            }
+        ]
+    };
 
     try {
-        const responses = await Promise.all(urls.map(url => fetch(url)));
-
-        responses.forEach((response, i) => {
-            if (!response.ok) {
-                throw new Error(`Failed to load ${urls[i]}: ${response.status}`);
-            }
-        });
-
-        responses.forEach(response => {
-            const length = Number(response.headers.get('Content-Length')) || 0;
-            if (length > 0) {
-                totalBytes += length;
-            } else {
-                totalKnown = false;
-            }
-        });
-        updateProgress();
-
-        const [elf, flash] = await Promise.all(
-            responses.map(readBodyWithProgress));
-
-        loadingLabel.textContent = '正在启动 QEMU…';
-        loadingProgress.classList.add('indeterminate');
-        loadingFill.style.width = '';
-        loadingDetail.textContent =
-            'SPI Flash 镜像已载入内存，正在初始化虚拟机';
-
-        return { elf, flash };
+        await createQEMU(config);
     } catch (err) {
-        failLoading(err);
-        throw err;
+        console.error('QEMU initialization failed:', err);
+        failLoading('QEMU 启动失败', errorMessage(err));
     }
+    fitTerminal();
+    term.focus();
 }
-
-let { elf, flash } = await fetchImages();
-
-const config = {
-    canvas: document.getElementById('canvas'),
-
-    arguments: [
-        '-accel', 'tcg,thread=single',
-        '-M', 'netduinoplus2',
-        '-display', 'sdl',
-        '-serial', 'stdio',
-        '-parallel', 'none',
-        '-monitor', 'none',
-        '-kernel', '/xos.elf',
-        '-drive', 'file=/flash_data.bin,if=mtd,format=raw,index=0',
-    ],
-
-    preRun: [
-        function () {
-            config.FS.writeFile('/xos.elf', elf);
-
-            // W25Q256 SPI flash backing store, exposed to the board through
-            // -drive if=mtd,index=0.  QEMU writes erases/programs back into
-            // this MEMFS file, so the image stays persistent for the session.
-            config.FS.writeFile('/flash_data.bin', flash);
-
-            // The data now lives in MEMFS; release the JS-side copies.
-            elf = null;
-            flash = null;
-
-            const tty = config.TTY;
-            const ops = tty.default_tty_ops;
-
-            // TTY input: xterm -> stdin
-            ops.get_char = function (t) {
-                return inputQueue.length
-                    ? inputQueue.shift()
-                    : undefined;
-            };
-
-            // TTY output: stdout/stderr -> xterm
-            function flushTTY(t) {
-                if (!t.output || t.output.length === 0) {
-                    return;
-                }
-
-                const bytes = new Uint8Array(t.output);
-                t.output = [];
-
-                term.write(bytes);
-
-                // 客户机开始输出后即可撤掉加载进度条。
-                finishLoading();
-            }
-            let timer_id = 0;
-            let running_timer_id = 0;
-            ops.put_char = function (t, val) {
-                if (!t.output) {
-                    t.output = [];
-                }
-
-                if (val === null) {
-                    flushTTY(t);
-                    return;
-                }
-
-                t.output.push(val);
-
-                // Flush at newline or when the buffer grows.
-                // if (val === 10 || t.output.length >= 256) {
-                clearTimeout(timer_id);
-                timer_id = setTimeout(function() {
-                    flushTTY(t);
-                }, 16);
-                if(!running_timer_id) {
-                    running_timer_id = setInterval(function() {
-                        flushTTY(t);
-                    },160);
-                }
-                // flushTTY(t);
-                // }
-            };
-
-            ops.flush = function (t) {
-                flushTTY(t);
-            };
-
-            // TTY readiness notification
-            tty.stream_ops.poll = function (stream, timeout) {
-                const ready = inputQueue.length > 0;
-
-                return (ready ? 1 : 0) | 4;
-            };
-
-            term.write('XOS ELF and SPI flash image loaded into MEMFS\r\n');
-        }
-    ]
-};
-
-// 若客户机迟迟没有串口输出，也不要让进度条一直遮挡界面。
-setTimeout(finishLoading, 15000);
-
-let qemu;
-try {
-    qemu = await createQEMU(config);
-} catch (err) {
-    failLoading(err);
-    throw err;
-}
-fitTerminal();
-term.focus();
 </script>
 </body>
 </html>
