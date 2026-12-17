@@ -303,6 +303,7 @@ hr {
   width: max-content;
   animation: hero-strip-marquee 6s linear infinite alternate;
   will-change: transform;
+  margin:auto;
 }
 
 .hero-strip img {
