@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XOS/QEMU on Windows</title>
+<style>
+  [hidden] { display: none !important; }
+  .notice {
+    border-left: 4px solid #d9a300;
+    background: #fff8e1;
+    color: #4a3b00;
+    padding: .7em .9em;
+    margin: 1em 0;
+    border-radius: 3px;
+    line-height: 1.6;
+  }
+  .notice p { margin: 0; }
+  .notice p + p { margin-top: .4em; }
+  .notice .detected { font-size: .9em; color: #8a6d00; }
+</style>
+<link rel="stylesheet" href="../css/heti.min.css" />
+</head>
+<body class="heti" style="margin:1em auto">
+
+<p>压缩包里包含 QEMU 的程序文件夹，以及 XOS 的镜像和 SPI Flash 文件镜像。另附启动脚本 <code>run.bat</code> 运行脚本启动程序。</p>
+<p><a href="https://bhpan.buaa.edu.cn/link/AAE140E8A89F9F49F4AFADE762F81BE94B" target="_blank">点击这里下载压缩包。</a></p>
+
+<div id="notice-os" class="notice" hidden>
+  <p id="notice-os-text"></p>
+  <p class="detected" id="notice-os-detected"></p>
+</div>
+
+<div id="notice-arch" class="notice" hidden>
+  <p>您似乎正在使用 32 位 Windows 系统或 32 位浏览器。QEMU 需要 64 位 Windows，无法正常运行。</p>
+  <p class="detected" id="notice-arch-detected"></p>
+</div>
+
+<p>如果链接失效，请联系作者。</p>
+
+<noscript>
+  <div class="notice">
+    <p>本页面的系统检测依赖 JavaScript，当前已禁用，因此无法给出对应的提示。</p>
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var OS_LABEL = {
+    windows:  'Windows',
+    mac:      'macOS',
+    android:  'Android',
+    ios:      'iOS / iPadOS',
+    chromeos: 'ChromeOS',
+    linux:    'Linux',
+    unknown:  '未知系统'
+  };
+
+  var ua             = navigator.userAgent || '';
+  var platform       = navigator.platform || '';
+  var maxTouchPoints = navigator.maxTouchPoints || 0;
+
+  /* ---------- 操作系统检测 ---------- */
+  function detectOS() {
+    if (/Android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua) ||
+        (platform === 'MacIntel' && maxTouchPoints > 1)) return 'ios';
+    if (/Windows/i.test(ua) || /^Win/i.test(platform)) return 'windows';
+    if (/CrOS/i.test(ua)) return 'chromeos';
+    if (/Macintosh|Mac OS X/i.test(ua) || /^Mac/i.test(platform)) return 'mac';
+    if (/Linux|X11|Wayland/i.test(ua) || /Linux/i.test(platform)) return 'linux';
+    return 'unknown';
+  }
+
+  /* ---------- 检测是否为 32 位 Windows 环境 ---------- */
+  function detectWindows32Bit() {
+    var has64BitUAMarker = /WOW64|Win64|x64|amd64/i.test(ua);
+
+    function fallback() {
+      // 无 UA-CH 时用 UA 做启发式判断
+      if (has64BitUAMarker) {
+        return { is32: false, label: '64 位 x86' };
+      }
+      if (/Windows NT/i.test(ua) && /Win32/i.test(ua)) {
+        return { is32: true, label: '32 位 x86（可能）' };
+      }
+      return { is32: false, label: '未知' };
+    }
+
+    var uaData = navigator.userAgentData;
+
+    if (uaData && typeof uaData.getHighEntropyValues === 'function') {
+      return uaData.getHighEntropyValues(['architecture', 'bitness'])
+        .then(function (v) {
+          if (!v || !v.architecture) return fallback();
+
+          if (v.architecture === 'x86') {
+            if (v.bitness === '64') {
+              return { is32: false, label: '64 位 x86' };
+            }
+
+            if (v.bitness === '32') {
+              // UA 中有 64 位系统标记时，说明是 64 位系统上的 32 位浏览器
+              if (has64BitUAMarker) {
+                return { is32: false, label: '64 位系统（32 位浏览器）' };
+              }
+              return {
+                is32: true,
+                label: '32 位 x86（可能是 32 位系统或 32 位浏览器）'
+              };
+            }
+
+            return fallback();
+          }
+
+          // arm64 等非 x86 架构：不按 32 位警告处理
+          return {
+            is32: false,
+            label: v.architecture + (v.bitness ? ' ' + v.bitness + '-bit' : '')
+          };
+        })
+        .catch(fallback);
+    }
+
+    return Promise.resolve(fallback());
+  }
+
+  /* ---------- 显示提示 ---------- */
+  var os = detectOS();
+
+  if (os !== 'windows') {
+    var osText;
+
+    if (os === 'linux') {
+      osText = '您使用的系统看上去不像 Windows。如果您是 Linux 用户，请移步 ' +
+               '<a href="linux.html">Linux 版本</a>。';
+    } else {
+      osText = '您使用的系统看上去不像 Windows。本页面提供的是 Windows 版本的 QEMU 与启动脚本。';
+    }
+
+    document.getElementById('notice-os-text').innerHTML = osText;
+    document.getElementById('notice-os-detected').textContent =
+      '检测到的系统：' + (OS_LABEL[os] || os);
+    document.getElementById('notice-os').hidden = false;
+  }
+
+  // 仅 Windows 系统下判断是否为 32 位环境
+  if (os === 'windows') {
+    detectWindows32Bit().then(function (result) {
+      if (!result.is32) return;
+
+      document.getElementById('notice-arch-detected').textContent =
+        '检测到的环境：' + result.label;
+      document.getElementById('notice-arch').hidden = false;
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

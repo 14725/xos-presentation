@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./coi-serviceworker.js"></script>
 <title>QEMU 在线仿真警告</title>
 <style>
   :root{
@@ -132,11 +133,12 @@
     <p class="sub">Online Emulation Warning</p>
 
     <ul>
-      <li>非常慢，在非 Chrome 系列浏览器中可能无法响应。在 Chroomium / PC 上，系统启动需要若干分钟，一次触摸可能要按压几秒钟才能生效，包括文件列表等。</li>
+      <li>非常慢，在非 Chrome 系列浏览器中可能无法响应。在 Chroomium / PC 上，系统启动需要若干分钟，一次触摸可能要按压几秒钟才能生效。文件列表缓慢。</li>
       <li>很吃内存，以至于可能让浏览器崩溃。尤其不要在运行的时候按 F12，否则可能立刻崩溃。</li>
       <li>需要下载大约 40MiB 资源。</li>
-      <li>需要较新的浏览器。不支持 Safari，不建议使用 Firefox。</li>
+      <li>需要较新的浏览器。不支持 Safari。</li>
       <li>模拟器偷去无用，无法仿真其他板卡。</li>
+      <li>因浏览器安全限制，第一次加载可能黑屏，症状为终端无显示 <code>XOS is starting...</code>。如果发生这样的事情，请按刷新按钮。</li>
     </ul>
 
     <div class="foot">

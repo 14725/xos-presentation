@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XOS/QEMU on Linux</title>
+<style>
+  [hidden] { display: none !important; }
+  .notice {
+    border-left: 4px solid #d9a300;
+    background: #fff8e1;
+    color: #4a3b00;
+    padding: .7em .9em;
+    margin: 1em 0;
+    border-radius: 3px;
+    line-height: 1.6;
+  }
+  .notice p { margin: 0; }
+  .notice p + p { margin-top: .4em; }
+  .notice .detected { font-size: .9em; color: #8a6d00; }
+</style>
+<link rel="stylesheet" href="../css/heti.min.css" />
+</head>
+<body class="heti" style="margin:1em auto">
+
+<p>压缩包里包含一个 AppImage，以及 XOS 的镜像和 SPI Flash 文件镜像。另附启动脚本 <code>run.sh</code> 运行脚本启动程序。</p>
+<p><a href="https://bhpan.buaa.edu.cn/link/AA9C5E4C802B194392A031386131754AE7" target="_blank">点击这里下载压缩包。</a></p>
+
+<div id="notice-os" class="notice" hidden>
+  <p id="notice-os-text"></p>
+  <p class="detected" id="notice-os-detected"></p>
+</div>
+
+<div id="notice-arch" class="notice" hidden>
+  <p>您使用的系统看上去不像 x86-64 系统。请联系作者获取修改版 QEMU 的源代码，自行编译使用。</p>
+  <p class="detected" id="notice-arch-detected"></p>
+</div>
+
+<p>如果链接失效，请联系作者。</p>
+
+<noscript>
+  <div class="notice">
+    <p>本页面的系统与架构检测依赖 JavaScript，当前已禁用，因此无法给出对应的提示。</p>
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var OS_LABEL = {
+    windows:  'Windows',
+    mac:      'macOS',
+    android:  'Android',
+    ios:      'iOS / iPadOS',
+    chromeos: 'ChromeOS',
+    linux:    'Linux',
+    unknown:  '未知系统'
+  };
+
+  var ua             = navigator.userAgent || '';
+  var platform       = navigator.platform || '';
+  var maxTouchPoints = navigator.maxTouchPoints || 0;
+
+  /* ---------- 操作系统检测 ---------- */
+  function detectOS() {
+    if (/Android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua) ||
+        (platform === 'MacIntel' && maxTouchPoints > 1)) return 'ios';
+    if (/Windows/i.test(ua) || /^Win/i.test(platform)) return 'windows';
+    if (/CrOS/i.test(ua)) return 'chromeos';
+    if (/Macintosh|Mac OS X/i.test(ua) || /^Mac/i.test(platform)) return 'mac';
+    if (/Linux|X11|Wayland/i.test(ua) || /Linux/i.test(platform)) return 'linux';
+    return 'unknown';
+  }
+
+  /* ---------- 架构检测：先看 UA，再看 UA-CH ---------- */
+  function archFromUA() {
+    var s = ua + ' ' + platform;
+    if (/x86[_-]64|amd64|\bx64\b|Win64|WOW64/i.test(s)) return 'x86-64';
+    if (/aarch64|arm64|armv8/i.test(s))                 return 'arm64';
+    if (/armv7|armv6|\barm\b/i.test(s))                 return 'arm';
+    if (/i[3-6]86|i86|\bx86\b/i.test(s))                return 'x86';
+    if (/ppc64le|ppc64|powerpc|\bppc\b/i.test(s))       return 'ppc';
+    if (/riscv64|riscv/i.test(s))                       return 'riscv64';
+    if (/loongarch|loong64/i.test(s))                   return 'loongarch64';
+    if (/s390x/i.test(s))                               return 's390x';
+    if (/mips/i.test(s))                                return 'mips';
+    return 'unknown';
+  }
+
+  function detectArch() {
+    var uaData = navigator.userAgentData;
+    if (uaData && typeof uaData.getHighEntropyValues === 'function') {
+      return uaData.getHighEntropyValues(['architecture', 'bitness'])
+        .then(function (v) {
+          if (!v || !v.architecture) return archFromUA();
+          if (v.architecture === 'x86') {
+            // bitness 为空时按 64 位处理（桌面浏览器基本都是 64 位）
+            return (v.bitness === '32') ? 'x86' : 'x86-64';
+          }
+          return v.architecture + (v.bitness ? ' ' + v.bitness + '-bit' : '');
+        })
+        .catch(archFromUA);   // 用户拒绝高熵信息等情况，回退到 UA 字符串
+    }
+    return Promise.resolve(archFromUA());
+  }
+
+  /* ---------- 显示提示 ---------- */
+  var os = detectOS();
+
+  if (os !== 'linux') {
+    var osText = (os === 'windows')
+      ? '您使用的系统看上去不像 Linux。如果您是 Windows 用户，请移步 ' +
+        '<a href="windows.html">Windows 版本</a>。'
+      : '您使用的系统看上去不像 Linux。本页面提供的是 Linux 版本的 QEMU 与启动脚本。';
+
+    document.getElementById('notice-os-text').innerHTML = osText;
+    document.getElementById('notice-os-detected').textContent =
+      '检测到的系统：' + (OS_LABEL[os] || os);
+    document.getElementById('notice-os').hidden = false;
+  }
+
+  // 只有在确实检测到 Linux 时，才进一步判断 CPU 架构
+  if (os === 'linux') {
+    detectArch().then(function (arch) {
+      if (arch === 'x86-64') return;        // 符合预期，不提示
+      document.getElementById('notice-arch-detected').textContent =
+        '检测到的架构：' + (arch === 'unknown' ? '未知' : arch);
+      document.getElementById('notice-arch').hidden = false;
+    });
+  }
+})();
+</script>
+</body>
+</html>
