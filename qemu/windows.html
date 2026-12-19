@@ -25,6 +25,7 @@
   </noscript>
   <p>压缩包包含 QEMU 程序文件夹、XOS 镜像和 SPI Flash 镜像。解压后运行 <code>run.bat</code> 启动仿真。</p>
   <p>QEMU 不是精准的仿真器。通常来说，在本机运行的仿真器快于真实 STM32F429 硬件，旋转立方体渲染示例通常需要 &le; 2ms 渲染一帧。模拟器内时间流动略快于真机。</p>
+  <p>因为 QEMU 尚不能正确仿真 STM32 的 RCC，所以串口会输出 <code>Clock Init failed / Abnormal env, skip FMC</code>。这是正常现象，可以忽略。</p>
   <p><strong><a href="https://bhpan.buaa.edu.cn/link/AAE140E8A89F9F49F4AFADE762F81BE94B" target="_blank" rel="noopener">下载 Windows 版压缩包</a></strong></p>
   <p>如果链接失效，请联系作者。</p>
 </main>
