@@ -4,45 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XOS/QEMU on Windows</title>
-<style>
-  [hidden] { display: none !important; }
-  .notice {
-    border-left: 4px solid #d9a300;
-    background: #fff8e1;
-    color: #4a3b00;
-    padding: .7em .9em;
-    margin: 1em 0;
-    border-radius: 3px;
-    line-height: 1.6;
-  }
-  .notice p { margin: 0; }
-  .notice p + p { margin-top: .4em; }
-  .notice .detected { font-size: .9em; color: #8a6d00; }
-</style>
-<link rel="stylesheet" href="../css/heti.min.css" />
+<link rel="stylesheet" href="../css/heti.min.css">
+<link rel="stylesheet" href="../css/qemu.css">
 </head>
-<body class="heti" style="margin:1em auto; max-width: calc(100% - 2em)">
-
-<p>压缩包里包含 QEMU 的程序文件夹，以及 XOS 的镜像和 SPI Flash 文件镜像。另附启动脚本 <code>run.bat</code> 运行脚本启动程序。</p>
-<p><a href="https://bhpan.buaa.edu.cn/link/AAE140E8A89F9F49F4AFADE762F81BE94B" target="_blank">点击这里下载压缩包。</a></p>
-
-<div id="notice-os" class="notice" hidden>
-  <p id="notice-os-text"></p>
-  <p class="detected" id="notice-os-detected"></p>
-</div>
-
-<div id="notice-arch" class="notice" hidden>
-  <p>您似乎正在使用 32 位 Windows 系统或 32 位浏览器。QEMU 需要 64 位 Windows，无法正常运行。</p>
-  <p class="detected" id="notice-arch-detected"></p>
-</div>
-
-<p>如果链接失效，请联系作者。</p>
-
-<noscript>
-  <div class="notice">
-    <p>本页面的系统检测依赖 JavaScript，当前已禁用，因此无法给出对应的提示。</p>
+<body class="heti">
+<main>
+  <h1>XOS / QEMU Windows 版</h1>
+  <div id="notice-os" class="notice" role="status" hidden>
+    <p><strong>请确认操作系统</strong></p>
+    <p id="notice-os-detected" class="detected"></p>
+    <p id="notice-os-text"></p>
   </div>
-</noscript>
+  <div id="notice-arch" class="notice" role="status" hidden>
+    <p><strong>请确认系统架构</strong></p>
+    <p id="notice-arch-detected" class="detected"></p>
+    <p>此版本需要 64 位 Windows。浏览器报告的是 32 位环境，请在系统设置中确认 Windows 的位数。</p>
+  </div>
+  <noscript>
+    <div class="notice">JavaScript 已禁用，无法自动检测系统。下载前请确认您使用的是64 位 Windows。</div>
+  </noscript>
+  <p>压缩包包含 QEMU 程序文件夹、XOS 镜像和 SPI Flash 镜像。解压后运行 <code>run.bat</code> 启动仿真。</p>
+  <p>QEMU 不是精准的仿真器。通常来说，在本机运行的仿真器快于真实 STM32F429 硬件，旋转立方体渲染示例通常需要 &le; 2ms 渲染一帧。模拟器内时间流动略快于真机。</p>
+  <p><strong><a href="https://bhpan.buaa.edu.cn/link/AAE140E8A89F9F49F4AFADE762F81BE94B" target="_blank" rel="noopener">下载 Windows 版压缩包</a></strong></p>
+  <p>如果链接失效，请联系作者。</p>
+</main>
 
 <script>
 (function () {
@@ -131,14 +116,9 @@
   var os = detectOS();
 
   if (os !== 'windows') {
-    var osText;
-
-    if (os === 'linux') {
-      osText = '您使用的系统看上去不像 Windows。如果您是 Linux 用户，请移步 ' +
-               '<a href="linux.html">Linux 版本</a>。';
-    } else {
-      osText = '您使用的系统看上去不像 Windows。本页面提供的是 Windows 版本的 QEMU 与启动脚本。';
-    }
+    var osText = (os === 'linux')
+      ? '此安装包适用于 Windows。您可以下载 <a href="linux.html">Linux 版</a>。'
+      : '此安装包仅适用于 Windows。请确认要运行 QEMU 的设备使用 Windows。';
 
     document.getElementById('notice-os-text').innerHTML = osText;
     document.getElementById('notice-os-detected').textContent =

@@ -1,4 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="'Noto Sans CJK SC','Source Han Sans CN','PingFang SC','Microsoft YaHei',sans-serif">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      [fill="#ffffff"] { fill: #000000; }
+      [fill="#f2f2f2"], [fill="#f6f6f6"] { fill: #242a33; }
+      [fill="#222"], [fill="#333"] { fill: #e2e6ed; }
+      [fill="#555"], [fill="#666"], [fill="#646464"] { fill: #b5bfce; }
+      [fill="#eef4ff"] { fill: #192e4a; }
+      [fill="#f4f9ff"] { fill: #192537; }
+      [fill="#1c3f8f"] { fill: #b6d6ff; }
+      [fill="#3f5f9f"] { fill: #9fc4f5; }
+      [fill="#3377ff"] { fill: #75afff; }
+      [stroke="#444"], [stroke="#bbb"], [stroke="#c8c8c8"] { stroke: #687585; }
+      [stroke="#3377ff"] { stroke: #75afff; }
+    }
+  </style>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 Z" fill="#3377ff"/>
@@ -7,18 +22,18 @@
   <rect width="980" height="520" fill="#ffffff"/>
 
   <rect x="20" y="14" width="14" height="14" fill="#eef4ff" stroke="#3377ff"/>
-  <text x="42" y="26" font-size="12" fill="#1c3f8f">点亮：特权程序的三条独立通道</text>
+  <text x="42" y="26" font-size="12" fill="#1c3f8f">蓝色：三种主要驱动操作</text>
   <rect x="300" y="14" width="14" height="14" fill="#f6f6f6" stroke="#bbb"/>
-  <text x="322" y="26" font-size="12" fill="#999">置灰：普通应用路径</text>
+  <text x="322" y="26" font-size="12" fill="#646464">置灰：普通应用路径</text>
 
-  <text x="20" y="58" font-size="12.5" font-weight="bold" fill="#999">其他部分（置灰）</text>
+  <text x="20" y="58" font-size="12.5" font-weight="bold" fill="#646464">普通应用</text>
   <g fill="#f6f6f6" stroke="#c8c8c8">
     <rect x="20" y="68" width="240" height="54" rx="5"/>
     <rect x="20" y="134" width="240" height="54" rx="5"/>
     <rect x="20" y="200" width="240" height="54" rx="5"/>
     <rect x="20" y="266" width="240" height="54" rx="5"/>
   </g>
-  <g text-anchor="middle" font-size="12" fill="#a8a8a8">
+  <g text-anchor="middle" font-size="12" fill="#666">
     <text x="140" y="92">普通应用（MPU 隔离）</text>
     <text x="140" y="108" font-size="10">代码 · 堆 · 栈</text>
     <text x="140" y="158">SDK：libwin / file_* / exec_file</text>
@@ -28,8 +43,8 @@
     <text x="140" y="290">内核与用户服务</text>
     <text x="140" y="306" font-size="10">调度器 · 对象系统 · 服务进程</text>
   </g>
-  <text x="20" y="344" font-size="10.5" fill="#777">普通程序无论怎样调用，都不能直接</text>
-  <text x="20" y="360" font-size="10.5" fill="#777">执行特权代码、访问外设 MMIO 或注册中断。</text>
+  <text x="20" y="344" font-size="10.5" fill="#555">普通任务调用 SC_DRIVER_FUNC 时，</text>
+  <text x="20" y="360" font-size="10.5" fill="#555">内核返回 ACCESS_DENIED。</text>
 
   <g fill="#eef4ff" stroke="#3377ff">
     <rect x="290" y="44" width="670" height="64" rx="6"/>
@@ -47,14 +62,14 @@
     <text x="625" y="74">特权程序（TASK_FLAG_DRIVER）</text>
   </g>
   <g text-anchor="middle" font-size="11" fill="#3f5f9f">
-    <text x="625" y="94">与普通程序编制相同；不能由普通途径启动，权限被剥夺后不可恢复</text>
+    <text x="625" y="94">创建任务时，只有驱动任务可以为新任务设置 TASK_FLAG_DRIVER</text>
     <text x="625" y="153" font-size="12.5">SC_DRIVER_FUNC ── 由 task-&gt;sys_call_params[1] 选择其中一种机制</text>
   </g>
   <g text-anchor="middle" font-size="11" fill="#3f5f9f">
     <text x="400" y="232" font-size="13" font-weight="bold" fill="#1c3f8f">以特权等级运行代码</text>
     <text x="400" y="252">D_FUNC_PRIVILEGED</text>
-    <text x="400" y="270">暂停调度，直接执行入口函数</text>
-    <text x="620" y="232" font-size="13" font-weight="bold" fill="#1c3f8f">任意 MMIO</text>
+    <text x="400" y="270">检查执行权限，再调用入口函数</text>
+    <text x="620" y="232" font-size="13" font-weight="bold" fill="#1c3f8f">映射 MMIO</text>
     <text x="620" y="252">D_FUNC_MMIO</text>
     <text x="620" y="270">映射设备内存（MEM_ATTR_DEVICE）</text>
     <text x="840" y="232" font-size="13" font-weight="bold" fill="#1c3f8f">中断注册</text>
@@ -63,14 +78,14 @@
   </g>
   <g text-anchor="middle" font-size="11" fill="#3f5f9f">
     <text x="400" y="336" font-size="12.5" font-weight="bold" fill="#1c3f8f">CPU</text>
-    <text x="400" y="356">内核暂停，代码获得完整 CPU</text>
+    <text x="400" y="356">在 SVC 处理期间执行</text>
     <text x="400" y="372">适合时序攸关的短操作</text>
     <text x="620" y="336" font-size="12.5" font-weight="bold" fill="#1c3f8f">外设 MMIO 区域</text>
-    <text x="620" y="356">LCD · NOR · SDRAM · 触摸</text>
+    <text x="620" y="356">例如 SPI、GPIO 寄存器</text>
     <text x="620" y="372">随任务调度访问，与普通代码无异</text>
     <text x="840" y="336" font-size="12.5" font-weight="bold" fill="#1c3f8f">中断对象</text>
     <text x="840" y="356">绑定服务函数，可关联消息队列</text>
-    <text x="840" y="372">返回值可唤醒等待中的进程</text>
+    <text x="840" y="372">非零返回值可入队并唤醒等待者</text>
   </g>
   <text x="20" y="406" font-size="12.5" font-weight="bold" fill="#333">硬件（STM32F429）</text>
   <g fill="#f2f2f2" stroke="#444">
@@ -106,11 +121,11 @@
     <line x1="400" y1="282" x2="400" y2="307"/>
     <line x1="620" y1="282" x2="620" y2="307"/>
     <line x1="840" y1="282" x2="840" y2="307"/>
-    <line x1="620" y1="382" x2="620" y2="413"/>
+    <polyline points="620,382 620,401 402,401 402,413"/>
     <line x1="840" y1="382" x2="840" y2="413"/>
   </g>
   <g font-size="9.5" fill="#3f5f9f">
     <text x="630" y="123">svc #x</text>
   </g>
-  <text x="20" y="500" font-size="11" fill="#777">三条通道是彼此独立的机制：同一特权程序可以按需分别启用，互不依赖，也不存在先后顺序。</text>
+  <text x="20" y="500" font-size="11" fill="#555">以上三种操作可按需调用。SC_DRIVER_FUNC 还提供 D_FUNC_WAIT_US，用于最长 500 微秒的忙等待。</text>
 </svg>

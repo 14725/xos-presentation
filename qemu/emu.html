@@ -1,11 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <!doctype html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>QEMU netduinoplus2</title>
-    <script src="./coi-serviceworker.js"></script>
     <link rel="stylesheet" href="./xterm.css">
     <style>
         html, body {
@@ -121,7 +120,7 @@
 <body>
 
 <div id="loading">
-    <div class="loading-box">
+    <div class="loading-box" role="status">
         <div class="loading-label" id="loading-label">正在加载 QEMU 与镜像…</div>
         <div class="progress" id="loading-progress">
             <div class="progress-fill" id="loading-fill"></div>
@@ -136,7 +135,6 @@
 </div>
 <div id="terminal"></div>
 <script type="module">
-import createQEMU from './qemu-system-arm.js';
 
 // xterm.js is loaded as a UMD bundle above, so Terminal/FitAddon are globals.
 const term = new Terminal({
@@ -322,161 +320,118 @@ window.addEventListener('unhandledrejection', (event) => {
         errorMessage(event.reason));
 });
 
-// ---- 跨源隔离检查（SharedArrayBuffer / Service Worker） ----
-const ISOLATION_HINT =
-    'QEMU 的 WebAssembly 运行时需要 SharedArrayBuffer，而它只在跨源隔离（COOP/COEP）的页面中可用。';
-const RELOAD_GUARD_KEY = 'emuIsolationReload';
+// 运行时会直接检查 globalThis.SharedArrayBuffer，并向 pthread 发送 Memory。
+// 用一页内存验证完整路径，避免预检就分配 QEMU 所需的 2 GiB。
+async function checkThreads() {
+    if (typeof WebAssembly === 'undefined' || typeof Worker !== 'function' ||
+        typeof Atomics === 'undefined' || typeof BigInt !== 'function') {
+        throw new Error('需要支持 WebAssembly、Worker、Atomics 和 BigInt 的浏览器。');
+    }
+    if (typeof SharedArrayBuffer !== 'function') {
+        return '浏览器未开放 SharedArrayBuffer。';
+    }
 
-function isCrossOriginIsolated() {
-    return window.crossOriginIsolated === true &&
-           typeof SharedArrayBuffer !== 'undefined';
+    let memory;
+    try {
+        memory = new WebAssembly.Memory({
+            initial: BigInt(1), maximum: BigInt(1), shared: true, address: 'i64',
+        });
+    } catch (err) {
+        // 区分缺少 Memory64 和仅共享内存受限的情况。
+        try {
+            new WebAssembly.Memory({ initial: BigInt(1), address: 'i64' });
+        } catch {
+            throw new Error('无法创建 WebAssembly 64 位内存（Memory64）。请升级浏览器。');
+        }
+        return '无法创建 WebAssembly 共享内存：' + errorMessage(err);
+    }
+    if (!(memory.buffer instanceof SharedArrayBuffer)) {
+        return 'WebAssembly 内存无法共享。';
+    }
+
+    const worker = new Worker('./thread-probe.js', { type: 'module' });
+    try {
+        return await withTimeout(new Promise((resolve, reject) => {
+            worker.onerror = event => reject(new Error(event.message ||
+                '无法加载模块 Worker，请检查 thread-probe.js 和站点安全策略。'));
+            worker.onmessage = ({ data }) => {
+                const shared = data === 'ready' && Atomics.load(new Int32Array(memory.buffer), 0) === 1;
+                resolve(shared ? null : 'Worker 无法访问共享内存。');
+            };
+            worker.postMessage(memory);
+        }), 'Worker 共享内存测试超时。');
+    } catch (err) {
+        if (err.name === 'DataCloneError') {
+            return '浏览器禁止向 Worker 发送共享内存。';
+        }
+        throw err;
+    } finally {
+        worker.terminate();
+    }
 }
 
-// QEMU 的 wasm 线程需要 SharedArrayBuffer，本页依靠 coi-serviceworker.js 注册
-// Service Worker 来注入 COOP/COEP 响应头并自动刷新一次页面。这里负责等待它
-// 生效；如果 Service Worker 注册失败、被浏览器禁用或响应头没有生效，就给出
-// 明确的原因，而不是让 QEMU 卡在启动阶段（只会抛出一个 DataCloneError）。
-async function prepareIsolation() {
+async function withTimeout(task, message) {
+    let timer;
     try {
-        if (isCrossOriginIsolated()) {
-            try {
-                sessionStorage.removeItem(RELOAD_GUARD_KEY);
-            } catch (e) {}
+        return await Promise.race([
+            task,
+            new Promise((_, reject) => {
+                timer = setTimeout(() => reject(new Error(message)), 8000);
+            }),
+        ]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function prepareRuntime() {
+    loadingLabel.textContent = '正在检查浏览器兼容性…';
+    loadingProgress.classList.add('indeterminate');
+    const guard = 'emuIsolationReload';
+    let problem;
+    try {
+        let reloaded = false;
+        try {
+            reloaded = sessionStorage.getItem(guard) === '1';
+            sessionStorage.removeItem(guard);
+        } catch {}
+        problem = await checkThreads();
+        if (!problem) {
             return true;
         }
         if (window.crossOriginIsolated === true) {
-            failLoading('无法启动 QEMU',
-                '页面已处于跨源隔离状态，但浏览器未提供 SharedArrayBuffer。\n' +
-                `${ISOLATION_HINT}\n请检查浏览器设置或更换较新的浏览器。`);
-            return false;
-        }
-        if (window.crossOriginIsolated === undefined) {
-            failLoading('运行环境初始化失败',
-                '当前浏览器不支持跨源隔离（crossOriginIsolated），无法启用 SharedArrayBuffer。\n' +
-                `${ISOLATION_HINT}\n请使用较新的 Chrome / Edge / Firefox。`);
-            return false;
+            throw new Error('页面已启用跨源隔离，请检查浏览器的共享内存设置或升级浏览器。');
         }
         if (!window.isSecureContext) {
-            failLoading('运行环境初始化失败',
-                '当前页面不是安全上下文（需通过 HTTPS 或 localhost 访问），浏览器不允许注册 Service Worker，无法注入跨源隔离响应头。\n' +
-                ISOLATION_HINT);
-            return false;
+            throw new Error('请通过 HTTPS 或 localhost 访问，以便启用跨源隔离。');
         }
-        if (!('serviceWorker' in navigator)) {
-            failLoading('运行环境初始化失败',
-                '当前浏览器不支持 Service Worker，无法注入跨源隔离响应头（COOP/COEP）。\n' +
-                ISOLATION_HINT);
-            return false;
+        const sw = navigator.serviceWorker;
+        if (!sw) {
+            throw new Error('请允许本站使用 Service Worker，或在服务器配置 COOP/COEP 响应头。');
+        }
+        // 隔离响应头只能对下一次导航生效。即使存储受限也只自动刷新一次。
+        const script = new URL('./coi-serviceworker.js', location.href);
+        if (sw.controller?.scriptURL === script.href || reloaded || history.state?.[guard]) {
+            throw new Error('已尝试启用跨源隔离。请在独立窗口打开页面，或检查服务器的 COOP/COEP 响应头。');
         }
 
-        loadingLabel.textContent = '正在初始化运行环境…';
-        loadingProgress.classList.add('indeterminate');
-        loadingFill.style.width = '';
-        loadingDetail.textContent =
-            '正在通过 Service Worker 启用跨源隔离（首次访问会自动刷新页面）…';
-
-        // 本文档加载时是否已经被 Service Worker 接管：若没有，说明这次
-        // 导航的响应头还没有经过 Service Worker，只能靠刷新页面让 COOP/COEP 生效。
-        const hadController = !!navigator.serviceWorker.controller;
-
-        // coi-serviceworker.js 注册失败时只在控制台留下日志；这里用同一脚本
-        // 再注册一次（同一 scope 幂等），以便拿到具体的失败原因。
-        let registration = null;
+        loadingLabel.textContent = '正在启用跨源隔离…';
+        loadingDetail.textContent = 'Service Worker 就绪后，页面将自动刷新一次。';
+        await withTimeout(sw.register(script.href), 'Service Worker 注册超时。');
+        const registration = await withTimeout(sw.ready, 'Service Worker 激活超时。');
+        if (registration.active?.scriptURL !== script.href) {
+            throw new Error('当前 Service Worker 未能接管模拟器页面。');
+        }
         try {
-            registration = await Promise.race([
-                navigator.serviceWorker.register('./coi-serviceworker.js'),
-                new Promise((_, reject) => setTimeout(
-                    () => reject(new Error('Service Worker 注册超时')), 8000)),
-            ]);
-        } catch (err) {
-            failLoading('运行环境初始化失败',
-                'Service Worker 注册失败，无法注入跨源隔离响应头（COOP/COEP），SharedArrayBuffer 不可用。\n' +
-                `${errorMessage(err)}\n` +
-                '请确认浏览器允许本站使用 Service Worker 与站点数据（无痕/隐私模式、禁用站点数据或相关策略会导致失败），' +
-                '且 ./coi-serviceworker.js 可正常访问，然后点击“重新加载”。');
-            return false;
+            sessionStorage.setItem(guard, '1');
+        } catch {
+            history.replaceState({ ...history.state, [guard]: true }, '');
         }
-
-        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-        const waitIsolated = async (ms) => {
-            const deadline = Date.now() + ms;
-            while (Date.now() < deadline) {
-                if (isCrossOriginIsolated()) {
-                    return true;
-                }
-                await sleep(100);
-            }
-            return isCrossOriginIsolated();
-        };
-
-        if (!hadController) {
-            // 等待 Worker 激活。
-            const activateDeadline = Date.now() + 4000;
-            while (Date.now() < activateDeadline) {
-                if (isCrossOriginIsolated()) {
-                    return true;
-                }
-                let current = null;
-                try {
-                    current = await navigator.serviceWorker.getRegistration();
-                } catch (e) {}
-                if (current) {
-                    registration = current;
-                }
-                if (registration && (registration.active ||
-                    (!registration.installing && !registration.waiting))) {
-                    break;
-                }
-                await sleep(100);
-            }
-
-            if (registration && registration.active) {
-                // 正常情况下 coi-serviceworker.js 会立即自动刷新页面；等它一下。
-                if (await waitIsolated(1000)) {
-                    return true;
-                }
-                // 页面没有引入 coi-serviceworker.js 或自动刷新未发生时，自己刷新一次。
-                let alreadyReloaded = false;
-                try {
-                    alreadyReloaded = sessionStorage.getItem(RELOAD_GUARD_KEY) === '1';
-                    sessionStorage.setItem(RELOAD_GUARD_KEY, '1');
-                } catch (e) {}
-                if (!alreadyReloaded) {
-                    window.location.reload();
-                    return new Promise(() => {});
-                }
-                failLoading('运行环境初始化失败',
-                    'Service Worker 已激活并刷新过页面，但仍未进入跨源隔离状态，SharedArrayBuffer 不可用。\n' +
-                    'COOP/COEP 响应头可能未生效或被浏览器拒绝，请在开发者工具中检查 Service Worker 与响应头后点击“重新加载”。');
-                return false;
-            }
-
-            if (registration) {
-                failLoading('运行环境初始化失败',
-                    'Service Worker 未能激活（可能安装失败或被浏览器禁止），无法注入跨源隔离响应头，SharedArrayBuffer 不可用。\n' +
-                    '请检查浏览器设置与 ./coi-serviceworker.js 后点击“重新加载”。');
-            } else {
-                failLoading('运行环境初始化失败',
-                    'Service Worker 已注册，但未能激活，无法注入跨源隔离响应头，SharedArrayBuffer 不可用。\n' +
-                    '请确认浏览器允许本站使用 Service Worker 与站点数据后点击“重新加载”。');
-            }
-            return false;
-        }
-
-        // 页面已被 Service Worker 接管，但响应头没有产生跨源隔离；给
-        // coi-serviceworker.js 一次降级刷新（COEP: credentialless）的机会。
-        if (await waitIsolated(1500)) {
-            return true;
-        }
-        failLoading('无法启动 QEMU',
-            'Service Worker 已接管页面，但页面仍未进入跨源隔离状态，SharedArrayBuffer 不可用。\n' +
-            'COOP/COEP 响应头可能未生效或被浏览器拒绝，请在开发者工具中检查 Service Worker 与响应头后点击“重新加载”。');
-        return false;
+        location.reload();
     } catch (err) {
-        failLoading('运行环境初始化失败',
-            `初始化跨源隔离时出错：${errorMessage(err)}`);
-        return false;
+        failLoading('无法启动 QEMU', [problem, errorMessage(err)].filter(Boolean).join('\n'));
     }
+    return false;
 }
 
 function noteStderr(text) {
@@ -630,8 +585,11 @@ async function fetchAssets() {
 }
 
 let assets = null;
-if (await prepareIsolation()) {
+let createQEMU;
+if (await prepareRuntime()) {
     try {
+        loadingLabel.textContent = '正在加载 QEMU 与镜像…';
+        ({ default: createQEMU } = await import('./qemu-system-arm.js'));
         assets = await fetchAssets();
     } catch (err) {
         failLoading('加载失败', errorMessage(err));

@@ -5,9 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="text-scale" content="scale" />
+  <meta name="color-scheme" content="light dark" />
   <title>XOS - eXaggerating OS</title>
-
   <meta name="description" content="XOS 是一个运行在 STM32F429 上的多任务操作系统：MPU 内存隔离、消息队列、服务总线、引用计数对象系统，以及可从文件系统加载的 ELF 应用。" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
   <meta name="theme-color" content="#ffffff" />
   <meta property="og:title" content="XOS - eXaggerating OS" />
   <meta property="og:description" content="在 STM32F429 单片机上实现的多任务操作系统，支持 MPU 隔离、消息队列、服务总线与可加载 ELF 应用。" />
@@ -17,6 +18,7 @@
 
   <link rel="stylesheet" href="css/heti.min.css" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/print.css" media="print" />
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
 </head>
 
@@ -42,13 +44,13 @@
         </div>
       </a>
       <hr>
-      <ul class="hero-nav">
-        <li><a tabindex="-1" href="#config">运行所需配置</a></li>
-        <li><a tabindex="-1" href="#user">从使用者看来</a></li>
-        <li><a tabindex="-1" href="#app">从应用程序看来</a></li>
-        <li><a tabindex="-1" href="#priv">从特权程序看来</a></li>
-        <li><a tabindex="-1" href="#kernel">从内核机制看来</a></li>
-        <li><a tabindex="-1" href="#author">从作者看来</a></li>
+      <ul class="hero-nav" aria-label="章节导航">
+        <li><a href="#config">运行所需配置</a></li>
+        <li><a href="#user">从使用者看来</a></li>
+        <li><a href="#app">从应用程序看来</a></li>
+        <li><a href="#priv">从特权程序看来</a></li>
+        <li><a href="#kernel">从内核机制看来</a></li>
+        <li><a href="#author">从作者看来</a></li>
       </ul>
       
     </div>
@@ -218,7 +220,9 @@
       <ul class="txtimg">
         <li>
           <div class="left">
-            <strong>三维方块</strong>。由 AI 制造的计算机图形学玩具，展示现代单片机被人低估的强大算力，足以支撑一些小型移动计算任务。不过如果想在真机上获得最佳效果，请尽早启动这个程序，这是因为 STM32F429 的 FMC <strong>相当</strong> 缓慢，如果内部 SRAM 用完，内存分配到 DRAM 上，就尴尬了。
+            <strong>三维方块</strong>。<br>
+            由 AI 制造的计算机图形学玩具，展示现代单片机被人低估的强大算力。在全速运转的 STM32F429IGT6 上且运行于 SRAM 时，这个示例渲染一帧最快大概需要 26 ms。
+            别忘了<a href="https://doom.fandom.com/wiki/Doom"><abbr title="1988 年的上古处理器，在 16MHz 下大约有 3 MIPS，是 STM32F429 的几十分之一。">Intel 80386SX</abbr>足以支持一整个 3D 游戏</a>！
           </div>
           <figure class="right">
             <img width="320" height="240" src="images/cube.png" alt="XOS 三维方块演示。&#10展示计算机图形学渲染效果。"/>
@@ -259,9 +263,9 @@
       <h2>从应用程序看来</h2>
       <figure class="arch-figure">
         <a class="figure-link" href="images/arch_app.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
-          <img width="980" height="660" src="images/arch_app.svg" alt="应用程序视角的系统结构图：SDK 中 malloc/free、printf、os_mq_*、任务与时间直接经 svc 进入内核分发表；libwin、file_*、exec_file 经内核消息队列与服务总线把请求转交用户服务；用户服务再通过驱动通道访问硬件。" />
+          <img width="980" height="660" src="images/arch_app.svg" alt="应用程序视角的系统结构图：os_mem_alloc、os_write 等经 SVC 进入内核分发表。libwin、file_* 和 exec_file 通过服务总线取得队列句柄，再向用户服务发送请求。" />
         </a>
-        <figcaption>应用程序视角：直接系统调用与用户服务 RPC 两条路径</figcaption>
+        <figcaption>应用程序视角：系统调用与基于消息队列的用户服务</figcaption>
       </figure>
       <p>每个应用程序都具有自己的内存区域。一个程序可以重复加载，每个应用程序副本提供不同的区域。</p>
       <p>启动器会为每个应用传入参数字符串。这一字符串将传入 <code>void main(char *)</code> 函数中（无参数时为 <code>NULL</code>）。</p>
@@ -296,19 +300,20 @@
       <h2>从特权程序看来</h2>
       <figure class="arch-figure">
         <a class="figure-link" href="images/arch_priv.svg" target="_blank" rel="noopener" title="在新选项卡中查看大图">
-          <img width="980" height="520" src="images/arch_priv.svg" alt="特权程序视角的结构图：普通应用路径全部置灰；特权程序经 SC_DRIVER_FUNC 可分别选用三条彼此独立的机制——特权等级运行代码、任意 MMIO、中断注册，各自对应 CPU、外设 MMIO 区域与中断对象。" />
+          <img width="980" height="520" src="images/arch_priv.svg" alt="特权程序视角的结构图：驱动任务通过 SC_DRIVER_FUNC 执行特权代码、映射设备内存、注册中断或进行微秒级忙等待。" />
         </a>
-        <figcaption>特权程序视角：三条彼此独立的机制（置灰部分为普通应用路径）</figcaption>
+        <figcaption>特权程序视角：三种主要驱动操作与微秒级忙等待</figcaption>
       </figure>
       <p>在 XOS 下，特权程序意味着在钢丝上跳舞，但程序本身和一般应用程序的编制别无二样。</p>
       <p>系统为特权程序提供额外的调用接口。这些接口包括：</p>
       <ul>
-        <li><strong>以特权等级运行代码</strong>。特权代码运行期间，XOS 暂停工作，不发生任务切换，程序获得对 CPU 的完整访问，没有限制。这一功能适合于运行时序攸关的短操作。</li>
-        <li><strong>任意 MMIO</strong>。启用之后，特权程序可以访问指定的外设。之后，访问外设的代码和普通代码无异，会随操作系统一起调度。这个功能足以使大量现成的 STM32 驱动只经过微小修改就可以运行在
+        <li><strong>以特权等级运行代码</strong>。内核检查入口地址的执行权限后，在 SVC 处理期间调用该函数。这一功能适合于运行时序攸关的短操作。</li>
+        <li><strong>映射 MMIO</strong>。启用之后，特权程序可以访问指定的外设。之后，访问外设的代码和普通代码无异，会随操作系统一起调度。这个功能足以使大量现成的 STM32 驱动只经过微小修改就可以运行在
           XOS 上。</li>
         <li>
-          <strong>中断注册</strong>。在外设中断发生后，将执行程序指定的中断服务函数。这一函数可返回一个数值，唤醒阻塞在相关联的消息队列的进程。利用这一功能，编制需要硬件异步操作的程序，只需要向硬件发起请求，等待中断发生，继续处理即可。
+          <strong>中断注册</strong>。在外设中断发生后，将执行程序指定的中断服务函数。如果已关联消息队列，内核会尝试将非零返回值写入队列，并检查是否可以唤醒等待者。利用这一功能，编制需要硬件异步操作的程序，只需要向硬件发起请求，等待中断发生，继续处理即可。
         </li>
+        <li><strong>微秒级忙等待</strong>。单次最多等待 500 微秒，超出限制会返回参数错误。</li>
       </ul>
       <p>这些接口足以组织一个功能完备的驱动程序。XOS 中的屏幕管理与文件系统服务正是如此编制出来的。</p>
       <p>当然，特权程序具有巨大的权限，不应被扩散滥用，因此不能通过一般途径启动。只有特权程序才能够启动特权程序，一旦被剥夺权限，就再无恢复资格的途径。</p>

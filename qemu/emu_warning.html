@@ -1,152 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./coi-serviceworker.js"></script>
-<title>QEMU 在线仿真警告</title>
-<style>
-  :root{
-    --bg:   #000000;
-    --card: #050505;
-    --line: #262626;
-    --fg:   #d8d8d8;
-    --dim:  #7a7a7a;
-    --warn: #ffb000;
-  }
-
-  *{ box-sizing: border-box; }
-
-  html, body{ height: 100%; }
-
-  body{
-    margin: 0;
-    padding: 24px;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
-                 "Liberation Mono", "Courier New", monospace;
-    font-size: 15px;
-    line-height: 1.8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .card{
-    width: 100%;
-    max-width: 640px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    padding: 28px 28px 22px;
-  }
-
-  h1{
-    margin: 0 0 6px;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    color: var(--warn);
-  }
-
-  .sub{
-    margin: 0 0 20px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-    color: var(--dim);
-    font-size: 11px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-  }
-
-  ul{
-    margin: 0 0 24px;
-    padding: 0;
-    list-style: none;
-  }
-
-  li{
-    position: relative;
-    padding-left: 22px;
-    margin-bottom: 10px;
-    color: #c9c9c9;
-    word-break: break-word;
-  }
-
-  li::before{
-    content: "—";
-    position: absolute;
-    left: 0;
-    color: var(--warn);
-    opacity: .75;
-  }
-
-  li:last-child{ margin-bottom: 0; }
-
-  .foot{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    border-top: 1px solid var(--line);
-    padding-top: 18px;
-  }
-
-  .btn{
-    display: inline-block;
-    padding: 9px 20px;
-    border: 1px solid var(--warn);
-    color: var(--warn);
-    background: transparent;
-    font: inherit;
-    font-size: 14px;
-    letter-spacing: .06em;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background .15s, color .15s;
-  }
-
-  .btn:hover,
-  .btn:focus-visible{
-    background: var(--warn);
-    color: #000;
-    outline: none;
-  }
-
-  .hint{
-    color: var(--dim);
-    font-size: 12px;
-    letter-spacing: .04em;
-  }
-
-  @media (max-width: 480px){
-    body{ padding: 14px; font-size: 14px; }
-    .card{ padding: 20px 18px 16px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XOS 在线仿真使用须知</title>
+  <link rel="stylesheet" href="../css/heti.min.css">
+  <link rel="stylesheet" href="../css/qemu.css">
 </head>
-<body>
-
-  <main class="card">
-    <h1>QEMU 在线仿真警告</h1>
-    <p class="sub">Online Emulation Warning</p>
-
-    <ul>
-      <li>非常慢，在非 Chrome 系列浏览器中可能无法响应。在 Chroomium / PC 上，系统启动需要若干分钟，一次触摸可能要按压几秒钟才能生效。文件列表缓慢。</li>
-      <li>很吃内存，以至于可能让浏览器崩溃。尤其不要在运行的时候按 F12，否则可能立刻崩溃。</li>
-      <li>需要下载大约 40MiB 资源。</li>
-      <li>需要较新的浏览器。不支持 Safari。</li>
-      <li>模拟器偷去无用，无法仿真其他板卡。</li>
-      <li>因浏览器安全限制，第一次加载可能黑屏，症状为终端无显示 <code>XOS is starting...</code>。如果发生这样的事情，请按刷新按钮。</li>
-    </ul>
-
-    <div class="foot">
-      <!-- 把 href 换成实际仿真页面的地址 -->
-      <a class="btn" href="emu.html">我已知悉，继续</a>
-      <span class="hint">继续即表示接受以上风险。</span>
+<body class="heti">
+  <main>
+    <h1>XOS 在线仿真使用须知</h1>
+    <div class="notice">
+      <p>在线仿真会占用大量内存，浏览器可能意外关闭。</p>
+      <p>如果可能，请优先尝试为特定系统制作的体验包。它们通常远快于在线仿真。</p>
+      <p>QEMU 不是精准的仿真器。通常来说，网页版远慢于真实 STM32F429 硬件，尤其在涉及系统调用时 —— 也就是当 XOS 启动完成后。并且模拟器内时间流动通常相当慢。</p>
     </div>
+    <p>在线版仅用于体验 XOS。请使用较新版本的浏览器，首次加载需下载约 45 MB 的文件。</p>
+    <ul>
+      <li><strong>启动时</strong>　页面可能会自动刷新一次，这是正常现象。在 PC 端，启动可能需要 ~ 1 分钟或者更多；在手机端，启动可能需要 ~ 10 分钟，请耐心等待。</li>
+      <li><strong>操作时</strong>　如果轻点没有反应，请按住 1~2 秒再松开。打开文件列表后，请稍等片刻。</li>
+    </ul>
+    <p class="actions">
+      <a href="../index.html#config">返回运行所需配置</a>
+      <strong><a href="emu.html">我已了解，启动在线仿真</a></strong>
+    </p>
   </main>
-
 </body>
 </html>

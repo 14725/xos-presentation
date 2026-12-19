@@ -1,4 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="660" viewBox="0 0 980 660" font-family="'Noto Sans CJK SC','Source Han Sans CN','PingFang SC','Microsoft YaHei',sans-serif">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      [fill="#ffffff"] { fill: #000000; }
+      [fill="#f2f2f2"], [fill="#f7f7f7"] { fill: #242a33; }
+      [fill="#222"], [fill="#333"] { fill: #e2e6ed; }
+      [fill="#555"], [fill="#535353"] { fill: #b5bfce; }
+      [fill="#eef4ff"] { fill: #192e4a; }
+      [fill="#1c3f8f"] { fill: #b6d6ff; }
+      [fill="#446"], [fill="#3f5f9f"] { fill: #9fc4f5; }
+      [fill="#f3faf3"] { fill: #152820; }
+      [fill="#eef8ee"] { fill: #1b372b; }
+      [fill="#1b5e20"] { fill: #b7f3cc; }
+      [fill="#3d6b41"] { fill: #9bd9b4; }
+      [fill="#f8f2fd"] { fill: #281e36; }
+      [fill="#f6eefc"] { fill: #342645; }
+      [fill="#4a1f80"] { fill: #e6ceff; }
+      [fill="#6a4a8f"], [fill="#7b3fbf"] { fill: #d1afff; }
+      [fill="#fff6dd"] { fill: #372d19; }
+      [fill="#7a5a00"] { fill: #ffda8c; }
+      [stroke="#444"] { stroke: #687585; }
+      [stroke="#555"] { stroke: #b5bfce; }
+      [stroke="#3377ff"] { stroke: #75afff; }
+      [stroke="#2e7d32"] { stroke: #70bd91; }
+      [stroke="#7b3fbf"] { stroke: #d1afff; }
+      [stroke="#b8860b"] { stroke: #d5a550; }
+    }
+  </style>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 Z" fill="#555"/>
@@ -32,7 +59,7 @@
     <text x="854" y="92">示例程序</text>
   </g>
 
-  <text x="20" y="136" font-size="13" font-weight="bold" fill="#1c3f8f">SDK：直接系统调用</text>
+  <text x="20" y="136" font-size="13" font-weight="bold" fill="#1c3f8f">SDK：系统调用封装</text>
   <g fill="#eef4ff" stroke="#3377ff">
     <rect x="20" y="146" width="110" height="58" rx="5"/>
     <rect x="139" y="146" width="110" height="58" rx="5"/>
@@ -40,19 +67,19 @@
     <rect x="377" y="146" width="110" height="58" rx="5"/>
   </g>
   <g text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1c3f8f">
-    <text x="75" y="168">malloc / free</text>
-    <text x="194" y="168">printf</text>
+    <text x="75" y="168">os_mem_alloc</text>
+    <text x="194" y="168">os_write</text>
     <text x="313" y="168">os_mq_*</text>
     <text x="432" y="168">任务 / 时间</text>
   </g>
   <g text-anchor="middle" font-size="10" fill="#3f5f9f">
-    <text x="75" y="186">SC_MEM_*</text>
-    <text x="194" y="186">SC_DEBUG_*</text>
+    <text x="75" y="186">SC_MEM_ALLOCATE</text>
+    <text x="194" y="186">SC_DEBUG_WRITE</text>
     <text x="313" y="186">SC_QUEUE_*</text>
-    <text x="432" y="186">SC_TASK_* / TIME</text>
+    <text x="432" y="186" font-size="9">SC_TASK_* / SC_TIME_*</text>
   </g>
 
-  <text x="520" y="136" font-size="13" font-weight="bold" fill="#4a1f80">SDK：用户服务客户端（RPC）</text>
+  <text x="520" y="136" font-size="13" font-weight="bold" fill="#4a1f80">SDK：用户服务客户端</text>
   <g fill="#f8f2fd" stroke="#7b3fbf">
     <rect x="520" y="146" width="136" height="58" rx="5"/>
     <rect x="666" y="146" width="136" height="58" rx="5"/>
@@ -66,11 +93,11 @@
   <g text-anchor="middle" font-size="10" fill="#6a4a8f">
     <text x="588" y="186">window_* RPC</text>
     <text x="734" y="186">文件读写 RPC</text>
-    <text x="880" y="186">加载与参数 RPC</text>
+    <text x="880" y="186">发送路径与参数</text>
   </g>
 
   <rect x="20" y="238" width="940" height="32" rx="4" fill="#fff6dd" stroke="#b8860b"/>
-  <text x="490" y="259" text-anchor="middle" font-size="12" font-weight="bold" fill="#7a5a00">svc #x ── 用户态 / 内核边界：直接调用进入分发表；RPC 消息经内核队列转交服务进程</text>
+  <text x="490" y="259" text-anchor="middle" font-size="12" font-weight="bold" fill="#7a5a00">svc #x　两条路径均经系统调用分派。客户端通过服务总线获取队列句柄，再用消息队列发送请求。</text>
 
   <rect x="20" y="292" width="670" height="180" rx="8" fill="#f3faf3" stroke="#2e7d32"/>
   <text x="34" y="316" font-size="13.5" font-weight="bold" fill="#1b5e20">内核（内核态）</text>
@@ -84,16 +111,16 @@
   </g>
   <g font-size="12.5" font-weight="bold" fill="#1b5e20">
     <text x="46" y="346">分发表 syscall_table</text>
-    <text x="256" y="346">消息队列</text>
-    <text x="466" y="346">服务总线</text>
+    <text x="256" y="346">服务总线</text>
+    <text x="466" y="346">消息队列</text>
     <text x="46" y="404">调度器</text>
     <text x="256" y="404">对象系统</text>
     <text x="466" y="404">伙伴分配器</text>
   </g>
   <g font-size="10.5" fill="#3d6b41">
     <text x="46" y="362">SC_* → 处理函数</text>
-    <text x="256" y="362">环形缓冲 · 等待唤醒</text>
-    <text x="466" y="362">type + name 注册</text>
+    <text x="256" y="362">按类型和名称查找服务</text>
+    <text x="466" y="362">环形缓冲 · 等待唤醒</text>
     <text x="46" y="420">带优先级轮换（4 级）</text>
     <text x="256" y="420">引用计数 · 生命周期回调</text>
     <text x="466" y="420">按 2 的幂次切分</text>
@@ -107,16 +134,16 @@
     <rect x="720" y="430" width="230" height="44" rx="5"/>
   </g>
   <g font-size="12.5" font-weight="bold" fill="#4a1f80">
-    <text x="732" y="345">screen.elf</text>
-    <text x="732" y="397">spifs</text>
-    <text x="732" y="449">elf_server</text>
+    <text x="732" y="345">task_screen_server</text>
+    <text x="732" y="397">task_spiflash_server</text>
+    <text x="732" y="449">task_elf_server</text>
   </g>
   <g font-size="10" fill="#6a4a8f">
     <text x="732" y="361">页面管理 · 触摸事件</text>
     <text x="732" y="413">LittleFS · SPI NOR</text>
     <text x="732" y="465">ELF 加载 · 新任务</text>
   </g>
-  <text x="724" y="490" font-size="10" fill="#6a4a8f">另有 uart shell（调试命令行）</text>
+  <text x="724" y="490" font-size="10" fill="#6a4a8f">另有 task_shell（串口命令行）</text>
 
   <rect x="20" y="530" width="940" height="110" rx="8" fill="#f7f7f7" stroke="#444"/>
   <text x="34" y="552" font-size="13" font-weight="bold" fill="#333">硬件（STM32F429）</text>
@@ -146,29 +173,31 @@
   </g>
 
   <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#arr)">
-    <line x1="250" y1="108" x2="250" y2="146"/>
+    <line x1="290" y1="108" x2="290" y2="146"/>
     <line x1="730" y1="108" x2="730" y2="146"/>
     <line x1="75" y1="204" x2="75" y2="238"/>
     <line x1="194" y1="204" x2="194" y2="238"/>
     <line x1="313" y1="204" x2="313" y2="238"/>
     <line x1="432" y1="204" x2="432" y2="238"/>
     <line x1="180" y1="270" x2="180" y2="326"/>
-    <line x1="600" y1="270" x2="600" y2="326"/>
+    <path d="M234 350 H242"/>
+    <path d="M444 350 H452"/>
     <line x1="430" y1="472" x2="430" y2="530"/>
     <line x1="845" y1="500" x2="845" y2="530"/>
   </g>
   <g stroke="#7b3fbf" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#arrp)">
+    <path d="M600 270 V281 H215 V326"/>
     <line x1="588" y1="204" x2="588" y2="238"/>
     <line x1="734" y1="204" x2="734" y2="238"/>
     <line x1="880" y1="204" x2="880" y2="238"/>
     <line x1="654" y1="350" x2="707" y2="350"/>
     <line x1="707" y1="368" x2="654" y2="368"/>
   </g>
-  <g font-size="9.5" fill="#777">
-    <text x="187" y="284">svc 分派</text>
-    <text x="607" y="284">队列 / 总线操作</text>
-    <text x="20" y="522">实线：直接路径　虚线：用户服务 RPC（消息经内核队列转发）</text>
-    <text x="838" y="516" text-anchor="end">驱动通道（MMIO / 中断）</text>
-    <text x="674" y="344">RPC</text>
+  <g font-size="9.5" fill="#535353">
+    <text x="131" y="284">svc 分派</text>
+    <text x="607" y="285">队列 / 总线操作</text>
+    <text x="20" y="522">实线：系统调用与硬件访问　虚线：用户服务请求与响应</text>
+    <text x="838" y="516" text-anchor="end">屏幕与存储驱动（特权调用、MMIO、中断）</text>
+    <text x="659" y="344">消息</text>
   </g>
 </svg>

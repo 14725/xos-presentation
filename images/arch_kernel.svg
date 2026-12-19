@@ -1,4 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="650" viewBox="0 0 980 650" font-family="'Noto Sans CJK SC','Source Han Sans CN','PingFang SC','Microsoft YaHei',sans-serif">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      [fill="#ffffff"] { fill: #000000; }
+      [fill="#f2f2f2"] { fill: #242a33; }
+      [fill="#222"], [fill="#333"], [fill="#444"] { fill: #e2e6ed; }
+      [fill="#555"], [fill="#666"] { fill: #b5bfce; }
+      [fill="#eef4ff"] { fill: #192e4a; }
+      [fill="#1c3f8f"] { fill: #b6d6ff; }
+      [fill="#3f5f9f"] { fill: #9fc4f5; }
+      [fill="#eef8ee"] { fill: #1b372b; }
+      [fill="#1b5e20"] { fill: #b7f3cc; }
+      [fill="#3d6b41"] { fill: #9bd9b4; }
+      [fill="#f6eefc"] { fill: #342645; }
+      [fill="#4a1f80"] { fill: #e6ceff; }
+      [fill="#6a4a8f"] { fill: #d1afff; }
+      [fill="#fff6dd"] { fill: #372d19; }
+      [fill="#7a5a00"] { fill: #ffda8c; }
+      [stroke="#444"], [stroke="#888"], [stroke="#9c9c9c"] { stroke: #687585; }
+      [stroke="#555"] { stroke: #b5bfce; }
+      [stroke="#3377ff"] { stroke: #75afff; }
+      [stroke="#2e7d32"] { stroke: #70bd91; }
+      [stroke="#7b3fbf"] { stroke: #d1afff; }
+      [stroke="#b8860b"] { stroke: #d5a550; }
+    }
+  </style>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 Z" fill="#555"/>
@@ -7,7 +32,7 @@
   <rect width="980" height="650" fill="#ffffff"/>
 
   <rect x="20" y="20" width="170" height="30" rx="4" fill="#fff6dd" stroke="#b8860b"/>
-  <text x="105" y="40" text-anchor="middle" font-size="12.5" fill="#7a5a00">SysTick 定时中断</text>
+  <text x="105" y="40" text-anchor="middle" font-size="12.5" fill="#7a5a00">每 16 个 SysTick 请求调度</text>
 
   <text x="20" y="78" font-size="13.5" font-weight="bold" fill="#333">任务系统</text>
   <g fill="#eef4ff" stroke="#3377ff">
@@ -22,12 +47,12 @@
   </g>
   <g font-size="11.5" fill="#3f5f9f">
     <text x="36" y="138">带优先级轮换（4 级）</text>
-    <text x="36" y="156">task_switch_callback()</text>
+    <text x="36" y="156">PendSV → task_switch_callback()</text>
     <text x="36" y="244">pid · priority · schedulable</text>
     <text x="36" y="264">obj_list_head → 对象引用</text>
     <text x="36" y="284">hardware_state_t（上下文）</text>
-    <text x="36" y="370">task_wait / 定时扫描</text>
-    <text x="36" y="390">task_enable / task_disable</text>
+    <text x="36" y="370">task_wait 按唤醒时间入队</text>
+    <text x="36" y="390">task_check_and_wake 唤醒到期任务</text>
   </g>
 
   <text x="370" y="78" font-size="13.5" font-weight="bold" fill="#333">对象系统</text>
@@ -60,14 +85,16 @@
     <rect x="370" y="504" width="94" height="24" rx="4"/>
     <rect x="473" y="504" width="94" height="24" rx="4"/>
     <rect x="576" y="504" width="94" height="24" rx="4"/>
+    <rect x="370" y="534" width="94" height="24" rx="4"/>
   </g>
   <g text-anchor="middle" font-size="10.5" fill="#444">
     <text x="417" y="490">MEMORY</text>
     <text x="520" y="490">MSG_QUEUE</text>
-    <text x="623" y="490">SYSBUS</text>
+    <text x="623" y="490" font-size="10">SERVICES_BUS</text>
     <text x="417" y="520">INTERRUPT</text>
-    <text x="520" y="520">DEBUG_RW</text>
+    <text x="520" y="520">DEBUG_READ</text>
     <text x="623" y="520">TASK_WAITER</text>
+    <text x="417" y="550">DEBUG_WRITE</text>
   </g>
 
   <text x="700" y="78" font-size="13.5" font-weight="bold" fill="#333">内核其他机制</text>
@@ -79,36 +106,36 @@
   </g>
   <g font-size="13" font-weight="bold" fill="#4a1f80">
     <text x="716" y="116">svc #x 分发表</text>
-    <text x="716" y="218">伙伴系统</text>
+    <text x="716" y="218">内存分配</text>
     <text x="716" y="348">MPU 重载</text>
     <text x="716" y="442">消息队列</text>
   </g>
   <g font-size="11.5" fill="#6a4a8f">
     <text x="716" y="138">syscall_table[SC_*]</text>
     <text x="716" y="156">→ 内核处理函数</text>
-    <text x="716" y="240">按 2 的幂次切分 / 合并</text>
+    <text x="716" y="240">大块：伙伴系统按 2 的幂次分配</text>
     <text x="716" y="260">allocate() / deallocate()</text>
-    <text x="716" y="280">kernel_malloc() / kernel_free()</text>
+    <text x="716" y="280">小块：kernel_malloc() / kernel_free()</text>
     <text x="716" y="370">task_reload_mpu(pid)</text>
     <text x="716" y="386">8 个区域按需重填</text>
     <text x="716" y="464">环形缓冲 · QUEUE_SIZE 4096</text>
     <text x="716" y="484">push / pop / 等待唤醒</text>
   </g>
 
-  <text x="20" y="556" font-size="11.5" fill="#777">几乎所有内核资源都挂在对象系统上：内存、消息队列、服务总线、中断、串口。</text>
+  <text x="20" y="573" font-size="11.5" fill="#555">几乎所有内核资源都挂在对象系统上：内存、消息队列、服务总线、中断、串口。</text>
   <rect x="20" y="578" width="940" height="48" rx="5" fill="#f2f2f2" stroke="#444"/>
-  <text x="490" y="608" text-anchor="middle" font-size="12.5" fill="#222">硬件抽象层 hardware.h — NVIC · SysTick · USART · SPI · FMC · MPU</text>
+  <text x="490" y="608" text-anchor="middle" font-size="12.5" fill="#222">STM32F429 硬件层　PendSV 上下文切换 · SysTick 计时 · SVC 分派 · MPU 区域管理</text>
 
   <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#arr)">
     <line x1="105" y1="50" x2="105" y2="87"/>
     <line x1="180" y1="166" x2="180" y2="193"/>
     <line x1="340" y1="246" x2="367" y2="246"/>
     <line x1="520" y1="238" x2="520" y2="213"/>
-    <line x1="700" y1="128" x2="673" y2="128"/>
-    <line x1="830" y1="296" x2="830" y2="319"/>
-    <line x1="520" y1="474" x2="520" y2="445"/>
+    <path d="M700 128 H691 V222 H350 V224 H342"/>
+    <line x1="180" y1="322" x2="180" y2="299"/>
+    <line x1="520" y1="338" x2="520" y2="363"/>
   </g>
   <g stroke="#888" stroke-width="1.4" fill="none" stroke-dasharray="5 4" marker-end="url(#arr)">
-    <polyline points="670,150 686,150 686,404 673,404"/>
+    <polyline points="670,150 680,150 680,404 673,404"/>
   </g>
 </svg>

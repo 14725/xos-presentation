@@ -1,0 +1,57 @@
+/* 由 index.html 的 media="print" 加载。 */
+@page { margin: 15mm; }
+
+:root {
+  color-scheme: light;
+  background: white;
+  color: black;
+  font-size: 10.5pt;
+  scroll-snap-type: none;
+}
+
+.fadeout, nav, .hero-link, .hero-nav, header hr,
+section.heti+section.heti::before {
+  display: none;
+}
+
+html, body, header, .content, section.heti {
+  display: block;
+  position: static;
+  width: auto;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.title-block h1 { margin: 0; font-size: 22pt; }
+.title-block p, .heti p { margin-block: .5em; }
+.heti h2 { margin-top: 1em; }
+.heti a, .heti a:visited, .heti figcaption { color: inherit; }
+.heti a:not(.figure-link) { text-decoration: underline; }
+
+header, .heti h2, .heti h3, summary { break-after: avoid; }
+.heti p:has(+ .txtimg) { break-after: avoid; }
+figure, tr, pre, blockquote, .txtimg.txtimg li { break-inside: avoid; }
+p, li { orphans: 2; widows: 2; }
+
+summary { display: block; font-weight: bold; }
+summary::marker { content: ""; }
+details::details-content { content-visibility: visible; }
+.table-wrap, .heti pre, .txtimg.txtimg li { overflow: visible; }
+.heti pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.heti pre, .heti blockquote { border-left: 2pt solid #888; }
+.peri { font-size: 9pt; line-height: 1.3; }
+.peri td { white-space: normal; padding: 1.5pt; }
+.peri thead { display: table-header-group; }
+
+.heti figure { margin: .75em 0; }
+section img { max-width: 100%; height: auto; box-sizing: border-box; }
+.txtimg.txtimg .left { margin-left: 1.25em; }
+.txtimg.txtimg .right { margin: 0 0 .75em 1em; padding: 0; }
+.txtimg img { width: 62mm; box-shadow: none; }
+.float-on-scale img { width: 46mm; height: auto; }
+.heti .float-on-scale { margin: 0 0 1em 1em; }

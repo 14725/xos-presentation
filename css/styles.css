@@ -3,7 +3,7 @@
 :root {
   /* 颜色 */
   --background: white;
-  --nav-link-color: #3377ff;
+  --nav-link-color: #154ea2;
   --nav-link-hover-bg: rgba(120, 180, 255, 0.3);
 
   /* 导航 */
@@ -122,7 +122,7 @@ nav a {
   z-index: 1;
 }
 
-nav a:hover {
+nav a:hover, nav a:focus-visible {
   background-color: var(--nav-link-hover-bg);
 }
 
@@ -240,6 +240,7 @@ section img {
   float: right;
 }
 .hero-nav {
+  line-height: 2;
   text-align: center;
   padding: 0 2em;
   margin: 0;
@@ -252,13 +253,30 @@ hr {
   display: inline-block;
 }
 .hero-nav li a {
-  color:#3377ff;
+  color: var(--nav-link-color);
   text-decoration: none;
+}
+.hero-nav a, nav a {
+  font-weight: 600;
+  font-family: "Heti Hei", sans-serif;
+}
+.hero-nav li a:hover, .hero-nav li a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
 .hero-nav li+li::before {
   content: "· ";
+  margin-inline: .25em;
+  color: #596679;
 }
 @media screen and (max-width: 639px) {
+  .hero-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25em .5em;
+    padding-inline: .75em;
+  }
+  .hero-nav li+li::before { content: none; }
   /* 小屏幕 */
   ul.txtimg.txtimg li {
     flex-direction: column;
@@ -345,4 +363,30 @@ hr {
 .float-on-scale img {
   width: 240px;
   height: 300px;
+}
+
+/* 跟随系统主题。表格、引用、代码块等沿用 Heti 的深色规则。 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --nav-link-color: #98c5ff;
+    --nav-link-hover-bg: rgb(130 180 255 / 12%);
+    --nav-shadow: 0 1px 0 #3b424d, 0 3px 10px rgb(0 0 0 / 30%);
+    background: var(--background);
+    color: #e2e6ed;
+  }
+
+  .heti a { color: var(--nav-link-color); }
+  .heti a:visited { color: #ceafff; }
+  .heti a:hover, .heti a:focus-visible,
+  .hero-nav a:hover, .hero-nav a:focus-visible,
+  nav a:hover, nav a:focus-visible { color: #d5e9ff; }
+
+  .highlighter { background-color: #44381f; }
+  .hero-nav li+li::before, .heti figcaption { color: #abb6c7; }
+  header hr { border: 0; border-top: 1px solid #48515f; }
+  .txtimg.txtimg li { border-color: #48515f; }
+  section+section::before { color: #596372; }
+  section img { border-color: #535e70; }
+  .txtimg img { box-shadow: 3px 3px 6px rgb(0 0 0 / 50%); }
 }

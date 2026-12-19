@@ -4,45 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XOS/QEMU on Linux</title>
-<style>
-  [hidden] { display: none !important; }
-  .notice {
-    border-left: 4px solid #d9a300;
-    background: #fff8e1;
-    color: #4a3b00;
-    padding: .7em .9em;
-    margin: 1em 0;
-    border-radius: 3px;
-    line-height: 1.6;
-  }
-  .notice p { margin: 0; }
-  .notice p + p { margin-top: .4em; }
-  .notice .detected { font-size: .9em; color: #8a6d00; }
-</style>
-<link rel="stylesheet" href="../css/heti.min.css" />
+<link rel="stylesheet" href="../css/heti.min.css">
+<link rel="stylesheet" href="../css/qemu.css">
 </head>
-<body class="heti" style="margin:1em auto; max-width: calc(100% - 2em)">
-
-<p>压缩包里包含一个 AppImage，以及 XOS 的镜像和 SPI Flash 文件镜像。另附启动脚本 <code>run.sh</code> 运行脚本启动程序。</p>
-<p><a href="https://bhpan.buaa.edu.cn/link/AA9C5E4C802B194392A031386131754AE7" target="_blank">点击这里下载压缩包。</a></p>
-
-<div id="notice-os" class="notice" hidden>
-  <p id="notice-os-text"></p>
-  <p class="detected" id="notice-os-detected"></p>
-</div>
-
-<div id="notice-arch" class="notice" hidden>
-  <p>您使用的系统看上去不像 x86-64 系统。请联系作者获取修改版 QEMU 的源代码，自行编译使用。</p>
-  <p class="detected" id="notice-arch-detected"></p>
-</div>
-
-<p>如果链接失效，请联系作者。</p>
-
-<noscript>
-  <div class="notice">
-    <p>本页面的系统与架构检测依赖 JavaScript，当前已禁用，因此无法给出对应的提示。</p>
+<body class="heti">
+<main>
+  <h1>XOS / QEMU Linux 版</h1>
+  <div id="notice-os" class="notice" role="status" hidden>
+    <p><strong>请确认操作系统</strong></p>
+    <p id="notice-os-detected" class="detected"></p>
+    <p id="notice-os-text"></p>
   </div>
-</noscript>
+  <div id="notice-arch" class="notice" role="status" hidden>
+    <p><strong>请确认系统架构</strong></p>
+    <p id="notice-arch-detected" class="detected"></p>
+    <p>此版本需要 x86-64 处理器。请核对处理器架构。如需在其他架构上运行，请联系作者获取修改版 QEMU 源码并自行编译。</p>
+  </div>
+  <noscript>
+    <div class="notice">JavaScript 已禁用，无法自动检测系统。下载前请确认您使用的是x86-64 Linux。</div>
+  </noscript>
+  <p>压缩包包含 AppImage、XOS 镜像和 SPI Flash 镜像。解压后运行 <code>run.sh</code> 启动仿真。</p>
+  <p>QEMU 不是精准的仿真器。通常来说，在本机运行的仿真器快于真实 STM32F429 硬件，旋转立方体渲染示例通常需要 &le; 2ms 渲染一帧。模拟器内时间流动略快于真机。</p>
+  <p><strong><a href="https://bhpan.buaa.edu.cn/link/AA9C5E4C802B194392A031386131754AE7" target="_blank" rel="noopener">下载 Linux 版压缩包</a></strong></p>
+  <p>如果链接失效，请联系作者。</p>
+</main>
 
 <script>
 (function () {
@@ -111,9 +96,8 @@
 
   if (os !== 'linux') {
     var osText = (os === 'windows')
-      ? '您使用的系统看上去不像 Linux。如果您是 Windows 用户，请移步 ' +
-        '<a href="windows.html">Windows 版本</a>。'
-      : '您使用的系统看上去不像 Linux。本页面提供的是 Linux 版本的 QEMU 与启动脚本。';
+      ? '此安装包适用于 Linux。您可以下载 <a href="windows.html">Windows 版</a>。'
+      : '此安装包仅适用于 Linux。请确认要运行 QEMU 的设备使用 Linux。';
 
     document.getElementById('notice-os-text').innerHTML = osText;
     document.getElementById('notice-os-detected').textContent =
