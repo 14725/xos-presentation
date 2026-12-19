@@ -5,7 +5,7 @@ const hero = document.querySelector('.fadeout');
 const content = document.querySelector('.content');
 let timer_id = null;
 const io = new IntersectionObserver(([entry]) => {
-  if (timer_id || !entry.isIntersecting || entry.intersectionRatio < 0.01) {
+  if (timer_id || !entry.isIntersecting || entry.intersectionRatio < 0.1) {
     document.documentElement.classList.add('no-snap');
   } else {
     document.documentElement.classList.remove('no-snap');
@@ -140,7 +140,7 @@ io.observe(hero);
       timer_id = requestAnimationFrame(doWinScroll);
     }
   }
-  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  if(!(window.matchMedia && ()window.matchMedia('(prefers-reduced-motion: reduce)').matches))
   document.body.addEventListener("click", clickScroll)
   function onScroll() {
     if (!ticking) {
