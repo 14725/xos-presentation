@@ -140,6 +140,7 @@ io.observe(hero);
       timer_id = requestAnimationFrame(doWinScroll);
     }
   }
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   document.body.addEventListener("click", clickScroll)
   function onScroll() {
     if (!ticking) {

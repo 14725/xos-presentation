@@ -12,7 +12,7 @@
   --scroll-padding-top: 2em;
 
   /* 布局尺寸 */
-  --header-height-offset: 7em;
+  --header-height-offset: 5em;
   --fadeout-height: 5em;
   --fadeout-margin-bottom: 2em;
 
@@ -75,11 +75,11 @@ nav {
 
 header {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
   min-height: calc(100% - var(--header-height-offset));
   margin: 0 auto;
-  overflow: hidden;
+  overflow: visible;
   background: var(--background);
   scroll-snap-align: start;
   display: flex;
@@ -151,6 +151,7 @@ nav a:hover, nav a:focus-visible {
 .fadeout {
   position: relative;
   z-index: 2;
+  pointer-events:none;
   height: var(--fadeout-height);
   margin-bottom: var(--fadeout-margin-bottom);
   background-image: var(--fadeout-gradient);
@@ -167,6 +168,10 @@ section {
   scroll-snap-align: start;
   scroll-margin-top: 3em;
   scroll-snap-stop: always;
+}
+
+section+section {
+    scroll-snap-align: none;
 }
 
 section+section::before {
@@ -297,6 +302,19 @@ hr {
 /* ---- 页面片段（原内联 style 属性迁入） ---- */
 .title-block {
   text-align: center;
+}
+
+.scroll-arrow {
+  animation: scroll-arrow-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-arrow-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow { animation: none; }
 }
 
 .hero-link {
