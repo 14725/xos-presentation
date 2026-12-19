@@ -239,6 +239,28 @@
       <img width="320" height="240" src="images/force_close.png" alt="XOS 强制结束对话框。&#10“强制结束程序？点击消息部分继续，点击其他部分取消。”"/>
       <figcaption>强制结束对话框</figcaption>
       </figure>
+      <details>
+        <summary>串口终端说明。</summary>
+        <p>串口终端用于内核调试，但本身是一个用户进程。它不用于启动存储中的 ELF 程序。</p>
+        <p>格式：<code>COMMAND [数字参数] [&] [$]</code></p>
+        <ul>
+          <li><code>COMMAND</code> 为内部命令。终端输入 <kbd>Tab</kbd> 可以补全命令。</li>
+          <li><code>[数字参数]</code>可选。</li>
+          <li><code>&</code>如果出现，程序运行在后台（与其他 GUI 程序平级）；如果不使用这个符号，程序运行在前台，最高优先级（运行时 GUI 停止反应）。</li>
+          <li><code>&</code>如果出现，程序具有特权。</li>
+        </ul>
+        <p>并非所有命令值得介绍。不需要配合内核代码解释的命令如下。</p>
+        <ul>
+          <li><code>clock</code>：时钟。单独运行显示系统运行时间；加参数 <code>HHMMSS</code> 则在终端左上角显示一个时钟。时间从指定的参数开始。</li>
+          <li><code>kill</code>：顾名思义，按编号结束进程。</li>
+          <li><code>logo</code>：字面含义。要不你试试？</li>
+          <li><code>reset</code>：重启系统。</li>
+          <li><code>sysinfo</code>：<code>/exe/resource.elf</code> 的文字版本。</li>
+          <li><code>ps</code>：<code>/exe/procman.elf</code> 的文字版本。</li>
+          <li><code>hello</code>：启动 <code>/exe/shell.elf</code>（默认外壳程序）</li>
+        </ul>
+        
+      </details>
       
       <p>XOS 本身不提供很多功能，但用户可以以很低的成本自行下载，制作，安装新的功能。这正是一台电脑，以及具有可加载额外程序的智能手机的核心吸引力。</p>
       <p>XOS 目前的配置可以支持 63 个同时运行的任务，足够一般用途的移动计算。这也就意味着后台的存在 —— 你可以安排计算任务，把程序置于后台计算，然后在前台看小说，看完小说之后检查任务的执行情况。</p>
