@@ -14,7 +14,7 @@
   /* 布局尺寸 */
   --header-height-offset: 5em;
   --fadeout-height: 5em;
-  --fadeout-margin-bottom: 2em;
+  --fadeout-margin-bottom: 2.3em;
 
   /* section */
   --section-width: 768px;
@@ -166,14 +166,11 @@ section {
   margin: 0 auto;
   padding-bottom: var(--section-padding-bottom);
   scroll-snap-align: start;
-  scroll-margin-top: 3em;
+  scroll-margin-top: 2em;
   scroll-snap-stop: always;
 }
 
-section+section {
-    scroll-snap-align: none;
-}
-
+section+section{scroll-snap-align:none}
 section+section::before {
   content: "";
   position: relative;
