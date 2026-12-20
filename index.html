@@ -80,7 +80,7 @@
       </ul>
       <details>
         <summary>连接表</summary>
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" aria-label="引脚连接表" tabindex="0" >
           <table class="peri">
             <thead>
               <tr>
@@ -408,16 +408,24 @@ Killing current task (8).
       <p>求孙悟空和玛利亚保佑我的矩阵论和最优化论过了吧。</p>
       <div style="text-align: right;"><a href="#hero" >回到最顶上</a></div>
     </section>
+    <section class="heti" id="any-browser">
+    <h3>本网页可以用你喜欢的浏览器查看，对吧？</h3>
+      <p>在线模拟器部分需要相当新的浏览器才能查看，需要 SharedArrayBuffer，WASM64,…… 一般手机和其他App（例如微信）等自带的浏览器是无法访问的。 不过用新浏览器不如下载离线体验包。我保证我自己没往里面塞病毒。</p>
+      <p>除了 Chromium 和 Firefox 外，我还测试过许多神秘的浏览器，包括 <a href="http://www.palemoon.org">Palemoon</a>、<a href="http://www.elinks.or.cz">elinks</a>、<a href="https://surf.suckless.org/">surf</a>（因此苹果设备问题大概不大）的最新版。它们应该能浏览这个网页。</p>
+      <p>Internet Explorer 5、6、8、11 还没有试，但它们可能先死在新的 HTTPS 协议上。</p>
+      <p>键盘，读屏器（没试），LLM 应该不会有大问题，但色盲、色弱、晕动症，这些我，管不动了（累）。</p>
+    </section>
+    
   </main>
   <!-- 吸顶条是故意放在页面最后的，这样无 CSS 浏览器的页面就不会出现莫名的重复列表。 -->
   <!-- 这个条本就不应该出现在键盘焦点和读屏器中：开头有一个了。 -->
   <nav tabindex="-1" aria-hidden="true">
     <div class="track">
-      <a tabindex="-1" href="#config">运行所需配置</a>
-      <a tabindex="-1" href="#user">从使用者看来</a>
-      <a tabindex="-1" href="#app">从应用程序看来</a>
-      <a tabindex="-1" href="#priv">从特权程序看来</a>
-      <a tabindex="-1" href="#kernel">从内核机制看来</a>
+      <a tabindex="-1" href="#config">运行所需配置</a> &nbsp;
+      <a tabindex="-1" href="#user">从使用者看来</a> &nbsp;
+      <a tabindex="-1" href="#app">从应用程序看来</a> &nbsp;
+      <a tabindex="-1" href="#priv">从特权程序看来</a> &nbsp;
+      <a tabindex="-1" href="#kernel">从内核机制看来</a> &nbsp;
       <a tabindex="-1" href="#author">从作者看来</a>
       <div class="highlighter" aria-hidden="true"></div>
     </div>

@@ -40,7 +40,7 @@ header {
   position: relative;
   z-index: 3;
   width: 100%;
-  min-height: calc(100% - 5em);
+  height: calc(100% - 5em);
   margin: 0 auto;
   overflow: visible;
   background: white;
