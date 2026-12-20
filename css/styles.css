@@ -474,7 +474,3 @@ nav a {
     box-shadow: 3px 3px 6px rgb(0 0 0 / 50%);
   }
 }
-.heti summary:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
