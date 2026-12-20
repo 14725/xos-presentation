@@ -126,6 +126,7 @@ io.observe(hero);
     if(!anchor) return;
     let target_id = anchor.hash;
     if (!target_id) return;
+    if (nav.getBoundingClientRect().top > 2) return; // 样式表不对 
     // 处理 Snap 攒下来的神秘动能
     document.documentElement.scrollTop = document.documentElement.scrollTop;
     document.documentElement.classList.add('no-snap');
