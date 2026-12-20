@@ -1,41 +1,4 @@
-/* XOS 宣传页样式（自 index.html 内联样式迁出） */
-
-:root {
-  /* 颜色 */
-  --background: white;
-  --nav-link-color: #154ea2;
-  --nav-link-hover-bg: rgba(120, 180, 255, 0.3);
-
-  /* 导航 */
-  --nav-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
-  --nav-link-padding: 0.5em;
-  --scroll-padding-top: 2em;
-
-  /* 布局尺寸 */
-  --header-height-offset: 5em;
-  --fadeout-height: 5em;
-  --fadeout-margin-bottom: 2.3em;
-
-  /* section */
-  --section-width: 768px;
-  --section-min-width: 61.8%;
-  --section-min-height-offset: 2em;
-  --section-padding-bottom: 4em;
-
-  /* 分隔线 */
-  --divider-width: 80%;
-  --divider-height: 1px;
-  --divider-top: -2em;
-  --divider-dash-size: 1em;
-  --divider-gradient: linear-gradient(to right,
-      currentColor 50%,
-      transparent 50%);
-
-  /* 渐隐 */
-  --fadeout-gradient: linear-gradient(to bottom,
-      var(--background),
-      rgba(0, 0, 0, 0));
-}
+/* XOS 宣传页样式（CSS 变量已展开） */
 
 html {
   height: 100%;
@@ -54,7 +17,7 @@ body {
   flex-direction: column;
 }
 
-body>* {
+body > * {
   flex: none;
 }
 
@@ -77,18 +40,25 @@ header {
   position: relative;
   z-index: 3;
   width: 100%;
-  min-height: calc(100% - var(--header-height-offset));
+  min-height: calc(100% - 5em);
   margin: 0 auto;
   overflow: visible;
-  background: var(--background);
+  background: white;
   scroll-snap-align: start;
-  display: flex;
+  /*display: flex;*/
   flex-direction: column;
   justify-content: center;
+  float: left;
+  display: table;
+  vertical-align: middle;
 }
+
 header > div {
   flex: 0;
+  display: table-cell;
+  vertical-align: middle;
 }
+
 nav {
   position: fixed;
   top: 0;
@@ -98,8 +68,8 @@ nav {
   display: flex;
   justify-content: space-around;
   overflow-x: auto;
-  background: var(--background);
-  box-shadow: var(--nav-shadow);
+  background: white;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
   scrollbar-width: none;
 }
 
@@ -114,16 +84,17 @@ h2 {
 
 nav a {
   flex: 0 0 max-content;
-  padding: var(--nav-link-padding);
-  color: var(--nav-link-color);
+  padding: 0.5em;
+  color: #154ea2;
   line-height: 1;
   text-decoration: none;
   position: relative;
   z-index: 1;
 }
 
-nav a:hover, nav a:focus-visible {
-  background-color: var(--nav-link-hover-bg);
+nav a:hover,
+nav a:focus-visible {
+  background-color: rgba(120, 180, 255, 0.3);
 }
 
 /* ---- 高亮条 / 阅读进度条 ---- */
@@ -151,37 +122,49 @@ nav a:hover, nav a:focus-visible {
 .fadeout {
   position: relative;
   z-index: 2;
-  pointer-events:none;
-  height: var(--fadeout-height);
-  margin-bottom: var(--fadeout-margin-bottom);
-  background-image: var(--fadeout-gradient);
+  clear: both;
+  pointer-events: none;
+  height: 5em;
+  margin-bottom: 2.3em;
+  background-image: linear-gradient(
+    to bottom,
+    white,
+    rgba(0, 0, 0, 0)
+  );
 }
 
 section {
   position: relative;
   box-sizing: border-box;
-  width: var(--section-width);
-  /* min-width: var(--section-min-width); */
+  width: 768px;
+  /* min-width: 61.8%; */
   max-width: calc(100% - 2em);
   margin: 0 auto;
-  padding-bottom: var(--section-padding-bottom);
+  padding-bottom: 4em;
   scroll-snap-align: start;
   scroll-margin-top: 2em;
   scroll-snap-stop: always;
 }
 
-section+section{scroll-snap-align:none}
-section+section::before {
+section + section {
+  scroll-snap-align: none;
+}
+
+section + section::before {
   content: "";
   position: relative;
-  top: var(--divider-top);
+  top: -2em;
   display: block;
   box-sizing: border-box;
-  width: var(--divider-width);
-  height: var(--divider-height);
+  width: 80%;
+  height: 1px;
   margin: auto;
-  background: var(--divider-gradient);
-  background-size: var(--divider-dash-size);
+  background: linear-gradient(
+    to right,
+    currentColor 50%,
+    transparent 50%
+  );
+  background-size: 1em;
 }
 
 table.peri {
@@ -212,65 +195,81 @@ table.peri {
 .txtimg.txtimg {
   padding-inline-start: 0;
 }
+
 .txtimg.txtimg li {
   list-style: none;
   overflow: hidden;
-  display: flex;
+  /* display: flex; */
   margin-bottom: 1em;
   border-bottom: 1px solid grey;
   text-align: justify;
 }
+
 .txtimg.txtimg .left {
   margin-left: 32px;
   display: list-item;
   list-style-type: disc;
   flex: 1;
 }
+
 .txtimg.txtimg .right {
   margin: 1em auto;
-  margin-top: 0;;
+  margin-top: 0;
   padding: 0 1em;
+  float: right;
   /* flex : 0; */
 }
+
 section img {
   border: 1px solid currentColor;
 }
-.txtimg img{
+
+.txtimg img {
   box-shadow: 3px 3px 3px gray;
 }
+
 .float-on-scale {
   float: right;
 }
+
 .hero-nav {
   line-height: 2;
   text-align: center;
   padding: 0 2em;
   margin: 0;
 }
+
 hr {
   width: 80%;
-
 }
+
 .hero-nav li {
   display: inline-block;
 }
+
 .hero-nav li a {
-  color: var(--nav-link-color);
+  color: #154ea2;
   text-decoration: none;
 }
-.hero-nav a, nav a {
+
+.hero-nav a,
+nav a {
   font-weight: 600;
   font-family: "Heti Hei", sans-serif;
 }
-.hero-nav li a:hover, .hero-nav li a:focus-visible {
+
+.hero-nav li a:hover,
+.hero-nav li a:focus-visible {
   text-decoration: underline;
   text-underline-offset: .22em;
 }
-.hero-nav li+li::before {
+
+.hero-nav li + li::before {
   content: "· ";
   margin-inline: .25em;
   color: #596679;
 }
+
 @media screen and (max-width: 639px) {
   .hero-nav {
     display: grid;
@@ -278,18 +277,26 @@ hr {
     gap: .25em .5em;
     padding-inline: .75em;
   }
-  .hero-nav li+li::before { content: none; }
+
+  .hero-nav li + li::before {
+    content: none;
+  }
+
   /* 小屏幕 */
   ul.txtimg.txtimg li {
     flex-direction: column;
   }
+
   ul.txtimg.txtimg li .right {
     padding: 0;
     overflow-x: auto;
+    float: none;
   }
+
   .float-on-scale {
-    float:none;
+    float: none;
   }
+
   figure {
     margin-left: auto;
     margin-right: auto;
@@ -306,12 +313,19 @@ hr {
 }
 
 @keyframes scroll-arrow-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-arrow { animation: none; }
+  .scroll-arrow {
+    animation: none;
+  }
 }
 
 .hero-link {
@@ -336,7 +350,7 @@ hr {
   width: max-content;
   animation: hero-strip-marquee 6s linear infinite alternate;
   will-change: transform;
-  margin:auto;
+  margin: auto;
 }
 
 .hero-strip img {
@@ -383,25 +397,84 @@ hr {
 /* 跟随系统主题。表格、引用、代码块等沿用 Heti 的深色规则。 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #000000;
-    --nav-link-color: #98c5ff;
-    --nav-link-hover-bg: rgb(130 180 255 / 12%);
-    --nav-shadow: 0 1px 0 #3b424d, 0 3px 10px rgb(0 0 0 / 30%);
-    background: var(--background);
+    background: #000000;
     color: #e2e6ed;
   }
 
-  .heti a { color: var(--nav-link-color); }
-  .heti a:visited { color: #ceafff; }
-  .heti a:hover, .heti a:focus-visible,
-  .hero-nav a:hover, .hero-nav a:focus-visible,
-  nav a:hover, nav a:focus-visible { color: #d5e9ff; }
+  header,
+  nav {
+    background: #000000;
+  }
 
-  .highlighter { background-color: #44381f; }
-  .hero-nav li+li::before, .heti figcaption { color: #abb6c7; }
-  header hr { border: 0; border-top: 1px solid #48515f; }
-  .txtimg.txtimg li { border-color: #48515f; }
-  section+section::before { color: #596372; }
-  section img { border-color: #535e70; }
-  .txtimg img { box-shadow: 3px 3px 6px rgb(0 0 0 / 50%); }
+  nav {
+    box-shadow: 0 1px 0 #3b424d, 0 3px 10px rgb(0 0 0 / 30%);
+  }
+
+  nav a {
+    color: #98c5ff;
+  }
+
+  nav a:hover,
+  nav a:focus-visible {
+    background-color: rgb(130 180 255 / 12%);
+  }
+
+  .hero-nav li a {
+    color: #98c5ff;
+  }
+
+  .fadeout {
+    background-image: linear-gradient(
+      to bottom,
+      #000000,
+      rgba(0, 0, 0, 0)
+    );
+  }
+
+  .heti a {
+    color: #98c5ff;
+  }
+
+  .heti a:visited {
+    color: #ceafff;
+  }
+
+  .heti a:hover,
+  .heti a:focus-visible,
+  .hero-nav a:hover,
+  .hero-nav a:focus-visible,
+  nav a:hover,
+  nav a:focus-visible {
+    color: #d5e9ff;
+  }
+
+  .highlighter {
+    background-color: #44381f;
+  }
+
+  .hero-nav li + li::before,
+  .heti figcaption {
+    color: #abb6c7;
+  }
+
+  header hr {
+    border: 0;
+    border-top: 1px solid #48515f;
+  }
+
+  .txtimg.txtimg li {
+    border-color: #48515f;
+  }
+
+  section + section::before {
+    color: #596372;
+  }
+
+  section img {
+    border-color: #535e70;
+  }
+
+  .txtimg img {
+    box-shadow: 3px 3px 6px rgb(0 0 0 / 50%);
+  }
 }

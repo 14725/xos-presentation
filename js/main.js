@@ -10,7 +10,8 @@ const io = new IntersectionObserver(([entry]) => {
   } else {
     document.documentElement.classList.remove('no-snap');
   }
-}, { threshold: [0, 0.1, 1] });
+  console.log(entry)
+}, { threshold: [0, 0.099,0.101, 1] });
 
 io.observe(hero);
 
@@ -140,7 +141,7 @@ io.observe(hero);
       timer_id = requestAnimationFrame(doWinScroll);
     }
   }
-  if(!(window.matchMedia && ()window.matchMedia('(prefers-reduced-motion: reduce)').matches))
+  if(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches))
   document.body.addEventListener("click", clickScroll)
   function onScroll() {
     if (!ticking) {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh" class="no-snap">
 
 <head>
   <meta charset="UTF-8" />
@@ -35,11 +35,11 @@
       <a class="hero-link" href="#config">
         <div class="hero-strip">
           <div class="hero-strip-track">
-            <img src="images/fileman.png" alt="文件管理器 " />
-            <img src="images/v_text.png" alt="文本查看器 " />
-            <img src="images/resource.png" alt="系统资源 " />
-            <img src="images/procman.png" alt="任务管理 " />
-            <img src="images/page_list.png" alt="页面切换 " />
+            <img src="images/fileman.png" alt="（文件管理器）" />
+            <img src="images/v_text.png" alt="（文本查看器）" />
+            <img src="images/resource.png" alt="（系统资源）" />
+            <img src="images/procman.png" alt="（任务管理）" />
+            <img src="images/page_list.png" alt="（页面切换）" />
           </div>
         </div>
       </a>
@@ -232,6 +232,7 @@
       <img width="320" height="240" src="images/force_close.png" alt="XOS 强制结束对话框。&#10“强制结束程序？点击消息部分继续，点击其他部分取消。”"/>
       <figcaption>强制结束对话框</figcaption>
       </figure>
+      <p>此外，目前的 XOS 构建还包括一个运行在 USART1 的命令行接口。该接口主要用于系统调试，然而有一些命令对于使用者来说可能会有兴趣。</p>
       <details>
         <summary>串口终端说明。</summary>
         <p>串口终端用于内核调试，但本身是一个用户进程。它不用于启动存储中的 ELF 程序。</p>
@@ -240,7 +241,7 @@
           <li><code>COMMAND</code> 为内部命令。终端输入 <kbd>Tab</kbd> 可以补全命令。</li>
           <li><code>[数字参数]</code>可选。</li>
           <li><code>&</code>如果出现，程序运行在后台（与其他 GUI 程序平级）；如果不使用这个符号，程序运行在前台，最高优先级（运行时 GUI 停止反应）。</li>
-          <li><code>&</code>如果出现，程序具有特权。</li>
+          <li><code>$</code>如果出现，程序具有特权。</li>
         </ul>
         <p>并非所有命令值得介绍。不需要配合内核代码解释的命令如下。</p>
         <ul>
