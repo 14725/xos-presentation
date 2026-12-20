@@ -134,7 +134,9 @@ io.observe(hero);
     if (!ele) return;
     event.preventDefault();
     target_ele = ele;
-    target_ele.focus()
+    target_ele.focus({
+      preventScroll: true
+    });
     if (timer_id === null) {
       last_speed = 0;
       last_time = 0;
