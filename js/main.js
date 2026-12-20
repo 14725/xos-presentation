@@ -113,7 +113,7 @@ io.observe(hero);
       document.documentElement.scrollTop = last_scrollTop
       last_time = cur_time
       last_speed = speed
-      if ((document.documentElement.scrollTop != 0) && (Math.abs(resu) > 2 || Math.abs(speed) > 5)) {
+      if ((document.documentElement.scrollTop != 0 || target_ele.id != "hero") && (Math.abs(resu) > 2 || Math.abs(speed) > 5)) {
         timer_id = requestAnimationFrame(doWinScroll);
       } else { timer_id = null }
 
