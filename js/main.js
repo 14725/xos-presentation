@@ -17,7 +17,7 @@ io.observe(hero);
 
 // ---- 高亮条：同时覆盖多个可见 section 的对应链接，并自动滚动 nav ----
 (function () {
-  const nav = document.querySelector('nav');
+  const nav = document.querySelector('body>nav');
   const track = nav.querySelector('.track');
   const highlighter = track.querySelector('.highlighter');
   const sections = Array.from(document.querySelectorAll('.content section'));
