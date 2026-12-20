@@ -474,3 +474,8 @@ nav a {
     box-shadow: 3px 3px 6px rgb(0 0 0 / 50%);
   }
 }
+
+.scroll-tip {
+  pointer-events: none;
+  text-align:center;position:absolute;left:0;right:0;bottom:-2em;
+}
