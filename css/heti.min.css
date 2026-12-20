@@ -219,30 +219,30 @@
 .heti>*:first-child,
 .heti section>*:first-child,
 .heti td>*:first-child {
-    margin-block-start: 0 !important
+    margin-top: 0 !important
 }
 
 .heti>*:last-child,
 .heti section>*:last-child,
 .heti td>*:last-child {
-    margin-block-end: 0 !important
+    margin-bottom: 0 !important
 }
 
 .heti blockquote {
-    margin-block-start: 12px;
-    margin-block-end: 24px;
-    margin-inline-start: 32px;
-    margin-inline-end: 32px;
+    margin-top: 12px;
+    margin-bottom: 24px;
+    margin-left: 32px;
+    margin-right: 32px;
     padding-block-start: 12px;
     padding-block-end: 12px;
     padding-inline-start: 16px;
     padding-inline-end: 16px;
-    background-color: rgba(0, 0, 0, .054)
+    background-color: rgb(242,242,242)
 }
 
 @media(prefers-color-scheme: dark) {
     .heti blockquote {
-        background-color: rgba(255, 255, 255, .054)
+        background-color: rgba(13, 13, 13)
     }
 }
 
@@ -253,17 +253,17 @@
 
 .heti figure>img {
     display: block;
-    margin-inline-start: auto;
-    margin-inline-end: auto
+    margin-left: auto;
+    margin-right: auto
 }
 
 .heti hr {
     inline-size: 30%;
     block-size: 1px;
-    margin-block-start: 48px;
-    margin-block-end: 47px;
-    margin-inline-start: auto;
-    margin-inline-end: auto;
+    margin-top: 48px;
+    margin-bottom: 47px;
+    margin-left: auto;
+    margin-right: auto;
     border: 0;
     background-color: #ccc
 }
@@ -275,8 +275,8 @@
 }
 
 .heti p {
-    margin-block-start: 12px;
-    margin-block-end: 24px;
+    margin-top: 12px;
+    margin-bottom: 24px;
     text-align: justify
 }
 
@@ -286,10 +286,10 @@
 }
 
 .heti pre {
-    margin-block-start: 12px;
-    margin-block-end: 12px;
-    margin-inline-start: 0;
-    margin-inline-end: 0;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    margin-left: 0;
+    margin-right: 0;
     padding-block-start: 12px;
     padding-block-end: 12px;
     padding-inline-start: 16px;
@@ -299,12 +299,12 @@
     white-space: pre;
     word-wrap: normal;
     border-radius: 4px;
-    background-color: rgba(0, 0, 0, .054)
+    background-color: rgb(242, 242, 242)
 }
 
 @media(prefers-color-scheme: dark) {
     .heti pre {
-        background-color: rgba(255, 255, 255, .054)
+        background-color: rgba(13, 13, 13)
     }
 }
 
@@ -313,7 +313,7 @@
     padding: 0;
     border: 0;
     border-radius: 0;
-    background-color: rgba(0, 0, 0, 0);
+    background-color: transparent;
     color: inherit
 }
 
@@ -338,13 +338,13 @@
 .heti h6 {
     position: relative;
     margin: 0;
-    margin-block-start: 1.5rem;
-    margin-block-end: .75rem;
+    margin-top: 1.5rem;
+    margin-bottom: .75rem;
     font-weight: 600
 }
 
 .heti h1 {
-    margin-block-end: 1.5rem;
+    margin-bottom: 1.5rem;
     font-size: 2rem;
     line-height: 3rem
 }
@@ -394,14 +394,14 @@
 .heti h3+h4,
 .heti h4+h5,
 .heti h5+h6 {
-    margin-block-start: .75rem
+    margin-top: .75rem
 }
 
 .heti ul,
 .heti ol,
 .heti dl {
-    margin-block-start: 12px;
-    margin-block-end: 24px
+    margin-top: 12px;
+    margin-bottom: 24px
 }
 
 .heti ul,
@@ -413,8 +413,8 @@
 .heti ul ol,
 .heti ol ul,
 .heti ol ol {
-    margin-block-start: 0;
-    margin-block-end: 0
+    margin-top: 0;
+    margin-bottom: 0
 }
 
 .heti ul {
@@ -444,10 +444,10 @@
 .heti table {
     box-sizing: border-box;
     table-layout: fixed;
-    margin-block-start: 12px;
-    margin-block-end: 24px;
-    margin-inline-start: auto;
-    margin-inline-end: auto;
+    margin-top: 12px;
+    margin-bottom: 24px;
+    margin-left: auto;
+    margin-right: auto;
     border-collapse: collapse;
     border-width: 1px;
     border-style: solid;
@@ -482,8 +482,8 @@
 
 .heti caption {
     caption-side: bottom;
-    margin-block-start: 2px;
-    margin-block-end: -4px;
+    margin-top: 2px;
+    margin-bottom: -4px;
     font-size: .875rem;
     line-height: 1.5rem
 }
@@ -511,8 +511,8 @@
 }
 
 .heti code {
-    margin-inline-start: .25em;
-    margin-inline-end: .25em;
+    margin-left: .25em;
+    margin-right: .25em;
     font-family: "SFMono-Regular", consolas, "Liberation Mono", menlo, courier, monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     font-size: .875em
 }
@@ -553,8 +553,8 @@
     padding-block-end: 2px;
     padding-inline-start: 1px;
     padding-inline-end: 1px;
-    margin-inline-start: 1px;
-    margin-inline-end: 1px;
+    margin-left: 1px;
+    margin-right: 1px;
     background-color: rgba(255, 247, 0, .88);
     color: inherit
 }
@@ -591,8 +591,8 @@
 .heti sub,
 .heti sup {
     position: relative;
-    margin-inline-start: .25em;
-    margin-inline-end: .25em;
+    margin-left: .25em;
+    margin-right: .25em;
     font-size: .75em;
     font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     font-style: normal;
@@ -629,7 +629,7 @@
 
 .heti summary::-webkit-details-marker {
     width: .6em;
-    margin-inline-end: .4em
+    margin-right: .4em
 }
 
 .heti u[title] {
@@ -671,8 +671,8 @@
 .heti ins,
 .heti s,
 .heti u {
-    margin-inline-start: 1px;
-    margin-inline-end: 1px
+    margin-left: 1px;
+    margin-right: 1px
 }
 
 .heti,
@@ -754,8 +754,8 @@
 .heti--columns-44em p,
 .heti--columns-48em p,
 .heti comma p {
-    margin-block-start: 6px;
-    margin-block-end: 12px;
+    margin-top: 6px;
+    margin-bottom: 12px;
     text-indent: 2em
 }
 
@@ -886,8 +886,8 @@
         line-height: inherit;
         text-indent: 0;
         display: inline;
-        margin-block-start: 4px;
-        margin-inline-start: 8px
+        margin-top: 4px;
+        margin-left: 8px
     }
 }
 
@@ -908,8 +908,8 @@
 }
 
 .heti--annotation p {
-    margin-block-start: 0;
-    margin-block-end: 0;
+    margin-top: 0;
+    margin-bottom: 0;
     line-height: 2.25;
     text-indent: 2em
 }
@@ -929,8 +929,8 @@
 }
 
 .heti--annotation .heti-meta {
-    margin-block-start: 12px;
-    margin-block-end: 24px
+    margin-top: 12px;
+    margin-bottom: 24px
 }
 
 .heti .heti-meta {
@@ -989,7 +989,7 @@
 }
 
 .heti .heti-fn {
-    margin-block-start: 59px;
+    margin-top: 59px;
     border-block-start: 1px solid;
     border-block-start-color: #ccc;
     font-size: .875rem;
@@ -1004,8 +1004,8 @@
 }
 
 .heti .heti-fn ol {
-    margin-block-start: 12px;
-    margin-block-end: 0
+    margin-top: 12px;
+    margin-bottom: 0
 }
 
 .heti .heti-fn li:target {
@@ -1057,15 +1057,15 @@
 
 .heti heti-spacing+sup,
 .heti heti-spacing+sub {
-    margin-inline-start: 0
+    margin-left: 0
 }
 
 .heti .heti-spacing-start {
-    margin-inline-end: .25em
+    margin-right: .25em
 }
 
 .heti .heti-spacing-end {
-    margin-inline-start: .25em
+    margin-left: .25em
 }
 
 .heti heti-adjacent {
@@ -1075,9 +1075,9 @@
 }
 
 .heti .heti-adjacent-half {
-    margin-inline-end: -0.5em
+    margin-right: -0.5em
 }
 
 .heti .heti-adjacent-quarter {
-    margin-inline-end: -0.25em
+    margin-right: -0.25em
 }

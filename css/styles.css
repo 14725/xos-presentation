@@ -245,6 +245,7 @@ hr {
 
 .hero-nav li {
   display: inline-block;
+  margin: 0 .25em;
 }
 
 .hero-nav li a {
@@ -265,18 +266,13 @@ nav a {
 }
 
 .hero-nav li + li::before {
-  content: "· ";
-  margin-inline: .25em;
+  content: "·";
+  display: inline-block;
   color: #596679;
+  margin-right: .5em;
 }
 
 @media screen and (max-width: 639px) {
-  .hero-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .25em .5em;
-    padding-inline: .75em;
-  }
 
   .hero-nav li + li::before {
     content: none;
