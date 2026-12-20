@@ -59,7 +59,7 @@ header > div {
   vertical-align: middle;
 }
 
-nav {
+body>nav {
   position: fixed;
   top: 0;
   right: 0;
@@ -73,8 +73,8 @@ nav {
   scrollbar-width: none;
 }
 
-nav:hover,
-nav:focus-within {
+body>nav:hover,
+body>nav:focus-within {
   scrollbar-width: thin;
 }
 
@@ -82,7 +82,7 @@ h2 {
   text-align: center;
 }
 
-nav a {
+body>nav a {
   flex: 0 0 max-content;
   padding: 0.5em;
   color: #154ea2;
@@ -92,8 +92,8 @@ nav a {
   z-index: 1;
 }
 
-nav a:hover,
-nav a:focus-visible {
+body>nav a:hover,
+body>nav a:focus-visible {
   background-color: rgba(120, 180, 255, 0.3);
 }
 
@@ -402,20 +402,20 @@ nav a {
   }
 
   header,
-  nav {
+  body>nav {
     background: #000000;
   }
 
-  nav {
+  body>nav {
     box-shadow: 0 1px 0 #3b424d, 0 3px 10px rgb(0 0 0 / 30%);
   }
 
-  nav a {
+  body>nav a {
     color: #98c5ff;
   }
 
-  nav a:hover,
-  nav a:focus-visible {
+  body>nav a:hover,
+  body>nav a:focus-visible {
     background-color: rgb(130 180 255 / 12%);
   }
 
@@ -443,8 +443,8 @@ nav a {
   .heti a:focus-visible,
   .hero-nav a:hover,
   .hero-nav a:focus-visible,
-  nav a:hover,
-  nav a:focus-visible {
+  body>nav a:hover,
+  body>nav a:focus-visible {
     color: #d5e9ff;
   }
 
@@ -477,4 +477,8 @@ nav a {
   .txtimg img {
     box-shadow: 3px 3px 6px rgb(0 0 0 / 50%);
   }
+}
+.heti summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }

@@ -25,7 +25,7 @@
 <body>
   
   
-  <header class="snap-point">
+  <header class="snap-point" id="hero">
     <div>
       <div class="title-block">
         <h1>XOS</h1>
@@ -44,25 +44,29 @@
         </div>
       </a>
       <hr>
-      <ul class="hero-nav" aria-label="章节导航">
-        <li><a href="#config">运行所需配置</a></li>
-        <li><a href="#user">从使用者看来</a></li>
-        <li><a href="#app">从应用程序看来</a></li>
-        <li><a href="#priv">从特权程序看来</a></li>
-        <li><a href="#kernel">从内核机制看来</a></li>
-        <li><a href="#author">从作者看来</a></li>
-      </ul>
+      <nav aria-label="章节导航" role="navigation" >
+        <ul class="hero-nav">
+          <li><a href="#config">运行所需配置</a></li>
+          <li><a href="#user">从使用者看来</a></li>
+          <li><a href="#app">从应用程序看来</a></li>
+          <li><a href="#priv">从特权程序看来</a></li>
+          <li><a href="#kernel">从内核机制看来</a></li>
+          <li><a href="#author">从作者看来</a></li>
+        </ul>
+      </nav>
+      
+      
       
     </div>
     <div style="text-align:center;position:absolute;left:0;right:0;bottom:-2em;">
-        <svg class="scroll-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width:1em;">
-    <path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z" style="fill:currentColor"”></path>
+        <svg aria-hidden="true" focusable="false" class="scroll-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width:1em;">
+    <path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z" style="fill:currentColor"></path>
   </svg><br>
         点击上方链接，或者向下滚动。</div>
 
   </header>
   <div class="fadeout"></div>
-  <div class="content">
+  <main class="content" role="main">
     <section class="heti" id="config">
       <h2>运行所需配置</h2>
       <p>目前，XOS 为特定的系统构建。目前的硬件平台如下：</p>
@@ -152,7 +156,7 @@
         <li><a href="./qemu/linux.html">GNU/Linux x86-64 仿真体验包</a></li>
         <li><a href="./qemu/emu_warning.html">在线仿真<strong>（非常慢！）</strong></a></li>
       </ul>
-      
+      <div style="text-align: right;"><a href="#hero" >回到最顶上</a></div>
     </section>
 
     <section class="heti" id="user">
@@ -160,66 +164,72 @@
       <p>XOS 目前为用户提供以下用户程序：</p>
       <ul class="txtimg">
         <li>
+          <figure class="right">
+            <img width="320" height="240" src="images/fileman.png" alt="XOS 中的文件管理器。&#10显示若干文件，具有删除按钮。"/>
+          </figure>
           <div class="left">
             <strong>文件管理器</strong>。<br>
             用户可以访问设备存储（SPI NOR Flash）的文件，并且访问文件系统内存储的所有应用程序。这些程序会在执行时加载到内存中，因此，XOS 更像一个桌面系统 ——
             你不需要为了新的功能而重新链接固件。
           </div>
-          <figure class="right">
-            <img width="320" height="240" src="images/fileman.png" alt="XOS 中的文件管理器。&#10显示若干文件，具有删除按钮。"/>
-          </figure>
+          
           
         </li>
         <li>
+          <figure class="right">
+            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本查看器。&#10显示《流浪地球》的刹车时代片段，大约13行内容。"/>
+          </figure>
           <div class="left">
             <strong>文本查看器</strong>。<br>
             简易的文本查看器，可以看非常长的文章。触摸屏幕可以滚动，是闲暇时候看小说的绝佳选择。
             不过嘛……频繁滑动屏幕有损屏幕外观。
             你放心，XOS 使用 UTF-8 编码。
           </div>
-          <figure class="right">
-            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本查看器。&#10显示《流浪地球》的刹车时代片段，大约13行内容。"/>
-          </figure>
+          
         </li>
         <li>
+          <figure class="right">
+            <img width="320" height="240"  src="images/v_image.png" alt="XOS 中的图片查看器。&#10显示一张冬日雪景照片，100%缩放。"/>
+          </figure>
           <div class="left">
             <strong>图片查看器</strong>。<br>
             基于 <a href="https://github.com/nothings/stb/blob/master/stb_image.h">stb_image 图片读取库</a> 的简易的图片查看器，支持缩放。这个查看器会把图片内容保留下来，因此比较耗费内存。32 MB 内存大约可以运行这个程序的 2 ~ 4 个实例。
           </div>
-          <figure class="right">
-            <img width="320" height="240"  src="images/v_image.png" alt="XOS 中的图片查看器。&#10显示一张冬日雪景照片，100%缩放。"/>
-          </figure>
+          
         </li>
         <li>
-          <div class="left">
-            <strong>系统资源</strong>。<br>了解你的设备还剩多少资源可供使用。展示系统内部资源消耗和系统内存消耗，以及当前运行的进程数量。不过，作为和其他应用程序没有太大差别的普通应用程序，它本身需要大约 256 KB 内存来运行。
-          </div>
           <figure class="right">
             <img width="320" height="240" src="images/resource.png" alt="XOS 系统资源监控界面。&#10显示内存使用情况。&#10内部内存 5KiB / 31KiB&#10用户内存 19M / 32M"/>
           </figure>
+          <div class="left">
+            <strong>系统资源</strong>。<br>了解你的设备还剩多少资源可供使用。展示系统内部资源消耗和系统内存消耗，以及当前运行的进程数量。不过，作为和其他应用程序没有太大差别的普通应用程序，它本身需要大约 256 KB 内存来运行。
+          </div>
+          
         </li>
         <li>
+          <figure class="right">
+            <img width="320" height="240" src="images/procman.png" alt="XOS 任务管理界面。&#10显示正在运行的程序列表，可以结束进程。&#10共显示9个进程。"/>
+          </figure>
           <div class="left">
             <strong>任务管理</strong>。<br>
             了解您的设备正在运行什么程序，可以把后台进程结束掉，防止它们继续占用资源。
             作为一个普通的程序，任务管理器自己会被显示在里面，但任务管理器没有勇气结束自己的生命。
           </div>
-          <figure class="right">
-            <img width="320" height="240" src="images/procman.png" alt="XOS 任务管理界面。&#10显示正在运行的程序列表，可以结束进程。&#10共显示9个进程。"/>
-          </figure>
+          
         </li>
       </ul>
       <p>还有示例程序。</p>
       <ul class="txtimg">
         <li>
+          <figure class="right">
+            <img width="320" height="240" src="images/cube.png" alt="XOS 三维方块演示。&#10展示计算机图形学渲染效果。"/>
+          </figure>
           <div class="left">
             <strong>三维方块</strong>。<br>
             由 AI 制造的计算机图形学玩具，展示现代单片机被人低估的强大算力。在全速运转的 STM32F429IGT6 上且运行于 SRAM 时，这个示例渲染一帧最快大概需要 26 ms。
             别忘了<a href="https://doom.fandom.com/wiki/Doom"><abbr title="1988 年的上古处理器，在 16MHz 下大约有 3 MIPS，是 STM32F429 的几十分之一。">Intel 80386SX</abbr>足以支持一整个 3D 游戏</a>！
           </div>
-          <figure class="right">
-            <img width="320" height="240" src="images/cube.png" alt="XOS 三维方块演示。&#10展示计算机图形学渲染效果。"/>
-          </figure>
+          
         </li>
       </ul>
       <p>运行程序时，屏幕显示标题栏。点击左上角的按钮可以调出页面切换列表；点击右上角的按钮可以关闭这个程序。</p>
@@ -273,6 +283,7 @@
           是简单易用的。</li>
         <li>窗口管理器目前只支持页面式管理。</li>
       </ul>
+      <div style="text-align: right;"><a href="#hero" >回到最顶上</a></div>
     </section>
 
     <section class="heti" id="app">
@@ -310,6 +321,7 @@
         <li>一些系统功能具有设计问题。消息队列的配置可以细化，从而减少配置不当导致的内存泄漏与死锁问题。</li>
         <li>一些功能实现存在故障，不规范的使用可能导致严重的未定义行为。</li>
       </ul>
+      <div style="text-align: right;"><a href="#hero" >回到最顶上</a></div>
     </section>
 
     <section class="heti" id="priv">
@@ -335,6 +347,7 @@
       <p>当然，特权程序具有巨大的权限，不应被扩散滥用，因此不能通过一般途径启动。只有特权程序才能够启动特权程序，一旦被剥夺权限，就再无恢复资格的途径。</p>
       <h3>TODO</h3>
       <p>完善接口。目前还需要一个接口，让特权程序结束的时候可以安全恢复硬件。XOS 的内核本身对硬件几乎一无所知。</p>
+      <div style="text-align: right;"><a href="#hero" >回到最顶上</a></div>
     </section>
 
     <section class="heti" id="kernel">
@@ -352,6 +365,7 @@
       <h3>TODO</h3>
       <p>目前消息队列的模型过于粗放，导致一些不必要的资源泄露和进程死锁情况的发生。新的消息队列机制将细化队列角色，能大幅减少死锁情况的发生。</p>
       <p>目前需要扩充超时机制。</p>
+      <div style="text-align: right;"><a href="#hero" >回到最顶上</a></div>
     </section>
 
     <section class="heti" id="author">
@@ -392,8 +406,11 @@ Killing current task (8).
       <h3>TODO</h3>
       <p>完成研究和学业。</p>
       <p>求孙悟空和玛利亚保佑我的矩阵论和最优化论过了吧。</p>
+      <div style="text-align: right;"><a href="#hero" >回到最顶上</a></div>
     </section>
-  </div>
+  </main>
+  <!-- 吸顶条是故意放在页面最后的，这样无 CSS 浏览器的页面就不会出现莫名的重复列表。 -->
+  <!-- 这个条本就不应该出现在键盘焦点和读屏器中：开头有一个了。 -->
   <nav tabindex="-1" aria-hidden="true">
     <div class="track">
       <a tabindex="-1" href="#config">运行所需配置</a>

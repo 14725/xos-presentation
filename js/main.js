@@ -121,6 +121,7 @@ io.observe(hero);
   }
 
   function clickScroll(event) {
+    if(event.detail === 0) return;
     let anchor = event.target.closest("a");
     if(!anchor) return;
     let target_id = anchor.hash;
@@ -133,8 +134,8 @@ io.observe(hero);
     if (!ele) return;
     event.preventDefault();
     target_ele = ele;
-
-    if (timer_id === null) {;
+    target_ele.focus()
+    if (timer_id === null) {
       last_speed = 0;
       last_time = 0;
       last_scrollTop = document.documentElement.scrollTop;
