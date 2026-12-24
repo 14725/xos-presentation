@@ -80,6 +80,7 @@
       </ul>
       <details>
         <summary>连接表</summary>
+        <p>下面的表格是作者开发 XOS 时使用的开发版的引脚分配表格。因为 FMC 引脚众多，这个表格很长。</p>
         <div class="table-wrap" role="region" aria-label="引脚连接表" tabindex="0" >
           <table class="peri">
             <thead>
@@ -165,7 +166,7 @@
       <ul class="txtimg">
         <li>
           <figure class="right">
-            <img width="320" height="240" src="images/fileman.png" alt="XOS 中的文件管理器。&#10显示若干文件，具有删除按钮。"/>
+            <img width="320" height="240" src="images/fileman.png" alt="XOS 中的文件管理器。&#10窗口标题为“文件：/”&#10具有标题栏。标题栏显示路径，上一页，删除，刷新。列表显示 “doc”，“exe” 两个目录，“冬日山水.jpg”(516Kib)“流浪地球.txt”(67KiB) 四个文件。"/>
           </figure>
           <div class="left">
             <strong>文件管理器</strong>。<br>
@@ -177,7 +178,7 @@
         </li>
         <li>
           <figure class="right">
-            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本查看器。&#10显示《流浪地球》的刹车时代片段，大约13行内容。"/>
+            <img width="320" height="240"  src="images/v_text.png" alt="XOS 中的文本查看器。&#10窗口标题为“/流浪地球.txt”&#10显示《流浪地球》的刹车时代片段，大约13行内容。“我没见过黑夜，我没见过星星，我没见过春天、秋天和冬天：我出生在刹车时代结束的时候，那时地球刚刚停止转动。地球自转刹车用了四十二年，比联合政府的计划长了三年。”窗口如是说。文件尺寸为 68415 字节。"/>
           </figure>
           <div class="left">
             <strong>文本查看器</strong>。<br>
@@ -189,7 +190,7 @@
         </li>
         <li>
           <figure class="right">
-            <img width="320" height="240"  src="images/v_image.png" alt="XOS 中的图片查看器。&#10显示一张冬日雪景照片，100%缩放。"/>
+            <img width="320" height="240"  src="images/v_image.png" alt="XOS 中的图片查看器。&#10窗口标题为“冬日山水.jpg”&#10显示一张冬日雪景照片，湛蓝的天空点着似雪似雾的云，远看去有层层叠叠的松树，落满了雪，因此松针都是白的。远处一座房子，也是白的。我们身处丘陵，地面缓缓起伏。眼前有一条小溪，水流清澈，似乎已经冻住。位图为1365像素宽，768像素高，目前100%缩放，窗口只显示了雪景的很少一部分。"/>
           </figure>
           <div class="left">
             <strong>图片查看器</strong>。<br>
@@ -199,7 +200,7 @@
         </li>
         <li>
           <figure class="right">
-            <img width="320" height="240" src="images/resource.png" alt="XOS 系统资源监控界面。&#10显示内存使用情况。&#10内部内存 5KiB / 31KiB&#10用户内存 19M / 32M"/>
+            <img width="320" height="240" src="images/resource.png" alt="XOS 系统资源监控界面。&#10窗口标题为“系统资源概览”&#10显示内存使用情况。&#10内部内存 5KiB / 31KiB，空闲 26KiB，可分配最大块 25 KiB &#10用户内存 19M / 32M，空闲 13 MiB ，可分配最大块 8 MiB "/>
           </figure>
           <div class="left">
             <strong>系统资源</strong>。<br>了解你的设备还剩多少资源可供使用。展示系统内部资源消耗和系统内存消耗，以及当前运行的进程数量。不过，作为和其他应用程序没有太大差别的普通应用程序，它本身需要大约 256 KB 内存来运行。
@@ -208,7 +209,7 @@
         </li>
         <li>
           <figure class="right">
-            <img width="320" height="240" src="images/procman.png" alt="XOS 任务管理界面。&#10显示正在运行的程序列表，可以结束进程。&#10共显示9个进程。"/>
+            <img width="320" height="240" src="images/procman.png" alt="XOS 任务管理界面。&#10窗口标题为“进程管理”&#10显示正在运行的程序列表，可以结束进程。&#10共显示9个进程，分别为“内核空闲任务”，“boot: screen”，“boot: spi_fs”，“boot: elf_server”，“boot: uart_shell”，“/exe/v_text.elf”，“/exe/v_image.elf”，“/exe/procman.elf”"/>
           </figure>
           <div class="left">
             <strong>任务管理</strong>。<br>
@@ -222,7 +223,7 @@
       <ul class="txtimg">
         <li>
           <figure class="right">
-            <img width="320" height="240" src="images/cube.png" alt="XOS 三维方块演示。&#10展示计算机图形学渲染效果。"/>
+            <img width="320" height="240" src="images/cube.png" alt="XOS 三维方块演示。&#10屏幕中心有一个正在旋转的立方体，占据屏幕大约四分之一的面积。立方体朝前的面为暗蓝色，朝上的面为青色，朝右的面为红色。"/>
           </figure>
           <div class="left">
             <strong>三维方块</strong>。<br>
@@ -234,12 +235,12 @@
       </ul>
       <p>运行程序时，屏幕显示标题栏。点击左上角的按钮可以调出页面切换列表；点击右上角的按钮可以关闭这个程序。</p>
       <figure>
-      <img width="320" height="240" src="images/page_list.png" alt="XOS 页面切换列表。&#10点击左上角按钮显示当前运行的程序列表。"/>
+      <img width="320" height="240" src="images/page_list.png" alt="XOS 页面切换列表。&#10背景模糊。图中的列表有“Test Window 6”“文件: /exe”“冬日山水.jpg”“系统资源概览”“进程管理”“/流浪地球.txt”六项。"/>
       <figcaption>页面切换列表</figcaption>
       </figure>
       <p>关闭按钮向程序发出关闭请求，但如果一个窗口程序卡死，按住关闭按钮 6 秒后再松开，会弹出强制结束确认框，确认后结束程序。</p>
       <figure>
-      <img width="320" height="240" src="images/force_close.png" alt="XOS 强制结束对话框。&#10“强制结束程序？点击消息部分继续，点击其他部分取消。”"/>
+      <img width="320" height="240" src="images/force_close.png" alt="XOS 强制结束对话框。&#10背景模糊。&#10“强制结束程序？点击消息部分继续，点击其他部分取消。”"/>
       <figcaption>强制结束对话框</figcaption>
       </figure>
       <p>此外，目前的 XOS 构建还包括一个运行在 USART1 的命令行接口。该接口主要用于系统调试，然而有一些命令对于使用者来说可能会有兴趣。</p>
@@ -374,7 +375,7 @@
           <img width="489" height="611" title="文章内容稿&#10使用 https://matrix.tencent.com/ai-detect/ &#10于2026年12月17日检测无疑似 AI 生成内容。" alt="文章内容稿&#10使用 https://matrix.tencent.com/ai-detect/ &#10于2026年12月17日检测&#10无疑似 AI 生成内容。" src="images/no_ai.png" />
           <figcaption>文章纯人类撰写，但代码和插图不是</figcaption>
         </figure>
-            <p>玩具的钻木取火项目，无商业应用价值。</p>
+            <p>玩具的<a href="https://www.bilibili.com/video/BV1ZTCszdEnm" title="“钻木取火”是对大学课程落后的调侃，因为职场上人们早用上了打火机。&#10（暗指 AI 对市场的影响。人工智能公司的演示中，大型多模态语言模型及其系统可以解决几乎一切类型的问题，这让近年来逐渐趋向于规训与考核的大学变得更加无用。）。"><abbr>钻木取火</abbr></a>项目，无商业应用价值。</p>
           <p>这种东西可以给同学说，“哇，这是一个操作系统！”但在单片机上，自己造轮子是没有意义的。</p>
           
         
@@ -409,8 +410,8 @@ Killing current task (8).
       <div style="text-align: right;"><a href="#hero" >回到最顶上</a></div>
     </section>
     <section class="heti" id="any-browser">
-    <h3>本网页可以用你喜欢的浏览器查看，对吧？</h3>
-      <p>在线模拟器部分需要相当新的浏览器才能查看，需要 SharedArrayBuffer，WASM64,…… 一般手机和其他App（例如微信）等自带的浏览器是无法访问的。 不过用新浏览器不如下载离线体验包。我保证我自己没往里面塞病毒。</p>
+    <h3>本网页可以<a href="https://anybrowser.org/campaign/">用你喜欢的浏览器查看</a>，对吧？</h3>
+      <p>在线模拟器部分需要相当新的浏览器才能查看。从技术上说，需要 SharedArrayBuffer，WASM64,…… 一般手机和其他App（例如微信）等自带的浏览器是无法访问的。 不过用新浏览器不如下载离线体验包。我保证我自己没往里面塞病毒。</p>
       <p>除了 Chromium 和 Firefox 外，我还测试过许多神秘的浏览器，包括 <a href="http://www.palemoon.org">Palemoon</a>、<a href="http://www.elinks.or.cz">elinks</a>、<a href="https://surf.suckless.org/">surf</a>（因此苹果设备问题大概不大）的最新版。它们应该能浏览这个网页。</p>
       <p>Internet Explorer 5、6、8、11 还没有试，但它们可能先死在新的 HTTPS 协议上。</p>
       <p>键盘，读屏器（没试），LLM 应该不会有大问题，但色盲、色弱、晕动症，这些我，管不动了（累）。</p>
