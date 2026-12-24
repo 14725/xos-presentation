@@ -1,0 +1,15 @@
+{
+  "name": "xos-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "XOS 宣传页的静态站点构建脚本",
+  "scripts": {
+    "build": "node .github/scripts/minify-site.mjs",
+    "optimize:images": "oxipng --recursive --opt max --strip all --zopfli images"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "html-minifier-terser": "7.2.0"
+  }
+}
