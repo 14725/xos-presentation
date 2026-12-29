@@ -338,17 +338,13 @@ nav a {
    只有溢出时才往返移动，且恰好移动到露出最后一张图的位置。 */
 .hero-strip {
   width: 100%;
-  overflow: hidden;
+  max-width: 100vw;
+  overflow-y: hidden;
+  overflow-x: auto;
   container-type: inline-size;
 }
 
-.hero-strip-track {
-  display: flex;
-  width: max-content;
-  animation: hero-strip-marquee 6s linear infinite alternate;
-  will-change: transform;
-  margin: auto;
-}
+
 
 .hero-strip img {
   flex: none;
@@ -367,6 +363,19 @@ nav a {
   }
 }
 
+
+@supports (width: 100cqw) {
+.hero-strip-track {
+  display: flex;
+  width: max-content;
+  animation: hero-strip-marquee 6s linear infinite alternate;
+  will-change: transform;
+  margin: auto;
+}
+  .hero-strip {
+    overflow-x: hidden;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-strip {
     overflow-x: auto;
@@ -374,9 +383,9 @@ nav a {
 
   .hero-strip-track {
     animation: none;
+    display: block;
   }
 }
-
 .figure-link {
   display: block;
 }
