@@ -213,3 +213,5 @@ io.observe(hero);
 
     update();
 })();
+for(let i of document.querySelector(".track").childNodes)
+    if(i.nodeType == 3) i.remove()
