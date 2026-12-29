@@ -364,7 +364,7 @@ nav a {
 }
 
 
-@supports (width: 100cqw) {
+@supports (transform: translateX(min(0px, calc(100cqw - 100%)))) {
 .hero-strip-track {
   display: flex;
   width: max-content;
